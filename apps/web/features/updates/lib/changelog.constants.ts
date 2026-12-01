@@ -6,6 +6,27 @@ import type { ChangelogEntry } from '@/features/updates/types/changelog.type'
  */
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
 	{
+		version: '1.8.2',
+		date: '2026-12-02',
+		sections: [
+			{
+				title: '길드 정보',
+				items: [
+					{
+						text: '길드 대시보드, 길드원 정보 페이지 디자인 리뉴얼(2차)',
+						children: [
+							{ text: '전투력·레벨·직업, 길드 컨텐츠 분리' },
+							{ text: '길드 내 데이터 분포 분석 차트 추가' },
+							{ text: '주간 TOP 3, 주간 성장 TOP 3 포디움 추가' },
+							{ text: '길드원 순위 및 점수 변화 추가' },
+							{ text: '1 vs 1 비교 컨텐츠 추가' }
+						]
+					}
+				]
+			}
+		]
+	},
+	{
 		version: '1.8.1',
 		date: '2026-11-26',
 		sections: [
