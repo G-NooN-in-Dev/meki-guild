@@ -330,9 +330,7 @@ function GuildScoreScatterChart({ data, fill }: GuildScoreScatterChartProps) {
 
 			{excludedNames.length > 0 ? (
 				<details className="text-grayscale-500 text-xs">
-					<summary className="cursor-pointer">
-						직전 기록이 없거나 0점이라 제외된 길드원 {excludedNames.length} 명
-					</summary>
+					<summary className="cursor-pointer">직전 기록이 없거나 0점인 길드원 : {excludedNames.length} 명 </summary>
 					<p className="text-grayscale-700 mt-1">
 						{excludedNames.map((name, index) => (
 							<span key={name}>
