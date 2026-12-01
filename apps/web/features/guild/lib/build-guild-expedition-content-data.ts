@@ -5,11 +5,7 @@ import {
 } from '@/features/guild/lib/build-comparison-distribution'
 import { buildScoreDrops } from '@/features/guild/lib/build-score-drops'
 import { buildScoreScatter } from '@/features/guild/lib/build-score-scatter'
-import type {
-	GuildComparisonBucket,
-	GuildExpeditionContentData,
-	GuildScoreScatterData
-} from '@/features/guild/types/guild-contents-tab.type'
+import type { GuildComparisonBucket, GuildExpeditionContentData } from '@/features/guild/types/guild-contents-tab.type'
 import type { GuildDashboardChartCard } from '@/features/guild/types/guild-dashboard.type'
 import type { GuildMemberComparison, ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
 import { GUILD_CONTENT_UPDATED_AT } from '@/libs/guild-content-dates.constants'
@@ -59,19 +55,6 @@ function buildTierBuckets(
 	)
 }
 
-/** 길드원별 점수 산점도. 점수가 입력된 길드원만 포함합니다. */
-function buildExpeditionScoreScatter(currentMembers: ParsedGuildMember[]): GuildScoreScatterData {
-	const points = currentMembers
-		.filter((member) => member.expedition.hasScore)
-		.map(({ name, expedition }) => ({
-			name,
-			score: Number(expedition.score),
-			scoreLabel: expedition.scoreLabel
-		}))
-
-	return buildScoreScatter(points, EXPEDITION_TICK_CANDIDATES)
-}
-
 /** 토벌전 하위 탭 데이터: 점수/포인트 Card + 티어 분포 + 점수 산점도 + 점수 하락 인원 */
 function buildGuildExpeditionContentData(
 	cards: GuildDashboardChartCard[],
@@ -86,7 +69,12 @@ function buildGuildExpeditionContentData(
 			buildTierBuckets(currentMembers, previousMembers),
 			GUILD_CONTENT_UPDATED_AT.expedition
 		),
-		scoreScatter: buildExpeditionScoreScatter(currentMembers),
+		scoreScatter: buildScoreScatter(
+			comparisons,
+			({ expeditionScore }) => expeditionScore,
+			EXPEDITION_TICK_CANDIDATES,
+			GUILD_CONTENT_UPDATED_AT.expedition
+		),
 		scoreDrops: buildScoreDrops(comparisons, ({ expeditionScore }) => expeditionScore)
 	}
 }

@@ -3,7 +3,8 @@ import { buildScoreDrops } from '@/features/guild/lib/build-score-drops'
 import { buildScoreScatter } from '@/features/guild/lib/build-score-scatter'
 import type { GuildScoreContentData, GuildScoreContentId } from '@/features/guild/types/guild-contents-tab.type'
 import type { GuildDashboardChartCard } from '@/features/guild/types/guild-dashboard.type'
-import type { GuildMemberComparison, NumericDelta, ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
+import type { GuildMemberComparison, NumericDelta } from '@/features/guild/types/guild-snapshot.type'
+import { GUILD_CONTENT_UPDATED_AT, type GuildContentDateRange } from '@/libs/guild-content-dates.constants'
 import { toKoreanUnitNumber } from '@/utils/korean-number-units'
 
 /** 대항전·길드보스 눈금 후보. 수백억 ~ 조 단위 점수라 억 단위부터 둡니다. */
@@ -45,9 +46,9 @@ type GuildScoreContentSpec = {
 	cardId: GuildScoreContentId
 	totalSeriesKey: string
 	tickCandidates: readonly number[]
-	/** 길드원 점수. 미입력이면 null (산점도에서 제외) */
-	pickMemberScore: (_member: ParsedGuildMember) => { score: bigint; scoreLabel: string } | null
-	/** 직전 대비 비교값 */
+	/** 직전/최근 수집일 (산점도 축 제목용) */
+	dates: GuildContentDateRange
+	/** 직전 대비 비교값 (산점도·하락 인원 공통) */
 	pickDelta: (_comparison: GuildMemberComparison) => NumericDelta
 }
 
@@ -56,24 +57,21 @@ const GUILD_SCORE_CONTENT_SPECS = {
 		cardId: 'rivalry',
 		totalSeriesKey: 'totalRivalryScore',
 		tickCandidates: RIVALRY_GUILD_BOSS_TICK_CANDIDATES,
-		pickMemberScore: ({ hasRivalry, rivalry, rivalryLabel }) =>
-			hasRivalry ? { score: rivalry, scoreLabel: rivalryLabel } : null,
+		dates: GUILD_CONTENT_UPDATED_AT.rivalry,
 		pickDelta: ({ rivalry }) => rivalry
 	},
 	training: {
 		cardId: 'training',
 		totalSeriesKey: 'totalTrainingScore',
 		tickCandidates: TRAINING_TICK_CANDIDATES,
-		pickMemberScore: ({ hasTraining, training, trainingLabel }) =>
-			hasTraining ? { score: training, scoreLabel: trainingLabel } : null,
+		dates: GUILD_CONTENT_UPDATED_AT.training,
 		pickDelta: ({ training }) => training
 	},
 	'guild-boss': {
 		cardId: 'guild-boss',
 		totalSeriesKey: 'totalGuildBossScore',
 		tickCandidates: RIVALRY_GUILD_BOSS_TICK_CANDIDATES,
-		pickMemberScore: ({ hasGuildBoss, guildBoss, guildBossLabel }) =>
-			hasGuildBoss ? { score: guildBoss, scoreLabel: guildBossLabel } : null,
+		dates: GUILD_CONTENT_UPDATED_AT.guildBoss,
 		pickDelta: ({ guildBoss }) => guildBoss
 	}
 } as const satisfies Record<GuildScoreContentId, GuildScoreContentSpec>
@@ -85,23 +83,14 @@ const GUILD_SCORE_CONTENT_SPECS = {
 function buildGuildScoreContentData(
 	contentId: GuildScoreContentId,
 	cards: GuildDashboardChartCard[],
-	currentMembers: ParsedGuildMember[],
 	comparisons: GuildMemberComparison[]
 ): GuildScoreContentData {
-	const { cardId, pickDelta, pickMemberScore, tickCandidates, totalSeriesKey }: GuildScoreContentSpec =
+	const { cardId, dates, pickDelta, tickCandidates, totalSeriesKey }: GuildScoreContentSpec =
 		GUILD_SCORE_CONTENT_SPECS[contentId]
-
-	const points = currentMembers.flatMap((member) => {
-		const memberScore = pickMemberScore(member)
-
-		return memberScore
-			? [{ name: member.name, score: Number(memberScore.score), scoreLabel: memberScore.scoreLabel }]
-			: []
-	})
 
 	return {
 		score: pickSummaryStat(cards, cardId, totalSeriesKey, '점수 총합'),
-		scoreScatter: buildScoreScatter(points, tickCandidates),
+		scoreScatter: buildScoreScatter(comparisons, pickDelta, tickCandidates, dates),
 		scoreDrops: buildScoreDrops(comparisons, pickDelta)
 	}
 }
