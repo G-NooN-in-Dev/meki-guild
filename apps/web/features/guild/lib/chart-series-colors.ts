@@ -46,13 +46,13 @@ function getSectionSeriesColorIndex(sectionId: GuildDashboardChartCardId, slot: 
 	return (base + slot * 2) % PALETTE_LENGTH
 }
 
-/** 상세: 순위 변동 차트 색 (slot 0) */
+/** 길드원 정보: 순위 변동 차트 색 (slot 0) */
 function getDetailRankColorIndex(sectionId: GuildDashboardChartCardId): number {
 	return getSectionSeriesColorIndex(sectionId, 0)
 }
 
 /**
- * 상세: 항목 데이터 차트 색.
+ * 길드원 정보: 항목 데이터 차트 색.
  * 순위 차트(slot 0)와 겹치지 않도록 metricSlot 0 → 전체 slot 1부터.
  */
 function getDetailMetricColorIndex(sectionId: GuildDashboardChartCardId, metricSlot: number): number {

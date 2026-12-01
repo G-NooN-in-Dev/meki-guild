@@ -12,10 +12,6 @@ function getJobClassLineChartFill(classLine: JobClassLine): string {
 	return getJobClassLineColor(classLine).chartFill
 }
 
-function getJobClassLineCardBgClass(classLine: JobClassLine): string {
-	return getJobClassLineColor(classLine).cardBgClass
-}
-
 function getJobChartStroke(job: string): string {
 	return getJobColor(job)?.chartStroke ?? FALLBACK_JOB_CHART_STROKE
 }
@@ -24,10 +20,4 @@ function getJobChartFill(job: string): string {
 	return getJobColor(job)?.chartFill ?? FALLBACK_JOB_CHART_FILL
 }
 
-export {
-	getJobChartFill,
-	getJobChartStroke,
-	getJobClassLineCardBgClass,
-	getJobClassLineChartFill,
-	getJobClassLineChartStroke
-}
+export { getJobChartFill, getJobChartStroke, getJobClassLineChartFill, getJobClassLineChartStroke }
