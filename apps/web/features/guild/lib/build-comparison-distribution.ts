@@ -1,3 +1,4 @@
+import { SLOT_LABELS } from '@/features/guild/lib/guild-week-slot.constants'
 import type {
 	GuildComparisonBucket,
 	GuildComparisonDistribution,
@@ -12,11 +13,11 @@ function toShortDate(date: string | null): string | null {
 	return date ? date.slice(5).replace('-', '.') : null
 }
 
-/** 범례 문구: 수집일이 있으면 '직전 · 11.14', 없으면 '직전' */
+/** 범례 문구: 수집일이 있으면 '직전 (11.14)', 없으면 '직전' */
 function toLegendLabel(prefix: string, date: string | null): string {
 	const shortDate = toShortDate(date)
 
-	return shortDate ? `${prefix} · ${shortDate}` : prefix
+	return shortDate ? `${prefix} (${shortDate})` : prefix
 }
 
 /**
@@ -29,8 +30,8 @@ function buildComparisonDistribution(
 ): GuildComparisonDistribution {
 	return {
 		buckets,
-		previousLabel: toLegendLabel('직전', dateRange.previous),
-		currentLabel: toLegendLabel('최근', dateRange.current)
+		previousLabel: toLegendLabel(SLOT_LABELS.previous, dateRange.previous),
+		currentLabel: toLegendLabel(SLOT_LABELS.current, dateRange.current)
 	}
 }
 

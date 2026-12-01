@@ -1,4 +1,5 @@
 import { toLegendLabel } from '@/features/guild/lib/build-comparison-distribution'
+import { SLOT_LABELS } from '@/features/guild/lib/guild-week-slot.constants'
 import type {
 	GuildScoreScatterData,
 	GuildScoreScatterPoint,
@@ -75,8 +76,8 @@ function buildScoreScatter(
 
 	const points = [...pointsByCoordinate.values()]
 	const labels = {
-		previousLabel: toLegendLabel('직전', dateRange.previous),
-		currentLabel: toLegendLabel('최근', dateRange.current)
+		previousLabel: toLegendLabel(SLOT_LABELS.previous, dateRange.previous),
+		currentLabel: toLegendLabel(SLOT_LABELS.current, dateRange.current)
 	}
 
 	if (points.length === 0) {

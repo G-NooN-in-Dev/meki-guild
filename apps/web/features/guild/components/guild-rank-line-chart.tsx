@@ -6,6 +6,7 @@ import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, X
 
 import GrowthDelta from '@/features/guild/components/growth-delta'
 import { buildIntegerYAxis, formatMetricValue } from '@/features/guild/lib/format-metric-series'
+import { SLOT_LABELS } from '@/features/guild/lib/guild-week-slot.constants'
 import {
 	RECHARTS_AXIS_TICK,
 	RECHARTS_FOCUS_OUTLINE_RESET_CLASS,
@@ -32,13 +33,6 @@ type RankTooltipProps = {
 	payload?: ReadonlyArray<{ payload?: RankChartRow }>
 	series: GuildMetricSeries[]
 }
-
-/** 컨텐츠마다 수집일이 달라, X축은 날짜 대신 주차 슬롯으로 맞춥니다. */
-const SLOT_LABELS = {
-	older: '이전',
-	previous: '직전',
-	current: '최신'
-} as const satisfies Record<GuildWeekSlot, string>
 
 /** 정수 눈금을 전부 그려도 겹치지 않는 최대 개수. 넘으면 Recharts 자동 눈금을 씁니다. */
 const MAX_EXPLICIT_TICKS = 8

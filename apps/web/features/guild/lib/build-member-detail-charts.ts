@@ -2,6 +2,7 @@ import { WEEK_SLOTS } from '@/features/guild/lib/aggregate-week-metrics'
 import { getDetailMetricColorIndex, getDetailRankColorIndex } from '@/features/guild/lib/chart-series-colors'
 import { computeMemberRankings, type MemberRankings } from '@/features/guild/lib/compute-member-rankings'
 import { enrichMetricSeries } from '@/features/guild/lib/format-metric-series'
+import { formatWeekPointLabel } from '@/features/guild/lib/guild-week-slot.constants'
 import { parseGuildMember } from '@/features/guild/lib/parse-guild-member'
 import type {
 	GuildMetricFormat,
@@ -56,17 +57,6 @@ type MetricDraft = {
 	formatLatestLabel?: (_member: ParsedGuildMember | undefined) => string
 }
 
-/** 차트 점 라벨 */
-function pointLabel(collectedAt: string | null, slot: GuildWeekSlot): string {
-	if (collectedAt) {
-		return collectedAt.slice(5).replace('-', '.')
-	}
-
-	if (slot === 'current') return '최신'
-	if (slot === 'previous') return '직전'
-	return '-'
-}
-
 /** 주 스냅샷에서 멤버 찾기 */
 function findMember(week: GuildWeekSnapshot, name: string): ParsedGuildMember | undefined {
 	const input = week.members.find((member) => member.name === name)
@@ -86,7 +76,7 @@ function buildRawPoints(
 
 		return {
 			slot,
-			label: pointLabel(collectedAt, slot),
+			label: formatWeekPointLabel(collectedAt, slot),
 			collectedAt,
 			value: pick(member)
 		}
@@ -178,7 +168,7 @@ function buildRankSeries(
 
 					return {
 						slot,
-						label: pointLabel(collectedAt, slot),
+						label: formatWeekPointLabel(collectedAt, slot),
 						collectedAt,
 						value: rank === undefined ? null : rank
 					}
