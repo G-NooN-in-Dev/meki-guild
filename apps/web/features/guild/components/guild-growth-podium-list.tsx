@@ -78,7 +78,7 @@ function PodiumPageContent({ page }: PodiumPageContentProps) {
 	const orderedSlots = PODIUM_LIST_ORDER.flatMap((key) => slots.filter((slot) => slot.key === key))
 
 	return (
-		<div className="flex flex-col gap-3">
+		<div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-1">
 			{orderedSlots.map((slot) =>
 				slot.status === 'ready' ? (
 					<GuildPodiumCard key={slot.key} slot={slot} scoreTone={scoreTone} layout="stage" />
