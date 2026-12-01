@@ -5,7 +5,7 @@ import {
 	KOREAN_UNIT_MULTIPLIERS,
 	type KoreanUnit,
 	TRAINING_KOREAN_FORMAT_THRESHOLD
-} from '@/utils/korean-number.constants'
+} from '@/utils/korean-number-units'
 
 const KOREAN_NUMBER_PATTERN = new RegExp(`(\\d+(?:\\.\\d+)?)(${KOREAN_UNIT_ALT})?`, 'g')
 /** 단위 숫자 전체 형식. 공백 유무 모두 허용. 예: `1경 200억`, `2023만4234` */
