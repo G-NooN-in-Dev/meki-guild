@@ -210,14 +210,101 @@ function selectMetricTopWinners(
 		}))
 }
 
+type ContentTopScoreCandidate = {
+	name: string
+	job: string
+	/** 정렬용 절대값 (전투력·점수는 bigint, 현상수배는 클리어 단계) */
+	value: bigint
+	valueLabel: string
+	combatPower: bigint
+}
+
+/** 후보를 절대값 내림차순 → 전투력 내림차순 → 이름 가나다순으로 정렬합니다. */
+function compareTopScoreCandidates(left: ContentTopScoreCandidate, right: ContentTopScoreCandidate): number {
+	if (left.value !== right.value) {
+		return left.value > right.value ? -1 : 1
+	}
+
+	if (left.combatPower !== right.combatPower) {
+		return left.combatPower > right.combatPower ? -1 : 1
+	}
+
+	return left.name.localeCompare(right.name, 'ko')
+}
+
+/**
+ * 한 부문에서 현재 점수/단계가 가장 높은 상위 N명을 고릅니다. (성장률이 아닌 절대값 기준)
+ * 탈퇴(left) 멤버와 미입력 값은 제외합니다.
+ * - bounty: 클리어 단계
+ * - 그 외: 최신 점수 (bigint로 비교해 큰 점수에서도 정밀도 유지)
+ */
+function selectMetricTopScoreWinners(
+	comparisons: GuildMemberComparison[],
+	key: ContentAwardMetricKey,
+	limit: number = CONTENT_AWARD_TOP_LIMIT
+): ContentAwardWinner[] {
+	const candidates: ContentTopScoreCandidate[] = []
+
+	for (const comparison of comparisons) {
+		if (comparison.status === 'left') {
+			continue
+		}
+
+		if (key === 'bounty') {
+			const { bounty } = comparison
+
+			if (!bounty.hasValue || bounty.current <= 0) {
+				continue
+			}
+
+			candidates.push({
+				name: comparison.name,
+				job: comparison.job,
+				value: BigInt(bounty.current),
+				valueLabel: bounty.currentLabel,
+				combatPower: comparison.combatPower.current
+			})
+			continue
+		}
+
+		const { current, currentLabel, hasValue } = getMetricDelta(comparison, key)
+
+		if (!hasValue || current <= 0n) {
+			continue
+		}
+
+		candidates.push({
+			name: comparison.name,
+			job: comparison.job,
+			value: current,
+			valueLabel: currentLabel,
+			combatPower: comparison.combatPower.current
+		})
+	}
+
+	return candidates
+		.sort(compareTopScoreCandidates)
+		.slice(0, limit)
+		.map(({ job, name, value, valueLabel }, index) => ({
+			name,
+			job,
+			// 화면 정렬은 이미 끝났고, score는 표시 메타용이라 number 변환 허용
+			score: Number(value),
+			scoreLabel: valueLabel,
+			rank: index + 1
+		}))
+}
+
 /**
  * 시상 부문 슬롯을 만듭니다.
  * - 이번 주 갱신된 컨텐츠만 상위 3명 선정
  * - 미갱신이거나 후보가 없으면 pending
+ * - selectWinners로 선정 기준(성장률 / 절대 점수)을 바꿉니다.
  */
-function selectContentAwardSlots(
+function buildContentAwardSlots(
 	comparisons: GuildMemberComparison[],
-	contentDates: GuildContentDates = GUILD_CONTENT_UPDATED_AT
+	contentDates: GuildContentDates,
+	selectWinners: (comparisons: GuildMemberComparison[], key: ContentAwardMetricKey) => ContentAwardWinner[]
 ): ContentAwardSlot[] {
 	return CONTENT_AWARD_METRIC_ORDER.map((key) => {
 		const label = CONTENT_AWARD_METRIC_LABELS[key]
@@ -236,7 +323,7 @@ function selectContentAwardSlots(
 			}
 		}
 
-		const winners = selectMetricTopWinners(comparisons, key)
+		const winners = selectWinners(comparisons, key)
 
 		if (winners.length === 0) {
 			return {
@@ -259,15 +346,21 @@ function selectContentAwardSlots(
 	})
 }
 
-/** 한 부문이라도 시상자가 있으면 true */
-function hasAnyContentAwardWinner(slots: ContentAwardSlot[]): boolean {
-	return slots.some((slot) => slot.status === 'ready')
+/** 주간 성장 TOP 3 슬롯 (성장률 / 단계 증가량 기준) */
+function selectContentAwardSlots(
+	comparisons: GuildMemberComparison[],
+	contentDates: GuildContentDates = GUILD_CONTENT_UPDATED_AT
+): ContentAwardSlot[] {
+	return buildContentAwardSlots(comparisons, contentDates, (items, key) => selectMetricTopWinners(items, key))
 }
 
-/** Marquee 등에는 ready 슬롯만 넘깁니다. */
-function getReadyContentAwardSlots(slots: ContentAwardSlot[]): Array<Extract<ContentAwardSlot, { status: 'ready' }>> {
-	return slots.filter((slot): slot is Extract<ContentAwardSlot, { status: 'ready' }> => slot.status === 'ready')
+/** 주간 TOP 3 슬롯 (같은 컨텐츠에서 점수/단계가 가장 높은 3명) */
+function selectContentTopScoreSlots(
+	comparisons: GuildMemberComparison[],
+	contentDates: GuildContentDates = GUILD_CONTENT_UPDATED_AT
+): ContentAwardSlot[] {
+	return buildContentAwardSlots(comparisons, contentDates, (items, key) => selectMetricTopScoreWinners(items, key))
 }
 
-export { CONTENT_AWARD_TOP_LIMIT, getReadyContentAwardSlots, hasAnyContentAwardWinner, selectContentAwardSlots }
+export { CONTENT_AWARD_TOP_LIMIT, selectContentAwardSlots, selectContentTopScoreSlots }
 export type { ContentAwardMetricKey, ContentAwardSlot, ContentAwardWinner }
