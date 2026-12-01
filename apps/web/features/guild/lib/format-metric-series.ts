@@ -14,6 +14,7 @@ import {
 	formatPlacementRank,
 	formatTrainingScore
 } from '@/utils/format-korean-number'
+import { type ChartAxisUnit, KOREAN_CHART_AXIS_UNITS, toChartAxisUnit } from '@/utils/korean-number-units'
 
 const SERIES_STROKE_COLORS = CHART_SERIES_STROKE_COLORS
 const SERIES_FILL_COLORS = CHART_SERIES_FILL_COLORS
@@ -70,20 +71,9 @@ function buildIntegerYAxis(
 	return { domain: [domainMin, domainMax], ticks }
 }
 
-/** 차트 Y축용 한국어 단위. 축 전체에서 동일 단위를 씁니다. */
-const CHART_AXIS_UNITS = [
-	{ divisor: 1e20, suffix: '해' },
-	{ divisor: 1e16, suffix: '경' },
-	{ divisor: 1e12, suffix: '조' },
-	{ divisor: 1e8, suffix: '억' },
-	{ divisor: 1e4, suffix: '만' }
-] as const
-
-type ChartAxisUnit = (typeof CHART_AXIS_UNITS)[number]
-
 /** 수련장 점수 Y축 — 0.5억 단위 (다음 시즌 4~5억 규모 대비) */
 const TRAINING_AXIS_STEP = 50_000_000
-const TRAINING_AXIS_UNIT = { divisor: 100_000_000, suffix: '억' } as const satisfies ChartAxisUnit
+const TRAINING_AXIS_UNIT = toChartAxisUnit('억')
 
 /**
  * 수련장 점수 Y축. 데이터 범위를 0.5억 격자에 맞춥니다.
@@ -118,7 +108,7 @@ function buildTrainingYAxis(values: number[]): { domain: [number, number]; ticks
  * 범위가 단위 대비 너무 좁으면 한 단계 내려 눈금이 구분되게 합니다.
  */
 function resolveChartAxisUnit(maxAbs: number, range: number): ChartAxisUnit | null {
-	const startIndex = CHART_AXIS_UNITS.findIndex((unit) => maxAbs >= unit.divisor)
+	const startIndex = KOREAN_CHART_AXIS_UNITS.findIndex((unit) => maxAbs >= unit.divisor)
 
 	if (startIndex < 0) {
 		return null
@@ -126,8 +116,8 @@ function resolveChartAxisUnit(maxAbs: number, range: number): ChartAxisUnit | nu
 
 	let unitIndex = startIndex
 
-	while (unitIndex < CHART_AXIS_UNITS.length - 1) {
-		const unit = CHART_AXIS_UNITS[unitIndex]
+	while (unitIndex < KOREAN_CHART_AXIS_UNITS.length - 1) {
+		const unit = KOREAN_CHART_AXIS_UNITS[unitIndex]
 		if (!unit) break
 
 		// 범위가 단위의 5% 미만이면 소수만으로는 눈금이 겹치기 쉬워 하위 단위로 내림
@@ -139,7 +129,7 @@ function resolveChartAxisUnit(maxAbs: number, range: number): ChartAxisUnit | nu
 		break
 	}
 
-	return CHART_AXIS_UNITS[unitIndex] ?? null
+	return KOREAN_CHART_AXIS_UNITS[unitIndex] ?? null
 }
 
 /** 축 범위가 단위 안에서 구분되도록 소수 자릿수를 정합니다. */
@@ -160,7 +150,7 @@ function resolveChartAxisDecimals(range: number, divisor: number): number {
 
 function formatScaledAxisTick(value: number, unit: ChartAxisUnit, decimals: number): string {
 	const scaled = value / unit.divisor
-	const label = scaled.toLocaleString('ko-KR', {
+	const label = formatLocaleNumber(scaled, {
 		maximumFractionDigits: decimals,
 		minimumFractionDigits: 0
 	})
