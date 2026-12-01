@@ -62,7 +62,6 @@ type GuildRosterSectionId = Exclude<GuildDashboardChartCardId, 'jobs'>
 type GuildDashboardChartCard = {
 	id: GuildDashboardChartCardId
 	title: string
-	href: string
 	series: GuildMetricSeries[]
 }
 
