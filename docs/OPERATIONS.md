@@ -46,7 +46,7 @@
    - `apps/web/data/guild-content-dates.json` (필드별 `older` / `previous` / `current`)
 
 부분 sync는 세 주차 JSON과 content-dates가 있어야 합니다. 멤버 추가/삭제(로스터 변경)는 `pnpm guild:sync` 또는 `all`을 사용합니다.  
-`/guild`·`/guild/detail` 차트는 older까지 3주를 사용합니다. 상세 어워드·등록 프리필은 current·previous 비교만 사용합니다.
+`/guild`·`/guild/members` 차트는 older까지 3주를 사용합니다. 대시보드 어워드·등록 프리필은 current·previous 비교만 사용합니다.
 
 배포 전에 sync한 JSON을 커밋하거나, CI/수동으로 반영한 뒤 빌드합니다.
 

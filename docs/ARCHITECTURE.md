@@ -4,15 +4,15 @@ meki-guild `apps/web`의 라우트·레이어·데이터 흐름을 정리합니�
 
 ## 라우트 맵
 
-| 경로                      | 역할                                           |
-| ------------------------- | ---------------------------------------------- |
-| `/`                       | 사이트 허브 (길드 / 팁 진입)                   |
-| `/guild`                  | 길드 대시보드 (게이트 + 실명 마스킹, 3주 차트) |
-| `/guild/detail/[section]` | 길드 상세 (overview · bounty · expedition 등)  |
-| `/guild/register`         | 길드 주간 데이터 Sheets 등록                   |
-| `/tips`                   | 정보·팁 허브                                   |
-| `/tips/*`                 | 개별 팁 (동료·유물·스테이지·던전·명중컷 등)    |
-| `/updates`                | 사이트 업데이트 일지                           |
+| 경로              | 역할                                           |
+| ----------------- | ---------------------------------------------- |
+| `/`               | 사이트 허브 (길드 / 팁 진입)                   |
+| `/guild`          | 길드 대시보드 (게이트 + 실명 마스킹, 3주 차트) |
+| `/guild/members`  | 길드원 정보 (순위 변화 · 항목별 데이터 · 비교) |
+| `/guild/register` | 길드 주간 데이터 Sheets 등록                   |
+| `/tips`           | 정보·팁 허브                                   |
+| `/tips/*`         | 개별 팁 (동료·유물·스테이지·던전·명중컷 등)    |
+| `/updates`        | 사이트 업데이트 일지                           |
 
 ## 레이어
 
@@ -46,10 +46,10 @@ flowchart LR
   JSON["data/*.json"]
   SnapLoader["libs/guild-snapshot.loader.ts"]
   DashLoader["libs/guild-dashboard.loader.ts"]
-  DetailLoader["libs/guild-detail.loader.ts"]
+  MembersLoader["libs/guild-members.loader.ts"]
   Diff["주간 증감 · 순위 (compare-snapshots)"]
   DashUI["/guild"]
-  DetailUI["/guild/detail"]
+  MembersUI["/guild/members"]
   RegisterUI["/guild/register"]
   Action[Server Action]
   Append["append-guild-sheet-row.server.ts"]
@@ -58,27 +58,27 @@ flowchart LR
   Sync --> JSON
   JSON --> SnapLoader
   JSON --> DashLoader
-  JSON --> DetailLoader
+  JSON --> MembersLoader
   SnapLoader --> Diff
-  Diff --> DetailUI
+  Diff --> DashUI
   Diff --> RegisterUI
   DashLoader --> DashUI
-  DetailLoader --> DetailUI
+  MembersLoader --> MembersUI
   RegisterUI --> Action
   Action --> Append
   Append --> Sheets
 ```
 
-대시보드·상세는 **최근 3주** 집계 시계열(차트)과 인원 변동을 사용합니다.  
-상세 어워드·등록 프리필은 `loadGuildSnapshotData`의 **최신·직전 2주** 비교를 씁니다.
+대시보드·길드원 정보는 **최근 3주** 집계 시계열(차트)과 인원 변동을 사용합니다.  
+대시보드 어워드·등록 프리필은 `loadGuildSnapshotData`의 **최신·직전 2주** 비교를 씁니다.
 
 ### 읽기
 
 1. 운영자가 Sheets에 주간 데이터를 쌓거나, 사이트의 시트 입력 폼으로 행을 upsert합니다.
 2. `pnpm guild:sync [mode]`가 탭별 CSV를 읽어 `current-week.json` / `previous-week.json` / `older-week.json` / `guild-content-dates.json`을 갱신합니다. (`mode`로 부분 동기화 가능)
 3. `loadGuildDashboardData`가 3주를 집계해 `/guild` 차트·인원 변동에 넘깁니다.
-4. `loadGuildDetailRosterData` / `loadGuildJobClassLineCards`가 상세 로스터·직업 탭에 넘깁니다.
-5. `loadGuildSnapshotData`가 current·previous 비교를 상세 어워드·등록에 넘깁니다.
+4. `loadGuildMembersRosterData`가 `/guild/members` 로스터·멤버별 3주 차트에 넘깁니다.
+5. `loadGuildSnapshotData`가 current·previous 비교를 대시보드 어워드·등록에 넘깁니다.
 
 ### 쓰기
 
