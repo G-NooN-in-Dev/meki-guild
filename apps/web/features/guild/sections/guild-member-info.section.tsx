@@ -1,0 +1,90 @@
+'use client'
+
+import { buttonVariants } from '@shared/ui/button'
+import { Card, CardContent } from '@shared/ui/card'
+import { cn } from '@shared/ui/utils'
+import { PlusIcon } from 'lucide-react'
+import Link from 'next/link'
+import { useState } from 'react'
+
+import GuildMemberDetailCards from '@/features/guild/components/guild-member-detail-cards'
+import GuildMemberRankCard from '@/features/guild/components/guild-member-rank-card'
+import GuildMemberRivalCard from '@/features/guild/components/guild-member-rival-card'
+import MemberSelect, { type MemberSelectOption } from '@/features/guild/components/member-select'
+import { GUILD_REGISTER_PATH } from '@/features/guild/lib/guild-nav'
+import type { GuildDetailRosterData } from '@/features/guild/types/guild-detail-roster.type'
+
+type GuildMemberInfoSectionProps = {
+	roster: GuildDetailRosterData
+}
+
+/**
+ * 길드원 정보 페이지 본문 (세로 4섹션).
+ * 1. 멤버 선택(기본값: 첫 번째 길드원) → 2. 라이벌과 비교하기 → 3. 길드 내 순위 → 4. 상세 데이터
+ */
+function GuildMemberInfoSection({ roster }: GuildMemberInfoSectionProps) {
+	const { chartsByMember, comparisons } = roster
+	const [selectedName, setSelectedName] = useState<string | null>(() => comparisons[0]?.name ?? null)
+
+	const memberOptions = comparisons.map(
+		({ combatPower, job, name }) =>
+			({ name, job, combatPowerLabel: combatPower.currentLabel }) satisfies MemberSelectOption
+	)
+	const selectedCharts = selectedName ? chartsByMember[selectedName] : undefined
+
+	return (
+		<section className="flex w-full min-w-0 flex-col gap-6">
+			<header className="flex flex-col gap-2">
+				<p className="text-grayscale-500 text-sm">
+					<Link href="/guild" className="hover:text-grayscale-800 underline-offset-2 hover:underline">
+						← 대시보드
+					</Link>
+				</p>
+				<div className="flex flex-wrap items-center justify-between gap-2 sm:gap-3">
+					<h1 className="text-grayscale-900 text-3xl font-semibold">길드원 정보</h1>
+					<Link
+						href={GUILD_REGISTER_PATH}
+						className={cn(
+							buttonVariants({ variant: 'default', size: 'default' }),
+							'bg-pastel-navy hover:bg-pastel-navy-700 shrink-0 gap-1.5 rounded-lg'
+						)}
+					>
+						<PlusIcon className="size-4" />
+						데이터 등록
+					</Link>
+				</div>
+			</header>
+
+			{/* 1. 멤버 선택 */}
+			<Card size="sm" className="min-w-0">
+				<CardContent className="">
+					<MemberSelect
+						label="길드원"
+						description="정보를 확인할 길드원을 선택하세요."
+						members={memberOptions}
+						value={selectedName}
+						onValueChange={setSelectedName}
+						className="w-full lg:max-w-sm"
+					/>
+				</CardContent>
+			</Card>
+
+			{selectedName && selectedCharts ? (
+				<>
+					{/* 2. 라이벌과 비교하기 */}
+					<GuildMemberRivalCard selectedName={selectedName} members={memberOptions} chartsByMember={chartsByMember} />
+
+					{/* 3. 길드 내 순위 (최근 3주) */}
+					<GuildMemberRankCard charts={selectedCharts} />
+
+					{/* 4. 상세 데이터 */}
+					<GuildMemberDetailCards charts={selectedCharts} />
+				</>
+			) : (
+				<p className="text-grayscale-500 py-8 text-center text-sm">표시할 길드원 데이터가 없습니다.</p>
+			)}
+		</section>
+	)
+}
+
+export default GuildMemberInfoSection
