@@ -6,7 +6,6 @@ import { buildSeriesPoints, countRosterChanges } from '@/features/guild/lib/aggr
 import { buildJobClassLineSeries } from '@/features/guild/lib/build-job-distribution'
 import { getSectionSeriesColorIndex } from '@/features/guild/lib/chart-series-colors'
 import { enrichMetricSeries } from '@/features/guild/lib/format-metric-series'
-import { buildGuildDetailHref } from '@/features/guild/lib/guild-detail-nav'
 import type {
 	GuildDashboardChartCard,
 	GuildDashboardChartCardId,
@@ -80,7 +79,6 @@ function loadGuildDashboardData(): GuildDashboardData {
 		{
 			id: 'overview',
 			title: '전투력·레벨',
-			href: buildGuildDetailHref('overview'),
 			series: buildCardSeries('overview', weeks, [
 				{
 					key: 'totalCombatPower',
@@ -106,14 +104,12 @@ function loadGuildDashboardData(): GuildDashboardData {
 		{
 			id: 'jobs',
 			title: '직업',
-			href: buildGuildDetailHref('jobs'),
 			/** 직업군별 인원 — 로스터 수집일과 동일하게 combatPower 날짜 사용 */
 			series: buildJobClassLineSeries(weeks, dates.combatPower)
 		},
 		{
 			id: 'bounty',
 			title: '현상수배',
-			href: buildGuildDetailHref('bounty'),
 			series: buildCardSeries('bounty', weeks, [
 				{
 					key: 'totalHuntingScore',
@@ -168,7 +164,6 @@ function loadGuildDashboardData(): GuildDashboardData {
 		{
 			id: 'expedition',
 			title: '토벌전',
-			href: buildGuildDetailHref('expedition'),
 			series: buildCardSeries('expedition', weeks, [
 				{
 					key: 'totalExpeditionScore',
@@ -208,7 +203,6 @@ function loadGuildDashboardData(): GuildDashboardData {
 		{
 			id: 'rivalry',
 			title: '대항전',
-			href: buildGuildDetailHref('rivalry'),
 			series: buildCardSeries('rivalry', weeks, [
 				{
 					key: 'totalRivalryScore',
@@ -236,7 +230,6 @@ function loadGuildDashboardData(): GuildDashboardData {
 		{
 			id: 'training',
 			title: '수련장',
-			href: buildGuildDetailHref('training'),
 			series: buildCardSeries('training', weeks, [
 				{
 					key: 'totalTrainingScore',
@@ -264,7 +257,6 @@ function loadGuildDashboardData(): GuildDashboardData {
 		{
 			id: 'guild-boss',
 			title: '길드보스',
-			href: buildGuildDetailHref('guild-boss'),
 			series: buildCardSeries('guild-boss', weeks, [
 				{
 					key: 'totalGuildBossScore',

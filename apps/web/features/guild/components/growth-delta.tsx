@@ -1,6 +1,5 @@
 'use client'
 
-import { Badge } from '@shared/ui/badge'
 import { cn } from '@shared/ui/utils'
 
 import { GUILD_ZERO_DELTA_LABEL } from '@/features/guild/types/guild-snapshot.type'
@@ -81,31 +80,4 @@ function GrowthDelta({ value, percentLabel, className, hideValue = false }: Grow
 	)
 }
 
-type MemberStatusBadgeProps = {
-	status: 'active' | 'new' | 'left'
-}
-
-function MemberStatusBadge({ status }: MemberStatusBadgeProps) {
-	if (status === 'active') {
-		return null
-	}
-
-	const labelMap = {
-		new: '신규',
-		left: '이탈'
-	} as const
-
-	const variantMap = {
-		new: 'success',
-		left: 'destructive'
-	} as const
-
-	return (
-		<Badge variant={variantMap[status]} className="ml-2">
-			{labelMap[status]}
-		</Badge>
-	)
-}
-
 export default GrowthDelta
-export { MemberStatusBadge }

@@ -10,7 +10,7 @@ import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { useState } from 'react'
 
-import { GUILD_DETAIL_PATH } from '@/features/guild/lib/guild-detail-nav'
+import { GUILD_MEMBERS_PATH, GUILD_REGISTER_PATH } from '@/features/guild/lib/guild-nav'
 import { getTipsGroupedByCategory } from '@/features/tips/lib/tips-registry.constants'
 
 type NavChildLink = {
@@ -43,14 +43,14 @@ type NavComingSoonItem = {
 
 type NavItem = NavLinkItem | NavComingSoonItem
 
-/** 길드 정보 — 대시보드·상세·등록 */
+/** 길드 정보 — 대시보드·길드원 정보·등록 */
 function buildGuildNavChildGroups(): readonly NavChildGroup[] {
 	return [
 		{
 			items: [
 				{ href: '/guild', label: '대시보드' },
-				{ href: GUILD_DETAIL_PATH, label: '상세정보' },
-				{ href: '/guild/register', label: '데이터 등록' }
+				{ href: GUILD_MEMBERS_PATH, label: '길드원 정보' },
+				{ href: GUILD_REGISTER_PATH, label: '데이터 등록' }
 			]
 		}
 	]
@@ -166,11 +166,7 @@ function MobileNavGroup({
 							<p className="text-grayscale-400 px-3 pt-1.5 pb-0.5 text-xs font-medium tracking-wide">{group.label}</p>
 						) : null}
 						{group.items.map((child) => {
-							// 형제 경로가 서로 중첩될 수 있어(예: /guild vs /guild/detail) 기본은 정확 일치.
-							// 상세만 `/detail/[section]` 세그먼트가 붙으므로 prefix 허용.
-							const childActive =
-								pathname === child.href ||
-								(child.href === GUILD_DETAIL_PATH && pathname.startsWith(`${GUILD_DETAIL_PATH}/`))
+							const childActive = pathname === child.href
 
 							return (
 								<Link

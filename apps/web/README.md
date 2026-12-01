@@ -60,5 +60,5 @@ features/
 | `data/guild-content-dates.json` | 콘텐츠별 3주 수집일 메타 |
 
 `libs/guild-dashboard.loader.ts`가 `/guild` 대시보드 진입점입니다.  
-`libs/guild-detail.loader.ts`가 `/guild/detail` 로스터·직업 탭,  
-`libs/guild-snapshot.loader.ts`가 상세 어워드·`/guild/register` 프리필에 쓰입니다.
+`libs/guild-members.loader.ts`가 `/guild/members` 로스터·멤버별 차트,  
+`libs/guild-snapshot.loader.ts`가 대시보드 어워드·`/guild/register` 프리필에 쓰입니다.

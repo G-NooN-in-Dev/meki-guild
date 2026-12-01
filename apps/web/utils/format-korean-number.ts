@@ -1,5 +1,5 @@
 import { GUILD_EMPTY_VALUE_LABEL, GUILD_ZERO_DELTA_LABEL } from '@/features/guild/types/guild-snapshot.type'
-import { KOREAN_UNITS, TRAINING_KOREAN_FORMAT_THRESHOLD } from '@/utils/korean-number.constants'
+import { KOREAN_UNITS, TRAINING_KOREAN_FORMAT_THRESHOLD } from '@/utils/korean-number-units'
 
 /**
  * 숫자를 한국어 locale 천 단위 구분 문자열로 변환합니다.
@@ -8,8 +8,9 @@ import { KOREAN_UNITS, TRAINING_KOREAN_FORMAT_THRESHOLD } from '@/utils/korean-n
  * formatLocaleNumber(1234) // '1,234'
  * formatLocaleNumber(1234n) // '1,234'
  */
-function formatLocaleNumber(value: number | bigint): string {
-	return value.toLocaleString('ko-KR')
+/** 소수 자릿수 등 옵션을 줄 수 있습니다. number·bigint 모두 Intl.NumberFormat으로 포맷합니다. */
+function formatLocaleNumber(value: number | bigint, options?: Intl.NumberFormatOptions): string {
+	return new Intl.NumberFormat('ko-KR', options).format(value)
 }
 
 /**
@@ -72,16 +73,23 @@ function formatKoreanNumberPlain(value: bigint): string {
 }
 
 /**
- * 증감값을 부호가 포함된 한국어 숫자 문자열로 변환합니다.
+ * 증감값을 부호(+/-)와 절대값 포맷으로 조립합니다. 0이면 '변화 없음' 표기를 씁니다.
  */
-function formatKoreanDelta(diff: bigint): string {
+function formatSignedDelta(diff: bigint, formatAbsolute: (value: bigint) => string): string {
 	if (diff === 0n) {
 		return GUILD_ZERO_DELTA_LABEL
 	}
 
 	const sign = diff > 0n ? '+' : '-'
 
-	return `${sign}${formatKoreanNumber(diff > 0n ? diff : -diff)}`
+	return `${sign}${formatAbsolute(diff > 0n ? diff : -diff)}`
+}
+
+/**
+ * 증감값을 부호가 포함된 한국어 숫자 문자열로 변환합니다.
+ */
+function formatKoreanDelta(diff: bigint): string {
+	return formatSignedDelta(diff, formatKoreanNumber)
 }
 
 /**
@@ -110,13 +118,7 @@ function formatTrainingScore(value: bigint): string {
  * 수련장 점수 증감 표시용 포맷.
  */
 function formatTrainingDelta(diff: bigint): string {
-	if (diff === 0n) {
-		return GUILD_ZERO_DELTA_LABEL
-	}
-
-	const sign = diff > 0n ? '+' : '-'
-
-	return `${sign}${formatTrainingScore(diff > 0n ? diff : -diff)}`
+	return formatSignedDelta(diff, formatTrainingScore)
 }
 
 /**

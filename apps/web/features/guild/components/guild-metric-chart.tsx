@@ -12,29 +12,16 @@ import {
 	formatMetricValue,
 	resolveSeriesYAxisId
 } from '@/features/guild/lib/format-metric-series'
+import { RECHARTS_FOCUS_OUTLINE_RESET_CLASS, RECHARTS_LEGEND_PROPS } from '@/features/guild/lib/recharts-styles'
 import type { GuildMetricSeries, GuildWeekSlot } from '@/features/guild/types/guild-dashboard.type'
-import { getContentGradeTextClass } from '@/libs/content-tier-band.constants'
-
-/** Recharts wrapper·자손 클릭/포커스 시 outline·ring 제거 */
-const RECHARTS_FOCUS_OUTLINE_RESET_CLASS = cn(
-	'[&_.recharts-wrapper]:ring-0 [&_.recharts-wrapper]:outline-hidden',
-	'[&_.recharts-wrapper]:focus:ring-0 [&_.recharts-wrapper]:focus:outline-hidden',
-	'[&_.recharts-wrapper_*]:ring-0 [&_.recharts-wrapper_*]:outline-hidden',
-	'[&_.recharts-wrapper_*]:focus:ring-0 [&_.recharts-wrapper_*]:focus:outline-hidden',
-	'[&_.recharts-surface]:ring-0 [&_.recharts-surface]:outline-hidden',
-	'[&_.recharts-surface]:focus:ring-0 [&_.recharts-surface]:focus:outline-hidden',
-	'[&_svg]:ring-0 [&_svg]:outline-hidden',
-	'[&_svg]:focus:ring-0 [&_svg]:focus:outline-hidden'
-)
-
-type GuildMetricChartProps = {
-	/** 상단 요약에 쓸 전체 지표 */
-	seriesList: GuildMetricSeries[]
-}
 
 type ChartPlotProps = {
 	/** 이 차트에 그릴 라인만 (showInChart=true) */
 	plotSeries: GuildMetricSeries[]
+	/** 차트 높이 클래스. 기본 h-52 */
+	heightClassName?: string
+	/** 라인 보간 방식. 기본 monotone(곡선), linear면 꺾은선 */
+	lineType?: 'monotone' | 'linear'
 }
 
 type ChartRow = {
@@ -100,7 +87,7 @@ function GuildCombinedTooltip({ active, payload, seriesList }: CombinedTooltipPr
 
 	return (
 		<div className="border-grayscale-200 bg-card max-w-72 rounded-lg border px-3 py-2 text-xs shadow-md">
-			<p className="text-grayscale-500 mb-2">{collectedAt ?? label}</p>
+			<p className="text-grayscale-500 dark:text-grayscale-700 mb-2">{collectedAt ?? label}</p>
 			<ul className="flex flex-col gap-1.5">
 				{seriesList.map((series) => {
 					const { key, label: seriesLabel, stroke, format } = series
@@ -117,11 +104,11 @@ function GuildCombinedTooltip({ active, payload, seriesList }: CombinedTooltipPr
 									style={{ backgroundColor: stroke }}
 									aria-hidden
 								/>
-								<span className="text-grayscale-600 font-medium">{seriesLabel}</span>
+								<span className="text-grayscale-600 dark:text-grayscale-700 font-medium">{seriesLabel}</span>
 								{formatMetricValue(value, format)}
 							</p>
 							{hasChange ? (
-								<p className="text-grayscale-500 flex items-center gap-1 pl-3.5">
+								<p className="text-grayscale-500 dark:text-grayscale-700 flex items-center gap-1 pl-3.5">
 									<span>직전 대비</span>
 									<GrowthDelta value={delta} percentLabel={percent} />
 								</p>
@@ -195,7 +182,7 @@ function resolveAxisConfig(seriesOnAxis: GuildMetricSeries[], values: number[]) 
 }
 
 /** 하나의 차트 그룹(멀티라인). */
-function GuildChartPlot({ plotSeries }: ChartPlotProps): ReactNode {
+function GuildChartPlot({ plotSeries, heightClassName = 'h-52', lineType = 'monotone' }: ChartPlotProps): ReactNode {
 	const data = buildCombinedRows(plotSeries)
 	const hasAnyValue = plotSeries.some((series) => series.points.some((point) => point.value !== null))
 
@@ -218,7 +205,7 @@ function GuildChartPlot({ plotSeries }: ChartPlotProps): ReactNode {
 	}
 
 	return (
-		<div className={cn('h-52 w-full min-w-0', RECHARTS_FOCUS_OUTLINE_RESET_CLASS)}>
+		<div className={cn('w-full min-w-0', heightClassName, RECHARTS_FOCUS_OUTLINE_RESET_CLASS)}>
 			<ResponsiveContainer width="100%" height="100%">
 				{/* accessibilityLayer : focus 시 ring(border) 출력 여부 */}
 				<LineChart data={data} margin={{ top: 8, right: 8, left: 0, bottom: 0 }} accessibilityLayer={false}>
@@ -262,7 +249,7 @@ function GuildChartPlot({ plotSeries }: ChartPlotProps): ReactNode {
 						cursor={{ stroke: 'var(--color-grayscale-400)', strokeWidth: 1, strokeDasharray: '4 4' }}
 						content={<GuildCombinedTooltip seriesList={plotSeries} />}
 					/>
-					<Legend height={28} iconType="circle" wrapperStyle={{ fontSize: 11, color: 'var(--color-grayscale-600)' }} />
+					<Legend height={28} {...RECHARTS_LEGEND_PROPS} />
 					{plotSeries.map((series) => {
 						const { key, label: seriesLabel, stroke } = series
 
@@ -270,7 +257,7 @@ function GuildChartPlot({ plotSeries }: ChartPlotProps): ReactNode {
 							<Line
 								key={key}
 								yAxisId={resolveSeriesYAxisId(series)}
-								type="monotone"
+								type={lineType}
 								dataKey={key}
 								name={seriesLabel}
 								stroke={stroke}
@@ -288,72 +275,4 @@ function GuildChartPlot({ plotSeries }: ChartPlotProps): ReactNode {
 	)
 }
 
-/**
- * 카드 본문: 전체 지표 요약 + chartGroup별 멀티라인 차트.
- * showInChart=false 지표는 상단 수치만 표시합니다.
- */
-function GuildMetricChart({ seriesList }: GuildMetricChartProps) {
-	const chartGroups = [...new Set(seriesList.map((series) => series.chartGroup))].sort((a, b) => a - b)
-
-	return (
-		<div className="flex min-w-0 flex-col gap-4">
-			<ul className="flex flex-col gap-2">
-				{seriesList.map((series) => {
-					const {
-						key,
-						label: seriesLabel,
-						showInChart,
-						stroke,
-						latestLabel,
-						changeDeltaLabel,
-						changePercentLabel
-					} = series
-					return (
-						<li key={key} className="flex items-start justify-between gap-x-3">
-							<p className="text-grayscale-600 flex shrink-0 items-center gap-1.5 pt-0.5 text-xs font-medium">
-								{showInChart ? (
-									<span
-										className="inline-block size-2 shrink-0 rounded-full"
-										style={{ backgroundColor: stroke }}
-										aria-hidden
-									/>
-								) : (
-									<span className="inline-block size-2 shrink-0" aria-hidden />
-								)}
-								{seriesLabel}
-							</p>
-							{/* 값·증감을 오른쪽 세로 스택 — 한국어 단위 중간 줄바꿈 방지 */}
-							<div className="flex min-w-0 flex-col items-end gap-0.5 text-right">
-								<span
-									className={cn(
-										'text-sm font-semibold break-keep whitespace-nowrap tabular-nums',
-										key === 'expeditionGrade' ? getContentGradeTextClass(latestLabel) : 'text-grayscale-900'
-									)}
-								>
-									{latestLabel}
-								</span>
-								<GrowthDelta value={changeDeltaLabel} percentLabel={changePercentLabel} />
-							</div>
-						</li>
-					)
-				})}
-			</ul>
-
-			{chartGroups.map((group) => {
-				const plotSeries = seriesList.filter((series) => series.chartGroup === group && series.showInChart)
-
-				if (plotSeries.length === 0) {
-					return null
-				}
-
-				return (
-					<div key={group} className="border-grayscale-100 flex min-w-0 flex-col gap-2 border-t pt-3">
-						<GuildChartPlot plotSeries={plotSeries} />
-					</div>
-				)
-			})}
-		</div>
-	)
-}
-
-export default GuildMetricChart
+export { GuildChartPlot }

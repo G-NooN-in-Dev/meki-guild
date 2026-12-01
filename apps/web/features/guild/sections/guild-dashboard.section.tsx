@@ -3,16 +3,24 @@ import { cn } from '@shared/ui/utils'
 import { PlusIcon } from 'lucide-react'
 import Link from 'next/link'
 
-import GuildDashboardChartCard from '@/features/guild/components/guild-dashboard-chart-card'
-import { buildGuildDetailHref, GUILD_REGISTER_PATH } from '@/features/guild/lib/guild-detail-nav'
-import type { GuildDashboardData } from '@/features/guild/types/guild-dashboard.type'
+import GuildGrowthPodiumList from '@/features/guild/components/guild-growth-podium-list'
+import GuildInfoTabs from '@/features/guild/components/guild-info-tabs'
+import { GUILD_MEMBERS_PATH, GUILD_REGISTER_PATH } from '@/features/guild/lib/guild-nav'
+import type { ContentAwardSlot } from '@/features/guild/lib/select-content-award-winners'
+import type { GuildContentsTabData } from '@/features/guild/types/guild-contents-tab.type'
+import type { GuildStatusTabData } from '@/features/guild/types/guild-status-tab.type'
 
 type GuildDashboardSectionProps = {
-	data: GuildDashboardData
+	/** 주간 성장 TOP 3 */
+	awardSlots: ContentAwardSlot[]
+	/** 주간 TOP 3 (점수/단계 상위) */
+	topScoreSlots: ContentAwardSlot[]
+	statusData: GuildStatusTabData
+	contentsData: GuildContentsTabData
 }
 
-/** 길드 대시보드. 최근 3주 차트 카드 + 인원 변동. */
-function GuildDashboardSection({ data }: GuildDashboardSectionProps) {
+/** 길드 대시보드. 좌측 2/3 길드 정보 탭 + 우측 1/3 주간 TOP 3 · 주간 성장 TOP 3 Carousel. */
+function GuildDashboardSection({ awardSlots, topScoreSlots, statusData, contentsData }: GuildDashboardSectionProps) {
 	return (
 		<section className="flex w-full min-w-0 flex-col gap-6">
 			<header className="flex flex-col gap-2">
@@ -30,23 +38,27 @@ function GuildDashboardSection({ data }: GuildDashboardSectionProps) {
 							데이터 등록
 						</Link>
 						<Link
-							href={buildGuildDetailHref()}
+							href={GUILD_MEMBERS_PATH}
 							className={cn(
 								buttonVariants({ variant: 'outline', size: 'default' }),
 								'border-pastel-navy-300 text-pastel-navy-800 hover:bg-pastel-navy-50 rounded-lg',
 								'dark:border-pastel-navy-500 dark:bg-pastel-navy-950 dark:text-pastel-navy-100 dark:hover:bg-pastel-navy-900'
 							)}
 						>
-							상세 보기
+							길드원 정보
 						</Link>
 					</div>
 				</div>
 			</header>
 
-			<div className="grid w-full min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
-				{data.cards.map((card) => (
-					<GuildDashboardChartCard key={card.id} card={card} />
-				))}
+			{/* 데스크톱: 2/3 · 1/3 분할 (lg 미만은 세로 스택) */}
+			<div className="grid w-full min-w-0 grid-cols-1 gap-6 lg:grid-cols-3">
+				<div className="min-w-0 lg:col-span-2">
+					<GuildInfoTabs statusData={statusData} contentsData={contentsData} />
+				</div>
+				<aside className="min-w-0 lg:col-span-1">
+					<GuildGrowthPodiumList growthSlots={awardSlots} topScoreSlots={topScoreSlots} />
+				</aside>
 			</div>
 		</section>
 	)

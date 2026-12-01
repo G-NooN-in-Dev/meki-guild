@@ -68,41 +68,33 @@ const JOB_CLASS_LINE_COLOR = {
 		badgeClass:
 			'border-transparent bg-pastel-orange-100 text-pastel-orange-800 dark:bg-pastel-orange-950 dark:text-pastel-orange-200',
 		chartStroke: 'var(--color-pastel-orange-700)',
-		chartFill: 'var(--color-pastel-orange-200)',
-		cardBgClass: 'bg-pastel-orange-100 dark:bg-pastel-orange-900'
+		chartFill: 'var(--color-pastel-orange-200)'
 	},
 	마법사: {
 		badgeClass:
 			'border-transparent bg-pastel-blue-100 text-pastel-blue-800 dark:bg-pastel-blue-950 dark:text-pastel-blue-200',
 		chartStroke: 'var(--color-pastel-blue-700)',
-		chartFill: 'var(--color-pastel-blue-200)',
-		cardBgClass: 'bg-pastel-blue-100 dark:bg-pastel-blue-900'
+		chartFill: 'var(--color-pastel-blue-200)'
 	},
 	궁수: {
 		badgeClass:
 			'border-transparent bg-pastel-green-100 text-pastel-green-800 dark:bg-pastel-green-950 dark:text-pastel-green-200',
 		chartStroke: 'var(--color-pastel-green-700)',
-		chartFill: 'var(--color-pastel-green-200)',
-		cardBgClass: 'bg-pastel-green-100 dark:bg-pastel-green-900'
+		chartFill: 'var(--color-pastel-green-200)'
 	},
 	도적: {
 		badgeClass:
 			'border-transparent bg-pastel-purple-100 text-pastel-purple-800 dark:bg-pastel-purple-950 dark:text-pastel-purple-200',
 		chartStroke: 'var(--color-pastel-purple-700)',
-		chartFill: 'var(--color-pastel-purple-200)',
-		cardBgClass: 'bg-pastel-purple-100 dark:bg-pastel-purple-900'
+		chartFill: 'var(--color-pastel-purple-200)'
 	},
 	해적: {
 		badgeClass:
 			'border-transparent bg-pastel-red-100 text-pastel-red-800 dark:bg-pastel-red-950 dark:text-pastel-red-200',
 		chartStroke: 'var(--color-pastel-red-700)',
-		chartFill: 'var(--color-pastel-red-200)',
-		cardBgClass: 'bg-pastel-red-100 dark:bg-pastel-red-900'
+		chartFill: 'var(--color-pastel-red-200)'
 	}
-} as const satisfies Record<
-	JobClassLine,
-	{ badgeClass: string; chartStroke: string; chartFill: string; cardBgClass: string }
->
+} as const satisfies Record<JobClassLine, { badgeClass: string; chartStroke: string; chartFill: string }>
 
 const UNCLASSIFIED_BADGE_CLASS = 'border-transparent bg-grayscale-100 text-grayscale-600'
 

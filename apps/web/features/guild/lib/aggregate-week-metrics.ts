@@ -1,3 +1,4 @@
+import { formatWeekPointLabel } from '@/features/guild/lib/guild-week-slot.constants'
 import { parseGuildMember } from '@/features/guild/lib/parse-guild-member'
 import type { GuildMetricPoint, GuildWeekSlot } from '@/features/guild/types/guild-dashboard.type'
 import type { GuildWeekSnapshot, ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
@@ -70,16 +71,6 @@ function aggregateWeekScalars(week: GuildWeekSnapshot) {
 
 type WeekScalars = ReturnType<typeof aggregateWeekScalars>
 
-function pointLabel(collectedAt: string | null, slot: GuildWeekSlot): string {
-	if (collectedAt) {
-		return collectedAt.slice(5).replace('-', '.')
-	}
-
-	if (slot === 'current') return '최신'
-	if (slot === 'previous') return '직전'
-	return '-'
-}
-
 function buildSeriesPoints(
 	weeks: Record<GuildWeekSlot, GuildWeekSnapshot>,
 	dateRange: GuildContentDateRange | undefined,
@@ -91,7 +82,7 @@ function buildSeriesPoints(
 
 		return {
 			slot,
-			label: pointLabel(collectedAt, slot),
+			label: formatWeekPointLabel(collectedAt, slot),
 			collectedAt,
 			value: pick(scalars)
 		}
