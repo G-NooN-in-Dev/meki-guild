@@ -2,7 +2,7 @@
 	"guild": {
 		"expeditionRank": 17,
 		"rivalryRank": 1,
-		"trainingRank": 1,
+		"trainingRank": 2,
 		"bountyRank": 15,
 		"allBountyRank": 187
 	},
@@ -18,7 +18,7 @@
 				"score": "4조 1146억"
 			},
 			"rivalry": "1조 4961억",
-			"training": "2584만 8606",
+			"training": "3304만 2255",
 			"guildBoss": "8257억 7238만",
 			"bounty": 37
 		},
@@ -33,7 +33,7 @@
 				"score": "3조 6799억"
 			},
 			"rivalry": "1조 4989억",
-			"training": "2600만 9583",
+			"training": "3862만 1868",
 			"guildBoss": "8581억 7564만",
 			"bounty": 34
 		},
@@ -48,7 +48,7 @@
 				"score": "1조 4458억"
 			},
 			"rivalry": "6370억 9086만",
-			"training": "2220만 9030",
+			"training": "2943만 7404",
 			"guildBoss": "3124억 7081만",
 			"bounty": 33
 		},
@@ -63,7 +63,7 @@
 				"score": "1조 8906억"
 			},
 			"rivalry": "7907억 2650만",
-			"training": "1917만 1104",
+			"training": "2951만 9403",
 			"guildBoss": "3646억 3847만",
 			"bounty": 33
 		},
@@ -78,24 +78,9 @@
 				"score": "2조 39억"
 			},
 			"rivalry": "8425억 1655만",
-			"training": "2478만 8886",
+			"training": "3017만 9034",
 			"guildBoss": "3763억 7496만",
 			"bounty": 33
-		},
-		{
-			"name": "휘언",
-			"level": 119,
-			"job": "비숍",
-			"combatPower": "3경 1370조",
-			"expedition": {
-				"grade": "그랜드마스터5",
-				"placement": 461,
-				"score": "1조 1217억"
-			},
-			"rivalry": "4591억 6666만",
-			"training": "2442만 1173",
-			"guildBoss": "2551억 6590만",
-			"bounty": 31
 		},
 		{
 			"name": "현뚜니",
@@ -108,7 +93,7 @@
 				"score": "1조 506억"
 			},
 			"rivalry": "3259억 2868만",
-			"training": "1898만 4891",
+			"training": "2739만 3612",
 			"guildBoss": "2017억 7363만",
 			"bounty": 29
 		},
@@ -123,7 +108,7 @@
 				"score": "1조 48억"
 			},
 			"rivalry": "3758억 3040만",
-			"training": "1021만 9296",
+			"training": "2040만 816",
 			"guildBoss": "1780억 3636만",
 			"bounty": 29
 		},
@@ -138,7 +123,7 @@
 				"score": "1조 1015억"
 			},
 			"rivalry": "3937억 8504만",
-			"training": "",
+			"training": "1336만 245",
 			"guildBoss": "1846억 4920만",
 			"bounty": 29
 		},
@@ -153,7 +138,7 @@
 				"score": "1조 453억"
 			},
 			"rivalry": "3753억 7570만",
-			"training": "",
+			"training": "3283만 3176",
 			"guildBoss": "2003억 2452만",
 			"bounty": 30
 		},
@@ -168,7 +153,7 @@
 				"score": "8628억 7791만"
 			},
 			"rivalry": "3288억 7828만",
-			"training": "",
+			"training": "1187만 5269",
 			"guildBoss": "1752억 6002만",
 			"bounty": 29
 		},
@@ -183,7 +168,7 @@
 				"score": "1조 58억"
 			},
 			"rivalry": "3730억 9408만",
-			"training": "1792만 5540",
+			"training": "3177만 9435",
 			"guildBoss": "2211억 1797만",
 			"bounty": 29
 		},
@@ -198,7 +183,7 @@
 				"score": "7077억 9789만"
 			},
 			"rivalry": "2884억 2731만",
-			"training": "1214만 8917",
+			"training": "1225만 6143",
 			"guildBoss": "1597억 7946만",
 			"bounty": 28
 		},
@@ -213,7 +198,7 @@
 				"score": "7273억 3963만"
 			},
 			"rivalry": "2994억 7933만",
-			"training": "1176만 7335",
+			"training": "2131만 152",
 			"guildBoss": "1781억 901만",
 			"bounty": 29
 		},
@@ -228,7 +213,7 @@
 				"score": "1조 918억"
 			},
 			"rivalry": "3218억 3038만",
-			"training": "1419만 657",
+			"training": "2131만 2330",
 			"guildBoss": "2075억 8964만",
 			"bounty": 30
 		},
@@ -243,7 +228,7 @@
 				"score": "8902억 7794만"
 			},
 			"rivalry": "3154억 9834만",
-			"training": "1063만 6365",
+			"training": "2067만 6261",
 			"guildBoss": "1814억 2572만",
 			"bounty": 29
 		},
@@ -258,7 +243,7 @@
 				"score": "1조 177억"
 			},
 			"rivalry": "3698억 7188만",
-			"training": "",
+			"training": "2277만 1914",
 			"guildBoss": "1842억 7718만",
 			"bounty": 29
 		},
@@ -273,7 +258,7 @@
 				"score": "9859억 8173만"
 			},
 			"rivalry": "3356억 2527만",
-			"training": "",
+			"training": "2616만 6912",
 			"guildBoss": "1577억 441만",
 			"bounty": 29
 		},
@@ -288,7 +273,7 @@
 				"score": "9847억 7468만"
 			},
 			"rivalry": "3649억 1706만",
-			"training": "1745만 7468",
+			"training": "2362만 8726",
 			"guildBoss": "1891억 516만",
 			"bounty": 29
 		},
@@ -303,7 +288,7 @@
 				"score": "6665억 8028만"
 			},
 			"rivalry": "2401억 726만",
-			"training": "",
+			"training": "1423만 8891",
 			"guildBoss": "1266억 9278만",
 			"bounty": 28
 		},
@@ -318,7 +303,7 @@
 				"score": "5443억 6324만"
 			},
 			"rivalry": "2136억 3052만",
-			"training": "1279만 3293",
+			"training": "2126만 5389",
 			"guildBoss": "1474억 7662만",
 			"bounty": 29
 		},
@@ -333,7 +318,7 @@
 				"score": "4537억 6099만"
 			},
 			"rivalry": "2139억 1712만",
-			"training": "1016만 1636",
+			"training": "1159만 9962",
 			"guildBoss": "1341억 6603만",
 			"bounty": 27
 		},
@@ -348,7 +333,7 @@
 				"score": "3904억 1003만"
 			},
 			"rivalry": "2138억 4295만",
-			"training": "1119만 5676",
+			"training": "1439만 154",
 			"guildBoss": "1247억 4494만",
 			"bounty": 26
 		},
@@ -363,7 +348,7 @@
 				"score": "3603억 1595만"
 			},
 			"rivalry": "2109억 3449만",
-			"training": "1242만 5037",
+			"training": "1776만 4755",
 			"guildBoss": "968억 84만",
 			"bounty": 27
 		},
@@ -378,7 +363,7 @@
 				"score": "3638억 1213만"
 			},
 			"rivalry": "1609억 5957만",
-			"training": "7496604",
+			"training": "1213만 1148",
 			"guildBoss": "1011억 5105만",
 			"bounty": 27
 		},
@@ -393,7 +378,7 @@
 				"score": "4939억 2191만"
 			},
 			"rivalry": "2377억 9만",
-			"training": "",
+			"training": "2018만 8689",
 			"guildBoss": "1422억 3327만",
 			"bounty": 29
 		},
@@ -408,7 +393,7 @@
 				"score": "2785억 6138만"
 			},
 			"rivalry": "1668억 1720만",
-			"training": "9748740",
+			"training": "7794378",
 			"guildBoss": "1032억 8122만",
 			"bounty": 27
 		},
@@ -423,7 +408,7 @@
 				"score": "3242억 9376만"
 			},
 			"rivalry": "1656억 4716만",
-			"training": "8785992",
+			"training": "1185만 3828",
 			"guildBoss": "889억 682만",
 			"bounty": 27
 		},
@@ -438,7 +423,7 @@
 				"score": "4282억 7442만"
 			},
 			"rivalry": "2089억 3495만",
-			"training": "1011만 690",
+			"training": "1584만 7221",
 			"guildBoss": "1150억 3471만",
 			"bounty": 26
 		},
@@ -453,7 +438,7 @@
 				"score": "2874억 4725만"
 			},
 			"rivalry": "1478억 4848만",
-			"training": "5952603",
+			"training": "1192만 698",
 			"guildBoss": "666억 3618만",
 			"bounty": 26
 		}
