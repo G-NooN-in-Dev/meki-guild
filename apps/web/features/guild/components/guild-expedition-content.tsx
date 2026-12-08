@@ -1,6 +1,6 @@
 import GuildChartCard from '@/features/guild/components/guild-chart-card'
 import GuildComparisonBarChart from '@/features/guild/components/guild-comparison-bar-chart'
-import GuildScoreDropList from '@/features/guild/components/guild-score-drop-list'
+import GuildScoreMemberList from '@/features/guild/components/guild-score-member-list'
 import GuildSummaryStatCard from '@/features/guild/components/guild-summary-stat-card'
 import type { GuildExpeditionContentData } from '@/features/guild/types/guild-contents-tab.type'
 
@@ -13,10 +13,10 @@ type GuildExpeditionContentProps = {
  * 1) 점수·길드 포인트 Card
  * 2) 티어 분포
  * 3) 점수 분포
- * 4) 점수 하락 인원
+ * 4) 길드원 점수 표
  */
 function GuildExpeditionContent({ data }: GuildExpeditionContentProps) {
-	const { guildPoints, score, scoreDrops, scoreDistribution, tierDistribution } = data
+	const { guildPoints, memberScores, score, scoreDistribution, tierDistribution } = data
 
 	return (
 		<div className="flex min-w-0 flex-col gap-4">
@@ -45,9 +45,9 @@ function GuildExpeditionContent({ data }: GuildExpeditionContentProps) {
 				</GuildChartCard>
 			</section>
 
-			<section aria-label="점수 하락 인원" className="min-w-0">
-				<GuildChartCard title={`점수 하락 인원 (${scoreDrops.length} 명)`}>
-					<GuildScoreDropList members={scoreDrops} />
+			<section aria-label="길드원 점수" className="min-w-0">
+				<GuildChartCard title={`길드원 점수 (${memberScores.length} 명)`}>
+					<GuildScoreMemberList members={memberScores} />
 				</GuildChartCard>
 			</section>
 		</div>

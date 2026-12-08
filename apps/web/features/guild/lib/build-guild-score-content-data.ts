@@ -6,7 +6,7 @@ import {
 	RIVALRY_SCORE_BUCKETS,
 	TRAINING_SCORE_BUCKETS
 } from '@/features/guild/lib/build-score-distribution'
-import { buildScoreDrops } from '@/features/guild/lib/build-score-drops'
+import { buildScoreMembers } from '@/features/guild/lib/build-score-members'
 import type { GuildScoreContentData, GuildScoreContentId } from '@/features/guild/types/guild-contents-tab.type'
 import type { GuildDashboardChartCard } from '@/features/guild/types/guild-dashboard.type'
 import type { GuildMemberComparison, NumericDelta, ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
@@ -21,7 +21,7 @@ type GuildScoreContentSpec = {
 	scoreBuckets: readonly ScoreBucketDef[]
 	/** 직전/최근 수집일 (분포 범례용) */
 	dates: GuildContentDateRange
-	/** 직전 대비 비교값 (하락 인원용) */
+	/** 직전 대비 비교값 (길드원 점수표용) */
 	pickDelta: (_comparison: GuildMemberComparison) => NumericDelta
 	/** 시점별 입력된 점수만 골라냅니다. */
 	pickScores: (_members: ParsedGuildMember[]) => bigint[]
@@ -55,7 +55,7 @@ const GUILD_SCORE_CONTENT_SPECS = {
 } as const satisfies Record<GuildScoreContentId, GuildScoreContentSpec>
 
 /**
- * 대항전·수련장·길드보스 하위 탭 데이터: 점수 총합 Card + 점수 구간 분포 + 점수 하락 인원.
+ * 대항전·수련장·길드보스 하위 탭 데이터: 점수 총합 Card + 점수 구간 분포 + 길드원 점수 표.
  * 세 컨텐츠가 같은 형태라 `contentId`로 컨텐츠별 차이만 고릅니다.
  */
 function buildGuildScoreContentData(
@@ -76,7 +76,7 @@ function buildGuildScoreContentData(
 			scoreBuckets,
 			dates
 		),
-		scoreDrops: buildScoreDrops(comparisons, pickDelta)
+		memberScores: buildScoreMembers(comparisons, pickDelta)
 	}
 }
 

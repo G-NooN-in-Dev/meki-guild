@@ -29,12 +29,16 @@ type GuildComparisonDistribution = {
 	currentLabel: string
 }
 
-/** 직전 대비 점수가 하락한 길드원 */
-type GuildScoreDropMember = {
+/** 컨텐츠 점수 표 한 행 (표시 라벨 + 정렬용 값) */
+type GuildScoreListMember = {
 	name: string
 	scoreLabel: string
+	/** 정렬용 점수. bigint를 문자열로 직렬화 */
+	scoreValue: string
 	diffLabel: string | null
 	diffPercentLabel: string | null
+	/** 정렬용 변화율(%). 비교 불가면 null */
+	diffPercentValue: number | null
 }
 
 type GuildBountyContentData = {
@@ -48,10 +52,11 @@ type GuildExpeditionContentData = {
 	tierDistribution: GuildComparisonDistribution
 	/** 점수 구간별 인원 (직전/최근) */
 	scoreDistribution: GuildComparisonDistribution
-	scoreDrops: GuildScoreDropMember[]
+	/** 현재 길드원 점수·변화량 (탈퇴·미입력 제외) */
+	memberScores: GuildScoreListMember[]
 }
 
-/** 점수 총합 · 점수 분포 · 점수 하락 인원으로 구성된 컨텐츠 id (대항전·수련장·길드보스) */
+/** 점수 총합 · 점수 분포 · 길드원 점수 표로 구성된 컨텐츠 id (대항전·수련장·길드보스) */
 type GuildScoreContentId = Extract<GuildContentId, 'rivalry' | 'training' | 'guild-boss'>
 
 /** 대항전·수련장·길드보스 하위 탭 데이터 (동일한 형태) */
@@ -59,7 +64,8 @@ type GuildScoreContentData = {
 	score: GuildSummaryStat
 	/** 점수 구간별 인원 (직전/최근) */
 	scoreDistribution: GuildComparisonDistribution
-	scoreDrops: GuildScoreDropMember[]
+	/** 현재 길드원 점수·변화량 (탈퇴·미입력 제외) */
+	memberScores: GuildScoreListMember[]
 }
 
 /** '길드 컨텐츠' 탭이 쓰는 데이터. 직렬화 가능한 값만 둡니다. */
@@ -84,6 +90,6 @@ export type {
 	GuildExpeditionContentData,
 	GuildScoreContentData,
 	GuildScoreContentId,
-	GuildScoreDropMember,
+	GuildScoreListMember,
 	GuildSummaryStat
 }
