@@ -28,8 +28,11 @@ const GUILD_BOUNTY_STAGE_BANDS = Array.from({ length: GUILD_BOUNTY_MAX_STAGE / 1
 /** 현상수배 제한시간(초) */
 const GUILD_BOUNTY_TIME_LIMIT_SEC = 120
 
-/** 전 단계 공통 필요 명중 */
-const GUILD_BOUNTY_REQUIRED_HIT = 263
+/** 1단계 필요 명중 */
+const GUILD_BOUNTY_REQUIRED_HIT_BASE = 140
+
+/** 단계마다 증가하는 필요 명중 */
+const GUILD_BOUNTY_REQUIRED_HIT_INCREMENT = 7
 
 /** 1단계 방어력 */
 const GUILD_BOUNTY_DEFENSE_BASE = 30000
@@ -184,12 +187,17 @@ function getGuildBountyDefense(stage: number): number {
 	return GUILD_BOUNTY_DEFENSE_BASE + (stage - 1) * GUILD_BOUNTY_DEFENSE_INCREMENT
 }
 
+/** 단계 → 필요 명중 (1단계 140, 이후 +7) */
+function getGuildBountyRequiredHit(stage: number): number {
+	return GUILD_BOUNTY_REQUIRED_HIT_BASE + (stage - 1) * GUILD_BOUNTY_REQUIRED_HIT_INCREMENT
+}
+
 /** 팁 페이지 단계 표 데이터 */
 function buildGuildBountyTipsEntries(maxStage = GUILD_BOUNTY_MAX_STAGE): readonly GuildBountyTipsEntry[] {
 	return getGuildBountyStageEntries(maxStage).map(({ stage, clearScore, huntingScore, isHardStage }) => ({
 		stage,
 		defense: getGuildBountyDefense(stage),
-		requiredHit: GUILD_BOUNTY_REQUIRED_HIT,
+		requiredHit: getGuildBountyRequiredHit(stage),
 		clearScore,
 		huntingScore,
 		isHardStage
@@ -201,6 +209,7 @@ const GUILD_BOUNTY_TIPS_ENTRIES = buildGuildBountyTipsEntries()
 export {
 	getGuildBountyCompanionTimings,
 	getGuildBountyDefense,
+	getGuildBountyRequiredHit,
 	getGuildBountyStageEntries,
 	GUILD_BOUNTY_ATTACK_EFFECT_META,
 	GUILD_BOUNTY_ATTACKS,
@@ -220,7 +229,8 @@ export {
 	GUILD_BOUNTY_HARD_STAGE_INTERVAL,
 	GUILD_BOUNTY_MAX_STAGE,
 	GUILD_BOUNTY_NORMAL_MONSTER,
-	GUILD_BOUNTY_REQUIRED_HIT,
+	GUILD_BOUNTY_REQUIRED_HIT_BASE,
+	GUILD_BOUNTY_REQUIRED_HIT_INCREMENT,
 	GUILD_BOUNTY_STAGE_BANDS,
 	GUILD_BOUNTY_TIME_LIMIT_SEC,
 	GUILD_BOUNTY_TIPS_ENTRIES
