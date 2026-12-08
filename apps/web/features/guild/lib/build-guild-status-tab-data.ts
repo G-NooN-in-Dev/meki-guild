@@ -1,17 +1,25 @@
 import {
+	buildComparisonDistribution,
+	countByKey,
+	toLegendLabel
+} from '@/features/guild/lib/build-comparison-distribution'
+import { SLOT_LABELS } from '@/features/guild/lib/guild-week-slot.constants'
+import {
 	getJobChartFill,
 	getJobChartStroke,
 	getJobClassLineChartFill,
 	getJobClassLineChartStroke
 } from '@/features/guild/lib/job-chart-colors'
+import { toJobStackKey } from '@/features/guild/lib/job-stack-key'
+import type { GuildComparisonBucket, GuildComparisonDistribution } from '@/features/guild/types/guild-contents-tab.type'
 import type { ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
 import type {
-	GuildCountBucket,
 	GuildJobClassSlice,
 	GuildJobStackedBar,
 	GuildJobStackedData,
 	GuildJobStackedRow
 } from '@/features/guild/types/guild-status-tab.type'
+import { GUILD_CONTENT_UPDATED_AT, type GuildContentDateRange } from '@/libs/guild-content-dates.constants'
 import { getJobClassLine, JOB_CLASS_LINE_ORDER, JOBS_BY_CLASS_LINE, resolveJobKey } from '@/libs/job-class.constants'
 import { toKoreanUnitAmount } from '@/utils/korean-number-units'
 
@@ -28,44 +36,85 @@ const COMBAT_POWER_BUCKETS = [
 	{ key: 'bucket-6', label: '20경+', min: toKoreanUnitAmount(20, '경') }
 ] as const satisfies ReadonlyArray<{ key: string; label: string; min: bigint }>
 
-/** 전투력 구간별 인원. 전투력이 입력된 길드원만 셉니다. */
-function buildCombatPowerDistribution(members: ParsedGuildMember[]): GuildCountBucket[] {
+/** 전투력이 속한 고정 구간 인덱스. 입력된 전투력만 호출합니다. */
+function resolveCombatPowerBucketIndex(combatPower: bigint): number {
+	let bucketIndex = 0
+
+	// min 이상인 마지막 구간이 해당 구간 (배열이 min 오름차순)
+	COMBAT_POWER_BUCKETS.forEach((bucket, index) => {
+		if (combatPower >= bucket.min) bucketIndex = index
+	})
+
+	return bucketIndex
+}
+
+/** 시점별 전투력 구간 인원 */
+function countCombatPowerBuckets(members: ParsedGuildMember[]): number[] {
 	const counts = COMBAT_POWER_BUCKETS.map(() => 0)
 
 	for (const member of members) {
 		if (!member.hasCombatPower) continue
 
-		// min 이상인 마지막 구간이 해당 구간 (배열이 min 오름차순)
-		let bucketIndex = 0
-		COMBAT_POWER_BUCKETS.forEach((bucket, index) => {
-			if (member.combatPower >= bucket.min) bucketIndex = index
-		})
+		const bucketIndex = resolveCombatPowerBucketIndex(member.combatPower)
 		counts[bucketIndex] = (counts[bucketIndex] ?? 0) + 1
 	}
 
-	return COMBAT_POWER_BUCKETS.map(({ key, label }, index) => ({ key, label, count: counts[index] ?? 0 }))
+	return counts
 }
 
-/** 레벨별 인원(1단위). 최소~최대 레벨 사이에 인원이 없는 레벨도 0으로 채웁니다. */
-function buildLevelDistribution(members: ParsedGuildMember[]): GuildCountBucket[] {
-	const levels = members.filter((member) => member.hasLevel).map((member) => member.level)
+/** 전투력 구간별 인원 (직전/최근). 전투력이 입력된 길드원만 셉니다. */
+function buildCombatPowerDistribution(
+	currentMembers: ParsedGuildMember[],
+	previousMembers: ParsedGuildMember[],
+	dateRange: GuildContentDateRange = GUILD_CONTENT_UPDATED_AT.combatPower
+): GuildComparisonDistribution {
+	const currentCounts = countCombatPowerBuckets(currentMembers)
+	const previousCounts = countCombatPowerBuckets(previousMembers)
 
-	if (levels.length === 0) {
-		return []
+	const buckets: GuildComparisonBucket[] = COMBAT_POWER_BUCKETS.map(({ key, label }, index) => ({
+		key,
+		label,
+		previous: previousCounts[index] ?? 0,
+		current: currentCounts[index] ?? 0
+	}))
+
+	return buildComparisonDistribution(buckets, dateRange)
+}
+
+/**
+ * 레벨별 인원(직전/최근).
+ * 두 시점 중 최소~최대 레벨 사이를 1레벨씩 채워, 인원이 없는 레벨도 0명으로 보여줍니다.
+ */
+function buildLevelDistribution(
+	currentMembers: ParsedGuildMember[],
+	previousMembers: ParsedGuildMember[],
+	dateRange: GuildContentDateRange = GUILD_CONTENT_UPDATED_AT.combatPower
+): GuildComparisonDistribution {
+	const currentLevels = currentMembers.filter((member) => member.hasLevel)
+	const previousLevels = previousMembers.filter((member) => member.hasLevel)
+	const allLevels = [...currentLevels, ...previousLevels].map((member) => member.level)
+
+	if (allLevels.length === 0) {
+		return buildComparisonDistribution([], dateRange)
 	}
 
-	const counts = new Map<number, number>()
-	for (const level of levels) {
-		counts.set(level, (counts.get(level) ?? 0) + 1)
-	}
+	const currentCounts = countByKey(currentLevels, (member) => String(member.level))
+	const previousCounts = countByKey(previousLevels, (member) => String(member.level))
+	const minLevel = Math.min(...allLevels)
+	const maxLevel = Math.max(...allLevels)
 
-	const minLevel = Math.min(...levels)
-	const maxLevel = Math.max(...levels)
+	const buckets: GuildComparisonBucket[] = Array.from({ length: maxLevel - minLevel + 1 }, (_, index) => {
+		const key = String(minLevel + index)
 
-	return Array.from({ length: maxLevel - minLevel + 1 }, (_, index) => {
-		const level = minLevel + index
-		return { key: String(level), label: String(level), count: counts.get(level) ?? 0 }
+		return {
+			key,
+			label: key,
+			previous: previousCounts.get(key) ?? 0,
+			current: currentCounts.get(key) ?? 0
+		}
 	})
+
+	return buildComparisonDistribution(buckets, dateRange)
 }
 
 /** 직업군(5개)별 인원 */
@@ -79,10 +128,14 @@ function buildJobClassSlices(members: ParsedGuildMember[]): GuildJobClassSlice[]
 }
 
 /**
- * 직업군별 직업 분포 (스택 막대).
+ * 직업군별 직업 분포 (직전/최근 나란히 스택).
  * 직업군마다 세부 직업이 달라, 모든 직업을 독립 Bar로 두고 각 행에는 자기 직업군 직업만 값을 채웁니다.
  */
-function buildJobStackedData(members: ParsedGuildMember[]): GuildJobStackedData {
+function buildJobStackedData(
+	currentMembers: ParsedGuildMember[],
+	previousMembers: ParsedGuildMember[],
+	dateRange: GuildContentDateRange = GUILD_CONTENT_UPDATED_AT.combatPower
+): GuildJobStackedData {
 	const bars: GuildJobStackedBar[] = JOB_CLASS_LINE_ORDER.flatMap((classLine) =>
 		JOBS_BY_CLASS_LINE[classLine].map((job) => ({
 			job,
@@ -93,19 +146,32 @@ function buildJobStackedData(members: ParsedGuildMember[]): GuildJobStackedData 
 	)
 
 	const rows: GuildJobStackedRow[] = JOB_CLASS_LINE_ORDER.map((classLine) => {
-		const row: GuildJobStackedRow = { classLine, total: 0 }
+		const row: GuildJobStackedRow = {
+			classLine,
+			previousTotal: 0,
+			currentTotal: 0
+		}
 
 		for (const job of JOBS_BY_CLASS_LINE[classLine]) {
 			// 시트 별칭(아크메이지(불,독) 등)도 같은 직업으로 셉니다.
-			const count = members.filter((member) => resolveJobKey(member.job) === job).length
-			row[job] = count
-			row.total += count
+			const previousCount = previousMembers.filter((member) => resolveJobKey(member.job) === job).length
+			const currentCount = currentMembers.filter((member) => resolveJobKey(member.job) === job).length
+
+			row[toJobStackKey('previous', job)] = previousCount
+			row[toJobStackKey('current', job)] = currentCount
+			row.previousTotal += previousCount
+			row.currentTotal += currentCount
 		}
 
 		return row
 	})
 
-	return { bars, rows }
+	return {
+		bars,
+		rows,
+		previousLabel: toLegendLabel(SLOT_LABELS.previous, dateRange.previous),
+		currentLabel: toLegendLabel(SLOT_LABELS.current, dateRange.current)
+	}
 }
 
 export { buildCombatPowerDistribution, buildJobClassSlices, buildJobStackedData, buildLevelDistribution }

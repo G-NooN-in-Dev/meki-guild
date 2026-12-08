@@ -2,7 +2,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@shared/ui/card'
 import type { ReactNode } from 'react'
 
 import GuildCombatPowerLineChart from '@/features/guild/components/guild-combat-power-line-chart'
-import GuildCountBarChart from '@/features/guild/components/guild-count-bar-chart'
+import GuildComparisonBarChart from '@/features/guild/components/guild-comparison-bar-chart'
 import GuildJobClassPieChart from '@/features/guild/components/guild-job-class-pie-chart'
 import GuildJobStackedBarChart from '@/features/guild/components/guild-job-stacked-bar-chart'
 import type { GuildStatusTabData } from '@/features/guild/types/guild-status-tab.type'
@@ -58,14 +58,18 @@ function GuildStatusPanel({ data }: GuildStatusPanelProps) {
 						)}
 					</ChartCard>
 					<ChartCard title="길드원 전투력 분포">
-						<GuildCountBarChart data={combatPowerDistribution} fill="var(--color-pastel-orange-300)" angledXAxis />
+						<GuildComparisonBarChart
+							distribution={combatPowerDistribution}
+							currentFill="var(--color-pastel-orange-300)"
+							angledXAxis
+						/>
 					</ChartCard>
 				</div>
 			</StatusSection>
 
 			<StatusSection label="레벨">
 				<ChartCard title="길드원 레벨 분포">
-					<GuildCountBarChart data={levelDistribution} fill="var(--color-pastel-navy-300)" tooltipLabelPrefix="Lv. " />
+					<GuildComparisonBarChart distribution={levelDistribution} currentFill="var(--color-pastel-navy-300)" />
 				</ChartCard>
 			</StatusSection>
 
