@@ -3,30 +3,13 @@ import {
 	countByKey,
 	pickSummaryStat
 } from '@/features/guild/lib/build-comparison-distribution'
-import { buildScoreDrops } from '@/features/guild/lib/build-score-drops'
-import { buildScoreScatter } from '@/features/guild/lib/build-score-scatter'
+import { buildScoreDistribution, EXPEDITION_SCORE_BUCKETS } from '@/features/guild/lib/build-score-distribution'
+import { buildScoreMembers } from '@/features/guild/lib/build-score-members'
 import type { GuildComparisonBucket, GuildExpeditionContentData } from '@/features/guild/types/guild-contents-tab.type'
 import type { GuildDashboardChartCard } from '@/features/guild/types/guild-dashboard.type'
 import type { GuildMemberComparison, ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
 import { GUILD_CONTENT_UPDATED_AT } from '@/libs/guild-content-dates.constants'
 import { getGuildExpeditionGradeRank } from '@/libs/guild-expedition-tier.constants'
-import { toKoreanUnitNumber } from '@/utils/korean-number-units'
-
-/**
- * 점수 산점도 눈금 후보. 점수가 낮은 쪽에 몰려 있어 로그 축을 쓰고,
- * 실제 데이터 범위를 감싸는 후보만 골라 씁니다. (3조·2조·1조·5000억 + 낮은 구간 보강)
- */
-const EXPEDITION_TICK_CANDIDATES = [
-	toKoreanUnitNumber(1000, '억'),
-	toKoreanUnitNumber(2000, '억'),
-	toKoreanUnitNumber(3000, '억'),
-	toKoreanUnitNumber(5000, '억'),
-	toKoreanUnitNumber(1, '조'),
-	toKoreanUnitNumber(2, '조'),
-	toKoreanUnitNumber(3, '조'),
-	toKoreanUnitNumber(5, '조'),
-	toKoreanUnitNumber(10, '조')
-] as const
 
 /**
  * 토벌전 티어별 인원(직전/최근).
@@ -55,7 +38,12 @@ function buildTierBuckets(
 	)
 }
 
-/** 토벌전 하위 탭 데이터: 점수/포인트 Card + 티어 분포 + 점수 산점도 + 점수 하락 인원 */
+/** 토벌전 점수 목록. 점수가 입력된 길드원만 포함합니다. */
+function pickExpeditionScores(members: ParsedGuildMember[]): bigint[] {
+	return members.filter((member) => member.expedition.hasScore).map((member) => member.expedition.score)
+}
+
+/** 토벌전 하위 탭 데이터: 점수/포인트 Card + 티어 분포 + 점수 구간 분포 + 길드원 점수 표 */
 function buildGuildExpeditionContentData(
 	cards: GuildDashboardChartCard[],
 	currentMembers: ParsedGuildMember[],
@@ -69,13 +57,13 @@ function buildGuildExpeditionContentData(
 			buildTierBuckets(currentMembers, previousMembers),
 			GUILD_CONTENT_UPDATED_AT.expedition
 		),
-		scoreScatter: buildScoreScatter(
-			comparisons,
-			({ expeditionScore }) => expeditionScore,
-			EXPEDITION_TICK_CANDIDATES,
+		scoreDistribution: buildScoreDistribution(
+			pickExpeditionScores(currentMembers),
+			pickExpeditionScores(previousMembers),
+			EXPEDITION_SCORE_BUCKETS,
 			GUILD_CONTENT_UPDATED_AT.expedition
 		),
-		scoreDrops: buildScoreDrops(comparisons, ({ expeditionScore }) => expeditionScore)
+		memberScores: buildScoreMembers(comparisons, ({ expeditionScore }) => expeditionScore)
 	}
 }
 

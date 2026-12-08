@@ -81,13 +81,13 @@ function GuildContentsPanel({ data }: GuildContentsPanelProps) {
 					{selectedId === 'bounty' ? <GuildBountyContent data={bounty} /> : null}
 					{selectedId === 'expedition' ? <GuildExpeditionContent data={expedition} /> : null}
 					{selectedId === 'rivalry' ? (
-						<GuildScoreContent data={rivalry} scatterFill="var(--color-pastel-green-400)" />
+						<GuildScoreContent data={rivalry} chartFill="var(--color-pastel-green-400)" />
 					) : null}
 					{selectedId === 'training' ? (
-						<GuildScoreContent data={training} scatterFill="var(--color-pastel-purple-400)" />
+						<GuildScoreContent data={training} chartFill="var(--color-pastel-purple-400)" />
 					) : null}
 					{selectedId === 'guild-boss' ? (
-						<GuildScoreContent data={guildBoss} scatterFill="var(--color-pastel-blue-400)" />
+						<GuildScoreContent data={guildBoss} chartFill="var(--color-pastel-blue-400)" />
 					) : null}
 				</div>
 			</section>
