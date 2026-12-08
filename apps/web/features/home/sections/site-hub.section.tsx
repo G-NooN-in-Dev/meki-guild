@@ -1,6 +1,6 @@
 import { Card, CardDescription, CardHeader, CardTitle } from '@shared/ui/card'
 import { cn } from '@shared/ui/utils'
-import { BookOpenIcon, ChevronRightIcon, UsersIcon } from 'lucide-react'
+import { BookOpenIcon, ChevronRightIcon, ScrollTextIcon, UsersIcon } from 'lucide-react'
 import Link from 'next/link'
 
 import HomeSeasonsSection from '@/features/home/components/home-seasons-section'
@@ -17,10 +17,16 @@ const HUB_ENTRIES = [
 		title: '정보 / 팁',
 		description: '동료·유물·스테이지 등 길드 운영과 성장에 도움이 되는 참고 자료입니다.',
 		icon: BookOpenIcon
+	},
+	{
+		href: '/patch-notes',
+		title: '패치노트',
+		description: '게임 업데이트 내역을 일자·카테고리별로 모아 둔 공간입니다.',
+		icon: ScrollTextIcon
 	}
 ] as const
 
-/** 사이트 진입 허브 — 길드 정보와 정보/팁을 큰 카드로 나눕니다. */
+/** 사이트 진입 허브 — 길드 정보·정보/팁·패치노트를 큰 카드로 나눕니다. */
 function SiteHubSection() {
 	return (
 		<section className="flex w-full min-w-0 flex-1 flex-col justify-center gap-8 py-6 md:gap-10 md:py-10">
@@ -32,7 +38,7 @@ function SiteHubSection() {
 				<HomeSeasonsSection />
 			</div>
 
-			<div className="mx-auto grid w-full max-w-3xl gap-4 md:grid-cols-2 md:gap-6">
+			<div className="mx-auto grid w-full max-w-5xl gap-4 md:grid-cols-3 md:gap-6">
 				{HUB_ENTRIES.map((entry) => {
 					const Icon = entry.icon
 
@@ -46,18 +52,26 @@ function SiteHubSection() {
 						>
 							<Card
 								className={cn(
-									'border-grayscale-200 shadow-soft hover:border-grayscale-300 group-hover:bg-grayscale-50 h-full duration-200 hover:scale-105'
+									'border-grayscale-200 shadow-soft hover:border-grayscale-300 group-hover:bg-grayscale-50 h-full py-0 duration-200 hover:scale-105'
 								)}
 							>
-								<CardHeader className="gap-3 p-6 md:gap-4 md:p-8">
-									<div className="flex items-start justify-between gap-3">
-										<span className="bg-grayscale-100 text-grayscale-700 flex size-11 items-center justify-center rounded-xl md:size-12">
-											<Icon className="size-5 md:size-6" aria-hidden />
-										</span>
-										<ChevronRightIcon className="text-grayscale-400 group-hover:text-grayscale-600 size-5 shrink-0 transition-colors" />
+								<CardHeader className="gap-1.5 px-3 py-3 md:gap-4 md:p-8">
+									{/* 모바일: 아이콘+제목 | >  / 데스크탑: 아이콘 | > */}
+									<div className="flex items-center justify-between gap-3">
+										<div className="flex min-w-0 items-center gap-2.5">
+											<span className="bg-grayscale-100 text-grayscale-700 flex size-8 shrink-0 items-center justify-center rounded-lg md:size-12 md:rounded-xl">
+												<Icon className="size-3.5 md:size-6" aria-hidden />
+											</span>
+											<CardTitle className="text-grayscale-900 text-base font-semibold md:hidden">
+												{entry.title}
+											</CardTitle>
+										</div>
+										<ChevronRightIcon className="text-grayscale-400 group-hover:text-grayscale-600 size-4 shrink-0 transition-colors md:size-5" />
 									</div>
-									<CardTitle className="text-grayscale-900 text-xl font-semibold md:text-2xl">{entry.title}</CardTitle>
-									<CardDescription className="text-grayscale-600 text-sm md:text-base">
+									<CardTitle className="text-grayscale-900 hidden text-2xl font-semibold md:block">
+										{entry.title}
+									</CardTitle>
+									<CardDescription className="text-grayscale-600 line-clamp-2 text-xs leading-snug md:line-clamp-none md:text-base md:leading-normal">
 										{entry.description}
 									</CardDescription>
 								</CardHeader>

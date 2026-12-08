@@ -86,6 +86,11 @@ const NAV_ITEMS: NavItem[] = [
 		label: '정보/팁',
 		// 팁 허브 레지스트리와 동기화 — 새 팁 추가 시 모바일 하위 메뉴도 함께 갱신됩니다
 		children: buildTipsNavChildGroups()
+	},
+	{
+		type: 'link',
+		href: '/patch-notes',
+		label: '패치노트'
 	}
 ]
 
