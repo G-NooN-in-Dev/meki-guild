@@ -85,9 +85,9 @@ function buildGuildContentsTabData({
 		rivalryTrainingRankSeries: pickRankSeries(cards, RIVALRY_TRAINING_RANK_SPECS),
 		bounty: buildGuildBountyContentData(cards, currentMembers, previousMembers),
 		expedition: buildGuildExpeditionContentData(cards, currentMembers, previousMembers, comparisons),
-		rivalry: buildGuildScoreContentData('rivalry', cards, comparisons),
-		training: buildGuildScoreContentData('training', cards, comparisons),
-		guildBoss: buildGuildScoreContentData('guild-boss', cards, comparisons)
+		rivalry: buildGuildScoreContentData('rivalry', cards, currentMembers, previousMembers, comparisons),
+		training: buildGuildScoreContentData('training', cards, currentMembers, previousMembers, comparisons),
+		guildBoss: buildGuildScoreContentData('guild-boss', cards, currentMembers, previousMembers, comparisons)
 	}
 }
 

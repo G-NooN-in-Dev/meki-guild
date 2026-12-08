@@ -1,13 +1,13 @@
 import GuildChartCard from '@/features/guild/components/guild-chart-card'
+import GuildComparisonBarChart from '@/features/guild/components/guild-comparison-bar-chart'
 import GuildScoreDropList from '@/features/guild/components/guild-score-drop-list'
-import GuildScoreScatterChart from '@/features/guild/components/guild-score-scatter-chart'
 import GuildSummaryStatCard from '@/features/guild/components/guild-summary-stat-card'
 import type { GuildScoreContentData } from '@/features/guild/types/guild-contents-tab.type'
 
 type GuildScoreContentProps = {
 	data: GuildScoreContentData
-	/** 산점도 점 색 (컨텐츠별 대표색) */
-	scatterFill: string
+	/** 최근 막대 색 (컨텐츠별 대표색) */
+	chartFill: string
 }
 
 /**
@@ -16,8 +16,8 @@ type GuildScoreContentProps = {
  * 2) 점수 분포
  * 3) 점수 하락 인원
  */
-function GuildScoreContent({ data, scatterFill }: GuildScoreContentProps) {
-	const { score, scoreDrops, scoreScatter } = data
+function GuildScoreContent({ data, chartFill }: GuildScoreContentProps) {
+	const { score, scoreDrops, scoreDistribution } = data
 
 	return (
 		<div className="flex min-w-0 flex-col gap-4">
@@ -27,7 +27,7 @@ function GuildScoreContent({ data, scatterFill }: GuildScoreContentProps) {
 
 			<section aria-label="점수 분포" className="min-w-0">
 				<GuildChartCard title="점수 분포">
-					<GuildScoreScatterChart data={scoreScatter} fill={scatterFill} />
+					<GuildComparisonBarChart distribution={scoreDistribution} currentFill={chartFill} angledXAxis />
 				</GuildChartCard>
 			</section>
 
