@@ -41,9 +41,24 @@ type GuildScoreListMember = {
 	diffPercentValue: number | null
 }
 
+/** 현상수배 단계 표 한 행 */
+type GuildBountyStageListMember = {
+	name: string
+	stageLabel: string
+	/** 정렬용 현재 단계 */
+	stageValue: number
+	diffLabel: string | null
+	/** 정렬용 단계 변화량. 비교 불가면 null */
+	diffValue: number | null
+	/** 단계 동률 시 정렬용 전투력. bigint 문자열 */
+	combatPowerValue: string
+}
+
 type GuildBountyContentData = {
 	huntingScore: GuildSummaryStat
 	stageDistribution: GuildComparisonDistribution
+	/** 현재 길드원 클리어 단계·변화량 (탈퇴·미입력 제외) */
+	memberStages: GuildBountyStageListMember[]
 }
 
 type GuildExpeditionContentData = {
@@ -83,6 +98,7 @@ type GuildContentsTabData = {
 
 export type {
 	GuildBountyContentData,
+	GuildBountyStageListMember,
 	GuildComparisonBucket,
 	GuildComparisonDistribution,
 	GuildContentId,

@@ -1,3 +1,4 @@
+import { buildBountyStageMembers } from '@/features/guild/lib/build-bounty-stage-members'
 import {
 	buildComparisonDistribution,
 	countByKey,
@@ -5,7 +6,7 @@ import {
 } from '@/features/guild/lib/build-comparison-distribution'
 import type { GuildBountyContentData, GuildComparisonBucket } from '@/features/guild/types/guild-contents-tab.type'
 import type { GuildDashboardChartCard } from '@/features/guild/types/guild-dashboard.type'
-import type { ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
+import type { GuildMemberComparison, ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
 import { GUILD_CONTENT_UPDATED_AT } from '@/libs/guild-content-dates.constants'
 
 /**
@@ -41,18 +42,20 @@ function buildBountyStageBuckets(
 	})
 }
 
-/** 현상수배 하위 탭 데이터: 총 사냥실적 Card + 클리어 단계 분포 */
+/** 현상수배 하위 탭 데이터: 총 사냥실적 Card + 클리어 단계 분포 + 길드원 단계 표 */
 function buildGuildBountyContentData(
 	cards: GuildDashboardChartCard[],
 	currentMembers: ParsedGuildMember[],
-	previousMembers: ParsedGuildMember[]
+	previousMembers: ParsedGuildMember[],
+	comparisons: GuildMemberComparison[]
 ): GuildBountyContentData {
 	return {
 		huntingScore: pickSummaryStat(cards, 'bounty', 'totalHuntingScore', '사냥실적 총합'),
 		stageDistribution: buildComparisonDistribution(
 			buildBountyStageBuckets(currentMembers, previousMembers),
 			GUILD_CONTENT_UPDATED_AT.bounty
-		)
+		),
+		memberStages: buildBountyStageMembers(comparisons)
 	}
 }
 
