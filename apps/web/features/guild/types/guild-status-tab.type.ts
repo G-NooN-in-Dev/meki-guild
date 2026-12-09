@@ -2,12 +2,22 @@ import type { GuildComparisonDistribution } from '@/features/guild/types/guild-c
 import type { GuildMetricSeries } from '@/features/guild/types/guild-dashboard.type'
 import type { JobClassLine } from '@/libs/job-class.constants'
 
+/** 직업군 파이 조각 안, 세부 직업 1개 */
+type GuildJobClassJobCount = {
+	job: string
+	count: number
+	fill: string
+	stroke: string
+}
+
 /** 직업군 파이 차트 조각 */
 type GuildJobClassSlice = {
 	classLine: JobClassLine
 	count: number
 	fill: string
 	stroke: string
+	/** 해당 직업군 안 직업별 인원 (툴팁용) */
+	jobs: GuildJobClassJobCount[]
 }
 
 /** 스택 막대에서 직업 1개 = 독립 Bar 1개 */
@@ -51,4 +61,11 @@ type GuildStatusTabData = {
 	jobStacked: GuildJobStackedData
 }
 
-export type { GuildJobClassSlice, GuildJobStackedBar, GuildJobStackedData, GuildJobStackedRow, GuildStatusTabData }
+export type {
+	GuildJobClassJobCount,
+	GuildJobClassSlice,
+	GuildJobStackedBar,
+	GuildJobStackedData,
+	GuildJobStackedRow,
+	GuildStatusTabData
+}

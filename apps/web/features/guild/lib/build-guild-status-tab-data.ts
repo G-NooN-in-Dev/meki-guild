@@ -20,7 +20,7 @@ import type {
 	GuildJobStackedRow
 } from '@/features/guild/types/guild-status-tab.type'
 import { GUILD_CONTENT_UPDATED_AT, type GuildContentDateRange } from '@/libs/guild-content-dates.constants'
-import { getJobClassLine, JOB_CLASS_LINE_ORDER, JOBS_BY_CLASS_LINE, resolveJobKey } from '@/libs/job-class.constants'
+import { JOB_CLASS_LINE_ORDER, JOBS_BY_CLASS_LINE, resolveJobKey } from '@/libs/job-class.constants'
 import { toKoreanUnitAmount } from '@/utils/korean-number-units'
 
 /**
@@ -117,14 +117,28 @@ function buildLevelDistribution(
 	return buildComparisonDistribution(buckets, dateRange)
 }
 
-/** 직업군(5개)별 인원 */
+/** 직업군(5개)별 인원 + 직업군 안 직업 분포(툴팁용) */
 function buildJobClassSlices(members: ParsedGuildMember[]): GuildJobClassSlice[] {
-	return JOB_CLASS_LINE_ORDER.map((classLine) => ({
-		classLine,
-		count: members.filter((member) => getJobClassLine(member.job) === classLine).length,
-		fill: getJobClassLineChartFill(classLine),
-		stroke: getJobClassLineChartStroke(classLine)
-	}))
+	return JOB_CLASS_LINE_ORDER.map((classLine) => {
+		const jobs = JOBS_BY_CLASS_LINE[classLine].map((job) => {
+			const count = members.filter((member) => resolveJobKey(member.job) === job).length
+
+			return {
+				job,
+				count,
+				fill: getJobChartFill(job),
+				stroke: getJobChartStroke(job)
+			}
+		})
+
+		return {
+			classLine,
+			count: jobs.reduce((sum, job) => sum + job.count, 0),
+			fill: getJobClassLineChartFill(classLine),
+			stroke: getJobClassLineChartStroke(classLine),
+			jobs
+		}
+	})
 }
 
 /**

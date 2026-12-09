@@ -48,20 +48,17 @@ type LegendItemProps = {
 /** 직전 스택은 같은 직업색에 투명도만 낮춰 최근과 구분합니다. */
 const PREVIOUS_FILL_OPACITY = 0.45
 
-/** 막대 조각이 이 높이(px) 미만이면 숫자 라벨을 숨깁니다. */
-const MIN_LABEL_SEGMENT_HEIGHT = 14
-
 /** row에서 시점별 직업 인원. 키가 없거나 숫자가 아니면 0 */
 function readJobCount(row: GuildJobStackedRow, slot: 'previous' | 'current', job: string): number {
 	const value = row[toJobStackKey(slot, job)]
 	return typeof value === 'number' ? value : 0
 }
 
-/** 조각 가운데에 인원 수를 표시합니다. 0명·낮은 조각은 생략합니다. */
+/** 조각 가운데에 인원 수를 표시합니다. 0명만 생략합니다. */
 function renderSegmentLabel({ x, y, width, height, value }: SegmentLabelProps): ReactElement {
 	const [left, top, w, h] = [x, y, width, height].map(Number) as [number, number, number, number]
 
-	if (typeof value !== 'number' || value <= 0 || h < MIN_LABEL_SEGMENT_HEIGHT) {
+	if (typeof value !== 'number' || value <= 0) {
 		return <g />
 	}
 

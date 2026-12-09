@@ -14,28 +14,39 @@ type GuildJobClassPieChartProps = {
 type PieTooltipProps = {
 	active?: boolean
 	payload?: ReadonlyArray<{ payload?: GuildJobClassSlice }>
-	total: number
 }
 
-/** 툴팁: 직업군 · 인원 수 · 비율 */
-function PieTooltip({ active, payload, total }: PieTooltipProps): ReactNode {
+/** 툴팁: 직업군 헤더 + 해당 직업군 안 직업별 인원 (바깥 라벨에 총원이 있으므로 비율은 생략) */
+function PieTooltip({ active, payload }: PieTooltipProps): ReactNode {
 	const slice = payload?.[0]?.payload
 
 	if (!active || !slice) {
 		return null
 	}
 
-	const percent = total > 0 ? Math.round((slice.count / total) * 1000) / 10 : 0
+	// 0명 직업은 생략해 툴팁을 짧게 유지합니다.
+	const jobsWithMembers = slice.jobs.filter((job) => job.count > 0)
 
 	return (
-		<div className="border-grayscale-200 bg-card rounded-lg border px-3 py-2 text-xs shadow-md">
-			<p className="text-grayscale-500 dark:text-grayscale-700 mb-1 flex items-center gap-1.5">
+		<div className="border-grayscale-200 bg-card min-w-36 rounded-lg border px-3 py-2 text-xs shadow-md">
+			<p className="text-grayscale-500 dark:text-grayscale-700 mb-1.5 flex items-center gap-1.5">
 				<span className="inline-block size-2 rounded-full" style={{ backgroundColor: slice.stroke }} aria-hidden />
 				{slice.classLine}
 			</p>
-			<p className="text-grayscale-900 font-semibold tabular-nums">
-				{slice.count}명 <span className="text-grayscale-500 dark:text-grayscale-700 font-normal">({percent}%)</span>
-			</p>
+			<ul className="flex flex-col gap-1.5">
+				{jobsWithMembers.map(({ job, count, stroke }) => (
+					<li
+						key={job}
+						className="text-grayscale-900 flex items-baseline justify-between gap-3 font-semibold tabular-nums"
+					>
+						<span className="text-grayscale-700 flex items-center gap-1.5 font-medium">
+							<span className="inline-block size-2 rounded-full" style={{ backgroundColor: stroke }} aria-hidden />
+							{job}
+						</span>
+						{count}명
+					</li>
+				))}
+			</ul>
 		</div>
 	)
 }
@@ -67,7 +78,7 @@ const ACTIVE_SECTOR_GROW_PX = 6
 /** 조각 라벨 글자색. 슬라이스 색(밝은 pastel)을 쓰면 라이트 모드에서 흐려 중간 톤 gray 로 고정합니다. */
 const PIE_LABEL_FILL = 'var(--color-grayscale-700)'
 
-/** 직업군(5개) 인원 비중 파이 차트. 라벨은 조각 바깥에 `직업군 N명`으로 표시합니다. */
+/** 직업군(5개) 인원 비중 파이 차트. 바깥 라벨은 `직업군 N명`, 툴팁은 직업군 안 직업 분포입니다. */
 function GuildJobClassPieChart({ slices }: GuildJobClassPieChartProps) {
 	const total = slices.reduce((sum, slice) => sum + slice.count, 0)
 
@@ -79,7 +90,7 @@ function GuildJobClassPieChart({ slices }: GuildJobClassPieChartProps) {
 		<div className={cn('h-64 w-full min-w-0', RECHARTS_FOCUS_OUTLINE_RESET_CLASS)}>
 			<ResponsiveContainer width="100%" height="100%">
 				<PieChart accessibilityLayer={false}>
-					<Tooltip content={<PieTooltip total={total} />} />
+					<Tooltip content={<PieTooltip />} />
 					<Pie
 						data={slices.filter((slice) => slice.count > 0)}
 						dataKey="count"
