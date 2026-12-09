@@ -10,6 +10,7 @@ import { useState } from 'react'
 import GuildMemberDetailCards from '@/features/guild/components/guild-member-detail-cards'
 import GuildMemberRankCard from '@/features/guild/components/guild-member-rank-card'
 import GuildMemberRivalCard from '@/features/guild/components/guild-member-rival-card'
+import MemberPortraitSelect from '@/features/guild/components/member-portrait-select'
 import MemberSelect, { type MemberSelectOption } from '@/features/guild/components/member-select'
 import { GUILD_REGISTER_PATH } from '@/features/guild/lib/guild-nav'
 import type { GuildDetailRosterData } from '@/features/guild/types/guild-detail-roster.type'
@@ -55,7 +56,7 @@ function GuildMemberInfoSection({ roster }: GuildMemberInfoSectionProps) {
 				</div>
 			</header>
 
-			{/* 1. 멤버 선택 */}
+			{/* 1. 멤버 선택 — 모바일 Select / md+ 초상화 */}
 			<Card size="sm" className="min-w-0">
 				<CardContent className="">
 					<MemberSelect
@@ -64,7 +65,15 @@ function GuildMemberInfoSection({ roster }: GuildMemberInfoSectionProps) {
 						members={memberOptions}
 						value={selectedName}
 						onValueChange={setSelectedName}
-						className="w-full lg:max-w-sm"
+						className="w-full md:hidden"
+					/>
+					<MemberPortraitSelect
+						label="길드원"
+						description="정보를 확인할 길드원을 선택하세요."
+						members={memberOptions}
+						value={selectedName}
+						onValueChange={setSelectedName}
+						className="hidden w-full md:block"
 					/>
 				</CardContent>
 			</Card>
