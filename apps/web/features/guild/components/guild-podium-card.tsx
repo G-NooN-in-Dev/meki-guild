@@ -23,8 +23,8 @@ const SCORE_TONE_CLASS_NAME = {
 	neutral: 'text-grayscale-800'
 } as const satisfies Record<PodiumScoreTone, string>
 
-/** 카드 배치. row=순위순 나열(Marquee), stage=2-1-3 단상 */
-type PodiumLayout = 'row' | 'stage'
+/** 카드 배치. row=순위순 가로 나열(Marquee), stage=2-1-3 단상, list=1·2·3 세로 나열(Dialog 등 좁은 열) */
+type PodiumLayout = 'row' | 'stage' | 'list'
 
 /**
  * 단상 블록 높이·색 (1등 금 · 2등 은 · 3등 동).
@@ -95,7 +95,31 @@ function StagePlace({ winner, scoreTone }: PodiumPlaceProps) {
 	)
 }
 
-/** 부문 1장: 라벨 + 시상자. layout에 따라 순위순 나열 또는 단상 형태. */
+/** 좁은 열용 한 줄: 순위 · 이름 · 점수 (직업은 이름 아래) */
+function ListPlace({ winner, scoreTone }: PodiumPlaceProps) {
+	const { job, name, rank, scoreLabel } = winner
+
+	const rankClassName = RANK_TEXT_CLASS_NAME[rank as 1 | 2 | 3] ?? 'text-grayscale-500 dark:text-grayscale-700'
+
+	return (
+		<div className="flex min-w-0 items-start gap-1.5">
+			<span className={cn('w-3 shrink-0 pt-0.5 text-center text-xs font-bold tabular-nums', rankClassName)}>
+				{rank}
+			</span>
+			<div className="min-w-0 flex-1">
+				<p className="text-grayscale-900 truncate text-xs font-semibold">
+					<MemberDisplayName name={name} />
+				</p>
+				<JobBadge job={job} className="mt-0.5 max-w-full truncate text-[10px]" />
+			</div>
+			<p className={cn('shrink-0 pt-0.5 text-xs font-semibold tabular-nums', SCORE_TONE_CLASS_NAME[scoreTone])}>
+				{scoreLabel}
+			</p>
+		</div>
+	)
+}
+
+/** 부문 1장: 라벨 + 시상자. layout에 따라 가로·단상·세로 목록. */
 function GuildPodiumCard({ slot, className, scoreTone = 'growth', layout = 'row' }: GuildPodiumCardProps) {
 	const { criteriaDate, key, label, winners } = slot
 
@@ -110,10 +134,10 @@ function GuildPodiumCard({ slot, className, scoreTone = 'growth', layout = 'row'
 				className
 			)}
 		>
-			<header className="flex items-baseline justify-between gap-3">
-				<p className="text-grayscale-800 text-sm font-semibold">{label}</p>
+			<header className="flex items-baseline justify-between gap-2">
+				<p className="text-grayscale-800 min-w-0 truncate text-sm font-semibold">{label}</p>
 				{criteriaDate ? (
-					<p className="text-grayscale-400 dark:text-grayscale-700 text-xs tabular-nums">
+					<p className="text-grayscale-400 dark:text-grayscale-700 shrink-0 text-xs tabular-nums">
 						기준 {formatDate(criteriaDate, 'MM.DD')}
 					</p>
 				) : null}
@@ -123,6 +147,12 @@ function GuildPodiumCard({ slot, className, scoreTone = 'growth', layout = 'row'
 				<div className="flex items-end justify-center gap-1">
 					{stageWinners.map((winner) => (
 						<StagePlace key={`${key}-${winner.rank}-${winner.name}`} winner={winner} scoreTone={scoreTone} />
+					))}
+				</div>
+			) : layout === 'list' ? (
+				<div className="flex flex-col gap-1.5">
+					{winners.map((winner) => (
+						<ListPlace key={`${key}-${winner.rank}-${winner.name}`} winner={winner} scoreTone={scoreTone} />
 					))}
 				</div>
 			) : (
