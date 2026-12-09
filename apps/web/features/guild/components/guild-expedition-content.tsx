@@ -25,17 +25,14 @@ function GuildExpeditionContent({ data }: GuildExpeditionContentProps) {
 				<GuildSummaryStatCard stat={guildPoints} />
 			</section>
 
-			<section aria-label="티어 분포" className="min-w-0">
-				<GuildChartCard title="전체 길드원 토벌전 티어 분포">
+			<section aria-label="점수 및 티어 분포" className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2">
+				<GuildChartCard title="티어 분포">
 					<GuildComparisonBarChart
 						distribution={tierDistribution}
 						currentFill="var(--color-pastel-orange-300)"
 						angledXAxis
 					/>
 				</GuildChartCard>
-			</section>
-
-			<section aria-label="점수 분포" className="min-w-0">
 				<GuildChartCard title="점수 분포">
 					<GuildComparisonBarChart
 						distribution={scoreDistribution}

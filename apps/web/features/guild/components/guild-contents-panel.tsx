@@ -42,7 +42,7 @@ function GuildContentsPanel({ data }: GuildContentsPanelProps) {
 
 	return (
 		<div className="flex min-w-0 flex-col gap-4">
-			<section aria-label="순위" className="grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-2">
+			<section aria-label="순위" className="grid min-w-0 grid-cols-1 gap-4 sm:grid-cols-2">
 				<ChartCard title="토벌전 · 현상수배 순위">
 					<GuildRankLineChart series={expeditionBountyRankSeries} />
 				</ChartCard>

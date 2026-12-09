@@ -49,7 +49,7 @@ function GuildStatusPanel({ data }: GuildStatusPanelProps) {
 	return (
 		<div className="flex min-w-0 flex-col gap-4">
 			<StatusSection label="전투력">
-				<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+				<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
 					<ChartCard title="최근 3주 총 전투력">
 						{combatPowerSeries ? (
 							<GuildCombatPowerLineChart series={combatPowerSeries} />
@@ -74,7 +74,7 @@ function GuildStatusPanel({ data }: GuildStatusPanelProps) {
 			</StatusSection>
 
 			<StatusSection label="직업">
-				<div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+				<div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
 					<ChartCard title="직업군 분포">
 						<GuildJobClassPieChart slices={jobClassSlices} />
 					</ChartCard>
