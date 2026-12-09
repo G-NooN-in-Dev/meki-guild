@@ -56,39 +56,45 @@ function GuildMemberInfoSection({ roster }: GuildMemberInfoSectionProps) {
 				</div>
 			</header>
 
-			{/* 1. 멤버 선택 — 모바일 Select / md+ 초상화 */}
-			<Card size="sm" className="min-w-0">
-				<CardContent className="">
-					<MemberSelect
-						label="길드원"
-						description="정보를 확인할 길드원을 선택하세요."
-						members={memberOptions}
-						value={selectedName}
-						onValueChange={setSelectedName}
-						className="w-full md:hidden"
-					/>
-					<MemberPortraitSelect
-						label="길드원"
-						description="정보를 확인할 길드원을 선택하세요."
-						members={memberOptions}
-						value={selectedName}
-						onValueChange={setSelectedName}
-						className="hidden w-full md:block"
-					/>
-				</CardContent>
-			</Card>
+			{/* 1. 멤버 선택, 2. 라이벌과 비교하기 */}
+			<div
+				className={cn(
+					'grid min-w-0 grid-cols-1 gap-6',
+					selectedName && selectedCharts && 'sm:grid-cols-2 sm:items-start'
+				)}
+			>
+				<Card size="sm" className="min-w-0">
+					<CardContent className="">
+						<MemberSelect
+							label="길드원"
+							description="정보를 확인할 길드원을 선택하세요."
+							members={memberOptions}
+							value={selectedName}
+							onValueChange={setSelectedName}
+							className="w-full xl:hidden"
+						/>
+						<MemberPortraitSelect
+							label="길드원"
+							description="정보를 확인할 길드원을 선택하세요."
+							members={memberOptions}
+							value={selectedName}
+							onValueChange={setSelectedName}
+							className="hidden w-full xl:block"
+						/>
+					</CardContent>
+				</Card>
+
+				{selectedName && selectedCharts ? (
+					<GuildMemberRivalCard selectedName={selectedName} members={memberOptions} chartsByMember={chartsByMember} />
+				) : null}
+			</div>
 
 			{selectedName && selectedCharts ? (
-				<>
-					{/* 2. 라이벌과 비교하기 */}
-					<GuildMemberRivalCard selectedName={selectedName} members={memberOptions} chartsByMember={chartsByMember} />
-
-					{/* 3. 길드 내 순위 (최근 3주), 4. 상세 데이터 */}
-					<div className="tab:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] tab:items-start grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
-						<GuildMemberRankCard charts={selectedCharts} />
-						<GuildMemberDetailCards charts={selectedCharts} />
-					</div>
-				</>
+				/* 3. 길드 내 순위 (최근 3주), 4. 상세 데이터 */
+				<div className="tab:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] tab:items-start grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
+					<GuildMemberRankCard charts={selectedCharts} />
+					<GuildMemberDetailCards charts={selectedCharts} />
+				</div>
 			) : (
 				<p className="text-grayscale-500 py-8 text-center text-sm">표시할 길드원 데이터가 없습니다.</p>
 			)}

@@ -27,7 +27,7 @@ type MemberPortraitSelectProps = {
 }
 
 /**
- * md+ 전용 길드원 초상화 선택 UI.
+ * xl+ 전용 길드원 초상화 선택 UI.
  */
 function MemberPortraitSelect({
 	label,

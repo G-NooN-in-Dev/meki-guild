@@ -34,7 +34,7 @@ function GuildMemberRivalCard({ selectedName, members, chartsByMember }: GuildMe
 	return (
 		<Card size="sm" className="min-w-0">
 			<CardContent className="flex flex-col gap-3">
-				{/* 모바일 Select / md+ 초상화 */}
+				{/* 모바일 Select / xl+ 초상화 */}
 				<MemberSelect
 					label="라이벌과 비교하기"
 					description="비교할 라이벌 길드원을 선택하세요."
@@ -42,7 +42,7 @@ function GuildMemberRivalCard({ selectedName, members, chartsByMember }: GuildMe
 					value={activeRivalName}
 					onValueChange={setRivalName}
 					excludeName={selectedName}
-					className="w-full md:hidden"
+					className="w-full xl:hidden"
 				/>
 				<MemberPortraitSelect
 					label="라이벌과 비교하기"
@@ -53,7 +53,7 @@ function GuildMemberRivalCard({ selectedName, members, chartsByMember }: GuildMe
 					excludeName={selectedName}
 					selectionSummaryLabel="선택한 라이벌"
 					allowDeselect
-					className="hidden w-full md:block"
+					className="hidden w-full xl:block"
 				/>
 				<Button type="button" disabled={!canCompare} onClick={() => setIsOpen(true)} className="w-full lg:w-auto">
 					비교하기
