@@ -1,6 +1,7 @@
 import { Badge } from '@shared/ui/badge'
 
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
+import JobReleaseOrderClassLineSummary from '@/features/tips/components/job-release-order/job-release-order-class-line-summary'
 import JobReleaseOrderTable from '@/features/tips/components/job-release-order/job-release-order-table'
 import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
 
@@ -32,7 +33,10 @@ function JobReleaseOrderSection() {
 				</header>
 			</div>
 
-			<JobReleaseOrderTable />
+			<div className="flex flex-col gap-6 md:gap-8">
+				<JobReleaseOrderClassLineSummary />
+				<JobReleaseOrderTable />
+			</div>
 		</section>
 	)
 }

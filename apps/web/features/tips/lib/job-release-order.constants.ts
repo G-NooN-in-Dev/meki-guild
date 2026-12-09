@@ -1,5 +1,10 @@
 import type { JobReleaseEntry, JobReleaseTableRow } from '@/features/tips/types/job-release-order.type'
-import { getJobClassLine } from '@/libs/job-class.constants'
+import {
+	getJobClassLine,
+	JOB_CLASS_LINE_ORDER,
+	JOBS_BY_CLASS_LINE,
+	type JobClassLine
+} from '@/libs/job-class.constants'
 
 /**
  * 원작 메이플스토리 직업 출시 순서.
@@ -173,6 +178,14 @@ function getJobReleaseStats(entries: readonly JobReleaseEntry[] = JOB_RELEASE_EN
 }
 
 export const JOB_RELEASE_STATS = getJobReleaseStats()
+
+/**
+ * 메키에 출시된 직업 수 (직업군별).
+ * 길드 직업 상수(JOBS_BY_CLASS_LINE)와 동일하게 맞춰, 직업이 추가되면 같이 바뀝니다.
+ */
+export const JOB_RELEASE_CLASS_LINE_COUNTS = Object.fromEntries(
+	JOB_CLASS_LINE_ORDER.map((classLine) => [classLine, JOBS_BY_CLASS_LINE[classLine].length])
+) as Record<JobClassLine, number>
 
 const RELEASED_ENTRIES = sortReleasedEntriesByMekiDate(
 	JOB_RELEASE_ENTRIES.filter((entry) => isMapleIdleReleasedJob(entry.job))
