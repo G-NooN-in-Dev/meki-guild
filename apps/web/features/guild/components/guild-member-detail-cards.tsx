@@ -14,7 +14,7 @@ type GuildMemberDetailCardsProps = {
 /** 항목별 Card. 세부 항목마다 최신 값과 직전 대비 증감량·증감율을 보여줍니다. */
 function GuildMemberDetailCards({ charts }: GuildMemberDetailCardsProps) {
 	return (
-		<div className="xs:grid-cols-2 grid min-w-0 grid-cols-1 gap-4 lg:grid-cols-3">
+		<div className="xs:grid-cols-2 grid min-w-0 grid-cols-1 gap-4">
 			{GUILD_MEMBER_INFO_SECTIONS.map((section) => {
 				const { id, rows, title } = section
 				const { metricSeries, rankSeries } = charts[id]

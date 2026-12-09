@@ -20,7 +20,7 @@ type GuildMemberInfoSectionProps = {
 }
 
 /**
- * 길드원 정보 페이지 본문 (세로 4섹션).
+ * 길드원 정보 페이지 본문.
  * 1. 멤버 선택(기본값: 첫 번째 길드원) → 2. 라이벌과 비교하기 → 3. 길드 내 순위 → 4. 상세 데이터
  */
 function GuildMemberInfoSection({ roster }: GuildMemberInfoSectionProps) {
@@ -83,11 +83,11 @@ function GuildMemberInfoSection({ roster }: GuildMemberInfoSectionProps) {
 					{/* 2. 라이벌과 비교하기 */}
 					<GuildMemberRivalCard selectedName={selectedName} members={memberOptions} chartsByMember={chartsByMember} />
 
-					{/* 3. 길드 내 순위 (최근 3주) */}
-					<GuildMemberRankCard charts={selectedCharts} />
-
-					{/* 4. 상세 데이터 */}
-					<GuildMemberDetailCards charts={selectedCharts} />
+					{/* 3. 길드 내 순위 (최근 3주), 4. 상세 데이터 */}
+					<div className="tab:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] tab:items-start grid min-w-0 grid-cols-1 gap-6 xl:grid-cols-2">
+						<GuildMemberRankCard charts={selectedCharts} />
+						<GuildMemberDetailCards charts={selectedCharts} />
+					</div>
 				</>
 			) : (
 				<p className="text-grayscale-500 py-8 text-center text-sm">표시할 길드원 데이터가 없습니다.</p>
