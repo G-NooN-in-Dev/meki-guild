@@ -10,7 +10,7 @@ import { type ReactNode } from 'react'
 
 import useMediaQuery from '@/hooks/use-media-query'
 
-/** 코딩 가이드 lg 기준 — 데스크탑 Collapsible / 미만 Dialog */
+/** lg 기준 — 데스크탑 Collapsible / 미만 Dialog */
 const DESKTOP_MEDIA_QUERY = '(min-width: 1024px)'
 
 type TipsReferenceDisclosureProps = {

@@ -33,7 +33,7 @@ function GuildBountyContent({ data }: GuildBountyContentProps) {
 			</section>
 
 			<section aria-label="길드원 단계" className="min-w-0">
-				<GuildChartCard title={`길드원 단계 (${memberStages.length} 명)`}>
+				<GuildChartCard title={`길드원 단계 (${memberStages.length} 명)`} activateCollapsible>
 					<GuildBountyStageList members={memberStages} />
 				</GuildChartCard>
 			</section>

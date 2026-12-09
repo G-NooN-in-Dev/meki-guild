@@ -32,7 +32,7 @@ function GuildScoreContent({ data, chartFill }: GuildScoreContentProps) {
 			</section>
 
 			<section aria-label="길드원 점수" className="min-w-0">
-				<GuildChartCard title={`길드원 점수 (${memberScores.length} 명)`}>
+				<GuildChartCard title={`길드원 점수 (${memberScores.length} 명)`} activateCollapsible>
 					<GuildScoreMemberList members={memberScores} />
 				</GuildChartCard>
 			</section>
