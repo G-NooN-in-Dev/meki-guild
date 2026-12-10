@@ -50,14 +50,14 @@ function GuildStatusPanel({ data }: GuildStatusPanelProps) {
 		<div className="flex min-w-0 flex-col gap-4">
 			<StatusSection label="전투력">
 				<div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-					<ChartCard title="최근 3주 총 전투력">
+					<ChartCard title="전투력 총합">
 						{combatPowerSeries ? (
 							<GuildCombatPowerLineChart series={combatPowerSeries} />
 						) : (
 							<div className="text-grayscale-500 flex h-56 items-center justify-center text-xs">데이터 없음</div>
 						)}
 					</ChartCard>
-					<ChartCard title="길드원 전투력 분포">
+					<ChartCard title="전투력 분포">
 						<GuildComparisonBarChart
 							distribution={combatPowerDistribution}
 							currentFill="var(--color-pastel-orange-300)"
@@ -68,7 +68,7 @@ function GuildStatusPanel({ data }: GuildStatusPanelProps) {
 			</StatusSection>
 
 			<StatusSection label="레벨">
-				<ChartCard title="길드원 레벨 분포">
+				<ChartCard title="레벨 분포">
 					<GuildComparisonBarChart distribution={levelDistribution} currentFill="var(--color-pastel-navy-300)" />
 				</ChartCard>
 			</StatusSection>

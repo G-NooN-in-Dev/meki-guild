@@ -2,7 +2,7 @@
 
 import { cn } from '@shared/ui/utils'
 import type { ReactNode } from 'react'
-import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import { Area, AreaChart, CartesianGrid, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 
 import GrowthDelta from '@/features/guild/components/growth-delta'
 import { createMetricAxisTickFormatter, formatMetricValue } from '@/features/guild/lib/format-metric-series'
@@ -44,9 +44,9 @@ function CombatPowerTooltip({ active, payload, series }: CombatPowerTooltipProps
 	)
 }
 
-/** 길드 총 전투력의 최근 3주 변화 (X: 수집일, Y: 총 전투력) */
+/** 전투력 총합의 최근 3주 변화 (X: 수집일, Y: 전투력 총합) */
 function GuildCombatPowerLineChart({ series }: GuildCombatPowerLineChartProps) {
-	const { points, stroke } = series
+	const { fill, points, stroke } = series
 	const values = points.map((point) => point.value).filter((value): value is number => value !== null)
 
 	if (values.length === 0) {
@@ -58,7 +58,7 @@ function GuildCombatPowerLineChart({ series }: GuildCombatPowerLineChartProps) {
 	return (
 		<div className={cn('h-56 w-full min-w-0', RECHARTS_FOCUS_OUTLINE_RESET_CLASS)}>
 			<ResponsiveContainer width="100%" height="100%">
-				<LineChart data={points} margin={{ top: 12, right: 16, left: 0, bottom: 0 }} accessibilityLayer={false}>
+				<AreaChart data={points} margin={{ top: 12, right: 16, left: 0, bottom: 0 }} accessibilityLayer={false}>
 					<CartesianGrid strokeDasharray="3 3" stroke="var(--color-grayscale-200)" vertical={false} />
 					<XAxis
 						dataKey="label"
@@ -79,18 +79,19 @@ function GuildCombatPowerLineChart({ series }: GuildCombatPowerLineChartProps) {
 						cursor={{ stroke: 'var(--color-grayscale-400)', strokeWidth: 1, strokeDasharray: '4 4' }}
 						content={<CombatPowerTooltip series={series} />}
 					/>
-					<Line
+					<Area
 						type="linear"
 						dataKey="value"
 						name={series.label}
 						stroke={stroke}
-						strokeWidth={2.5}
+						fill={fill}
+						strokeWidth={2}
 						dot={{ r: 3.5, fill: stroke, strokeWidth: 0 }}
 						activeDot={{ r: 5, stroke: '#fff', strokeWidth: 2 }}
 						connectNulls={false}
 						isAnimationActive={false}
 					/>
-				</LineChart>
+				</AreaChart>
 			</ResponsiveContainer>
 		</div>
 	)
