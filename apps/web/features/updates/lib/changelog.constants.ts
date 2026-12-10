@@ -6,6 +6,25 @@ import type { ChangelogEntry } from '@/features/updates/types/changelog.type'
  */
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
 	{
+		version: '1.8.3',
+		date: '2026-12-10',
+		sections: [
+			{
+				title: '길드 정보',
+				items: [
+					{
+						text: '길드 대시보드, 길드원 정보 페이지 디자인 리뉴얼(3차)',
+						children: [{ text: '섹션 레이아웃 배치 변경' }, { text: '모바일/데스크탑 환경 UI 개선' }]
+					}
+				]
+			},
+			{
+				title: '정보/팁',
+				items: [{ text: '길드 현상수배 - 명중컷 수정' }, { text: '직업 출시 순서표 - 직업군별 출시 현황표 추가' }]
+			}
+		]
+	},
+	{
 		version: '1.8.2',
 		date: '2026-12-02',
 		sections: [
