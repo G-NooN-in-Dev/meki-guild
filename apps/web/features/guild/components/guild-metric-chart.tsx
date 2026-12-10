@@ -2,7 +2,18 @@
 
 import { cn } from '@shared/ui/utils'
 import type { ReactNode } from 'react'
-import { CartesianGrid, Legend, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
+import {
+	Area,
+	CartesianGrid,
+	ComposedChart,
+	Legend,
+	Line,
+	LineChart,
+	ResponsiveContainer,
+	Tooltip,
+	XAxis,
+	YAxis
+} from 'recharts'
 
 import GrowthDelta from '@/features/guild/components/growth-delta'
 import {
@@ -29,6 +40,7 @@ type ChartRow = {
 	label: string
 	collectedAt: string | null
 	values: Record<string, number | null>
+	valueLabels: Record<string, string | null>
 	deltas: Record<string, string | null>
 	percents: Record<string, string | null>
 }
@@ -45,6 +57,7 @@ function buildCombinedRows(seriesList: GuildMetricSeries[]): ChartRow[] {
 
 	return template.map((point, index) => {
 		const values: Record<string, number | null> = {}
+		const valueLabels: Record<string, string | null> = {}
 		const deltas: Record<string, string | null> = {}
 		const percents: Record<string, string | null> = {}
 
@@ -53,6 +66,7 @@ function buildCombinedRows(seriesList: GuildMetricSeries[]): ChartRow[] {
 			const seriesPoint = points[index]
 
 			values[key] = seriesPoint?.value ?? null
+			valueLabels[key] = seriesPoint?.valueLabel ?? null
 			deltas[key] = seriesPoint?.changeDeltaLabel ?? null
 			percents[key] = seriesPoint?.changePercentLabel ?? null
 		}
@@ -64,6 +78,7 @@ function buildCombinedRows(seriesList: GuildMetricSeries[]): ChartRow[] {
 			label,
 			collectedAt,
 			values,
+			valueLabels,
 			deltas,
 			percents,
 			...Object.fromEntries(seriesList.map((series) => [series.key, values[series.key] ?? null]))
@@ -83,7 +98,7 @@ function GuildCombinedTooltip({ active, payload, seriesList }: CombinedTooltipPr
 		return null
 	}
 
-	const { collectedAt, deltas, label, percents, values } = row
+	const { collectedAt, deltas, label, percents, valueLabels, values } = row
 
 	return (
 		<div className="border-grayscale-200 bg-card max-w-72 rounded-lg border px-3 py-2 text-xs shadow-md">
@@ -92,6 +107,7 @@ function GuildCombinedTooltip({ active, payload, seriesList }: CombinedTooltipPr
 				{seriesList.map((series) => {
 					const { key, label: seriesLabel, stroke, format } = series
 					const value = values[key] ?? null
+					const valueLabel = valueLabels[key]
 					const delta = deltas[key] ?? null
 					const percent = percents[key] ?? null
 					const hasChange = Boolean(delta || percent)
@@ -105,7 +121,7 @@ function GuildCombinedTooltip({ active, payload, seriesList }: CombinedTooltipPr
 									aria-hidden
 								/>
 								<span className="text-grayscale-600 dark:text-grayscale-700 font-medium">{seriesLabel}</span>
-								{formatMetricValue(value, format)}
+								{valueLabel ?? formatMetricValue(value, format)}
 							</p>
 							{hasChange ? (
 								<p className="text-grayscale-500 dark:text-grayscale-700 flex items-center gap-1 pl-3.5">
@@ -181,6 +197,12 @@ function resolveAxisConfig(seriesOnAxis: GuildMetricSeries[], values: number[]) 
 	}
 }
 
+function collectAxisValues(seriesList: GuildMetricSeries[]): number[] {
+	return seriesList.flatMap((series) =>
+		series.points.map((point) => point.value).filter((value): value is number => value !== null)
+	)
+}
+
 /** 하나의 차트 그룹(멀티라인). */
 function GuildChartPlot({ plotSeries, heightClassName = 'h-52', lineType = 'monotone' }: ChartPlotProps): ReactNode {
 	const data = buildCombinedRows(plotSeries)
@@ -191,14 +213,8 @@ function GuildChartPlot({ plotSeries, heightClassName = 'h-52', lineType = 'mono
 	const showLeft = leftSeries.length > 0
 	const showRight = rightSeries.length > 0
 
-	const leftValues = leftSeries.flatMap((series) =>
-		series.points.map((point) => point.value).filter((value): value is number => value !== null)
-	)
-	const rightValues = rightSeries.flatMap((series) =>
-		series.points.map((point) => point.value).filter((value): value is number => value !== null)
-	)
-	const leftAxis = resolveAxisConfig(leftSeries, leftValues)
-	const rightAxis = resolveAxisConfig(rightSeries, rightValues)
+	const leftAxis = resolveAxisConfig(leftSeries, collectAxisValues(leftSeries))
+	const rightAxis = resolveAxisConfig(rightSeries, collectAxisValues(rightSeries))
 
 	if (!hasAnyValue) {
 		return <div className="text-grayscale-500 flex h-40 items-center justify-center text-xs">데이터 없음</div>
@@ -275,4 +291,140 @@ function GuildChartPlot({ plotSeries, heightClassName = 'h-52', lineType = 'mono
 	)
 }
 
-export { GuildChartPlot }
+/**
+ * Line + Area ComposedChart.
+ * overlay Y축은 눈금 없이 스케일만 잡아 등급 등 별도 스케일 시리즈를 그립니다.
+ */
+function GuildComposedChartPlot({ plotSeries, heightClassName = 'h-52' }: Omit<ChartPlotProps, 'lineType'>): ReactNode {
+	const data = buildCombinedRows(plotSeries)
+	const hasAnyValue = plotSeries.some((series) => series.points.some((point) => point.value !== null))
+
+	const leftSeries = plotSeries.filter((series) => resolveSeriesYAxisId(series) === 'left')
+	const rightSeries = plotSeries.filter((series) => resolveSeriesYAxisId(series) === 'right')
+	const overlaySeries = plotSeries.filter((series) => resolveSeriesYAxisId(series) === 'overlay')
+	const showLeft = leftSeries.length > 0
+	const showRight = rightSeries.length > 0
+	const showOverlay = overlaySeries.length > 0
+
+	const leftAxis = resolveAxisConfig(leftSeries, collectAxisValues(leftSeries))
+	const rightAxis = resolveAxisConfig(rightSeries, collectAxisValues(rightSeries))
+	/**
+	 * overlay(등급 Area 등)는 아래에서 위로 채우기 위해 반전하지 않습니다.
+	 * 순위 반전축이면 Area 채움이 위에서 내려와 보입니다.
+	 */
+	const overlayAxis = {
+		...resolveAxisConfig(overlaySeries, collectAxisValues(overlaySeries)),
+		reversed: false
+	}
+
+	if (!hasAnyValue) {
+		return <div className="text-grayscale-500 flex h-40 items-center justify-center text-xs">데이터 없음</div>
+	}
+
+	/**
+	 * 상세 카드(2열·좁은 폭)용 margin.
+	 * Y축 width 는 `3,000만` · `1,234억` 처럼 4자리+단위가 잘리지 않게 둡니다.
+	 */
+	const chartMargin = { top: 8, right: showRight ? 0 : 4, left: 0, bottom: 0 }
+
+	return (
+		<div className={cn('w-full min-w-0', heightClassName, RECHARTS_FOCUS_OUTLINE_RESET_CLASS)}>
+			<ResponsiveContainer width="100%" height="100%">
+				<ComposedChart data={data} margin={chartMargin} accessibilityLayer={false}>
+					<CartesianGrid strokeDasharray="3 3" stroke="var(--color-grayscale-200)" vertical={false} />
+					<XAxis
+						dataKey="label"
+						tick={{ fontSize: 10, fill: 'var(--color-grayscale-500)' }}
+						tickLine={false}
+						axisLine={false}
+					/>
+					{showLeft ? (
+						<YAxis
+							yAxisId="left"
+							width={56}
+							tick={{ fontSize: 10, fill: 'var(--color-grayscale-500)' }}
+							tickLine={false}
+							axisLine={false}
+							domain={leftAxis.domain}
+							ticks={leftAxis.ticks}
+							reversed={leftAxis.reversed}
+							allowDecimals={leftAxis.allowDecimals}
+							tickFormatter={leftAxis.tickFormatter}
+						/>
+					) : null}
+					{showRight ? (
+						<YAxis
+							yAxisId="right"
+							orientation="right"
+							width={48}
+							tick={{ fontSize: 10, fill: 'var(--color-grayscale-500)' }}
+							tickLine={false}
+							axisLine={false}
+							domain={rightAxis.domain}
+							ticks={rightAxis.ticks}
+							reversed={rightAxis.reversed}
+							allowDecimals={rightAxis.allowDecimals}
+							tickFormatter={rightAxis.tickFormatter}
+						/>
+					) : null}
+					{showOverlay ? (
+						<YAxis
+							yAxisId="overlay"
+							hide
+							domain={overlayAxis.domain}
+							ticks={overlayAxis.ticks}
+							reversed={overlayAxis.reversed}
+							allowDecimals={overlayAxis.allowDecimals}
+						/>
+					) : null}
+					<Tooltip
+						cursor={{ stroke: 'var(--color-grayscale-400)', strokeWidth: 1, strokeDasharray: '4 4' }}
+						content={<GuildCombinedTooltip seriesList={plotSeries} />}
+					/>
+					<Legend height={28} {...RECHARTS_LEGEND_PROPS} />
+					{plotSeries.map((series) => {
+						const { key, label: seriesLabel, stroke, fill, chartType } = series
+						const yAxisId = resolveSeriesYAxisId(series)
+
+						if (chartType === 'area') {
+							return (
+								<Area
+									key={key}
+									yAxisId={yAxisId}
+									type="linear"
+									dataKey={key}
+									name={seriesLabel}
+									stroke={stroke}
+									fill={fill}
+									strokeWidth={2}
+									dot={{ r: 3, fill: stroke, strokeWidth: 0 }}
+									activeDot={{ r: 5, stroke: '#fff', strokeWidth: 2 }}
+									connectNulls={false}
+									isAnimationActive={false}
+								/>
+							)
+						}
+
+						return (
+							<Line
+								key={key}
+								yAxisId={yAxisId}
+								type="linear"
+								dataKey={key}
+								name={seriesLabel}
+								stroke={stroke}
+								strokeWidth={2.5}
+								dot={{ r: 3.5, fill: stroke, strokeWidth: 0 }}
+								activeDot={{ r: 5, stroke: '#fff', strokeWidth: 2 }}
+								connectNulls={false}
+								isAnimationActive={false}
+							/>
+						)
+					})}
+				</ComposedChart>
+			</ResponsiveContainer>
+		</div>
+	)
+}
+
+export { GuildChartPlot, GuildComposedChartPlot }

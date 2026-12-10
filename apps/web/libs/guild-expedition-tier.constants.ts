@@ -62,6 +62,20 @@ function getGuildExpeditionGradeRank(grade: string): number | null {
 }
 
 /**
+ * Area 차트용 값. 등급 상승 시 그래프도 올라가도록 순위를 뒤집습니다.
+ * (순위 1=최상위 → 큰 값, 브론즈=작은 값)
+ */
+function getGuildExpeditionGradeChartValue(grade: string): number | null {
+	const rank = getGuildExpeditionGradeRank(grade)
+
+	if (rank === null) {
+		return null
+	}
+
+	return GUILD_EXPEDITION_TIERS.length - rank + 1
+}
+
+/**
  * 직전 대비 등급 변화 단계.
  * 양수=상승(챔피언1 방향), 음수=하락(브론즈1 방향), 0=동일.
  */
@@ -82,6 +96,7 @@ function sumGuildExpeditionGradePoints(grades: readonly string[]): number {
 }
 
 export {
+	getGuildExpeditionGradeChartValue,
 	getGuildExpeditionGradeDiff,
 	getGuildExpeditionGradeFromStats,
 	getGuildExpeditionGradeRank,

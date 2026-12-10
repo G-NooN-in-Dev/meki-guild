@@ -5,6 +5,7 @@ import { enrichMetricSeries } from '@/features/guild/lib/format-metric-series'
 import { formatWeekPointLabel } from '@/features/guild/lib/guild-week-slot.constants'
 import { parseGuildMember } from '@/features/guild/lib/parse-guild-member'
 import type {
+	GuildMetricChartType,
 	GuildMetricFormat,
 	GuildMetricPoint,
 	GuildMetricSeries,
@@ -18,7 +19,7 @@ import type {
 } from '@/features/guild/types/guild-detail-roster.type'
 import type { GuildWeekSnapshot, ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
 import { GUILD_CONTENT_UPDATED_AT, type GuildContentDateRange } from '@/libs/guild-content-dates.constants'
-import { getGuildExpeditionGradeRank } from '@/libs/guild-expedition-tier.constants'
+import { getGuildExpeditionGradeChartValue } from '@/libs/guild-expedition-tier.constants'
 
 type RankingMetricKey = keyof MemberRankings
 
@@ -50,11 +51,12 @@ type MetricDraft = {
 	lowerIsBetter?: boolean
 	showInChart?: boolean
 	yAxisId?: GuildMetricYAxisId
+	chartType?: GuildMetricChartType
 	colorIndex?: number
 	/** 점 value. null이면 해당 주 미입력 */
 	pick: (_member: ParsedGuildMember | undefined) => number | null
-	/** latestLabel 덮어쓰기 (등급명 등) */
-	formatLatestLabel?: (_member: ParsedGuildMember | undefined) => string
+	/** 점별 툴팁 표기 (등급명 등) */
+	formatPointLabel?: (_member: ParsedGuildMember | undefined) => string | null
 }
 
 /** 주 스냅샷에서 멤버 찾기 */
@@ -68,7 +70,8 @@ function buildRawPoints(
 	weeks: Record<GuildWeekSlot, GuildWeekSnapshot>,
 	dateRange: GuildContentDateRange,
 	memberName: string,
-	pick: (_member: ParsedGuildMember | undefined) => number | null
+	pick: (_member: ParsedGuildMember | undefined) => number | null,
+	formatPointLabel?: (_member: ParsedGuildMember | undefined) => string | null
 ): Array<Omit<GuildMetricPoint, 'changeDeltaLabel' | 'changePercentLabel'>> {
 	return WEEK_SLOTS.map((slot) => {
 		const collectedAt = dateRange[slot] ?? null
@@ -78,7 +81,8 @@ function buildRawPoints(
 			slot,
 			label: formatWeekPointLabel(collectedAt, slot),
 			collectedAt,
-			value: pick(member)
+			value: pick(member),
+			...(formatPointLabel ? { valueLabel: formatPointLabel(member) } : {})
 		}
 	})
 }
@@ -91,9 +95,10 @@ function buildSeriesFromDraft(
 	memberName: string,
 	seriesIndex: number
 ): GuildMetricSeries {
-	const { format, key, label, pick, colorIndex, formatLatestLabel, lowerIsBetter, showInChart, yAxisId } = draft
+	const { format, key, label, pick, colorIndex, formatPointLabel, lowerIsBetter, showInChart, yAxisId, chartType } =
+		draft
 
-	const series = enrichMetricSeries(
+	return enrichMetricSeries(
 		{
 			key,
 			label,
@@ -101,23 +106,13 @@ function buildSeriesFromDraft(
 			lowerIsBetter,
 			showInChart,
 			yAxisId,
+			chartType,
 			colorIndex: colorIndex ?? seriesIndex,
 			chartGroup: 0,
-			points: buildRawPoints(weeks, dateRange, memberName, pick)
+			points: buildRawPoints(weeks, dateRange, memberName, pick, formatPointLabel)
 		},
 		seriesIndex
 	)
-
-	if (!formatLatestLabel) {
-		return series
-	}
-
-	const currentMember = findMember(weeks.current, memberName)
-
-	return {
-		...series,
-		latestLabel: formatLatestLabel(currentMember)
-	}
 }
 
 /**
@@ -189,6 +184,7 @@ function buildMetricDrafts(sectionId: GuildRosterSectionId): MetricDraft[] {
 					label: '전투력',
 					format: 'korean',
 					yAxisId: 'left',
+					chartType: 'line',
 					colorIndex: getDetailMetricColorIndex(sectionId, 0),
 					pick: (member) => (member?.hasCombatPower ? Number(member.combatPower) : null)
 				},
@@ -197,6 +193,7 @@ function buildMetricDrafts(sectionId: GuildRosterSectionId): MetricDraft[] {
 					label: '레벨',
 					format: 'level',
 					yAxisId: 'right',
+					chartType: 'area',
 					colorIndex: getDetailMetricColorIndex(sectionId, 1),
 					pick: (member) => (member?.hasLevel ? member.level : null)
 				}
@@ -204,34 +201,37 @@ function buildMetricDrafts(sectionId: GuildRosterSectionId): MetricDraft[] {
 		case 'expedition':
 			return [
 				{
-					key: 'expeditionGrade',
-					label: '등급',
+					key: 'expeditionPlacement',
+					label: '등수',
 					format: 'rank',
 					lowerIsBetter: true,
-					showInChart: false,
-					colorIndex: getDetailMetricColorIndex(sectionId, 0),
+					yAxisId: 'left',
+					chartType: 'line',
+					colorIndex: getDetailMetricColorIndex(sectionId, 1),
+					pick: (member) => (member?.expedition.hasPlacement ? member.expedition.placement : null)
+				},
+				{
+					key: 'expeditionGrade',
+					label: '등급',
+					/** 차트 값은 뒤집은 순위(높을수록 상위). 툴팁은 valueLabel(등급명) */
+					format: 'stage',
+					yAxisId: 'overlay',
+					chartType: 'area',
+					colorIndex: getDetailMetricColorIndex(sectionId, 2),
 					pick: (member) => {
 						if (!member?.expedition.hasGrade) return null
-						return getGuildExpeditionGradeRank(member.expedition.grade)
+						return getGuildExpeditionGradeChartValue(member.expedition.grade)
 					},
-					formatLatestLabel: (member) => (member?.expedition.hasGrade ? member.expedition.grade : '-')
+					formatPointLabel: (member) => (member?.expedition.hasGrade ? member.expedition.grade : null)
 				},
 				{
 					key: 'expeditionScore',
 					label: '점수',
 					format: 'korean',
-					yAxisId: 'left',
+					yAxisId: 'right',
+					chartType: 'area',
 					colorIndex: getDetailMetricColorIndex(sectionId, 0),
 					pick: (member) => (member?.expedition.hasScore ? Number(member.expedition.score) : null)
-				},
-				{
-					key: 'expeditionPlacement',
-					label: '등수',
-					format: 'rank',
-					lowerIsBetter: true,
-					yAxisId: 'right',
-					colorIndex: getDetailMetricColorIndex(sectionId, 1),
-					pick: (member) => (member?.expedition.hasPlacement ? member.expedition.placement : null)
 				}
 			]
 		case 'rivalry':
@@ -241,6 +241,7 @@ function buildMetricDrafts(sectionId: GuildRosterSectionId): MetricDraft[] {
 					label: '점수',
 					format: 'korean',
 					yAxisId: 'left',
+					chartType: 'area',
 					colorIndex: getDetailMetricColorIndex(sectionId, 0),
 					pick: (member) => (member?.hasRivalry ? Number(member.rivalry) : null)
 				}
@@ -252,6 +253,7 @@ function buildMetricDrafts(sectionId: GuildRosterSectionId): MetricDraft[] {
 					label: '점수',
 					format: 'training',
 					yAxisId: 'left',
+					chartType: 'area',
 					colorIndex: getDetailMetricColorIndex(sectionId, 0),
 					pick: (member) => (member?.hasTraining ? Number(member.training) : null)
 				}
@@ -263,6 +265,7 @@ function buildMetricDrafts(sectionId: GuildRosterSectionId): MetricDraft[] {
 					label: '점수',
 					format: 'korean',
 					yAxisId: 'left',
+					chartType: 'area',
 					colorIndex: getDetailMetricColorIndex(sectionId, 0),
 					pick: (member) => (member?.hasGuildBoss ? Number(member.guildBoss) : null)
 				}
@@ -274,6 +277,7 @@ function buildMetricDrafts(sectionId: GuildRosterSectionId): MetricDraft[] {
 					label: '클리어 단계',
 					format: 'stage',
 					yAxisId: 'left',
+					chartType: 'area',
 					colorIndex: getDetailMetricColorIndex(sectionId, 0),
 					pick: (member) => (member?.hasBounty ? member.bounty : null)
 				}

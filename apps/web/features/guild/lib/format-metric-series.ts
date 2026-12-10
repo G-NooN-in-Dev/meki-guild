@@ -1,6 +1,7 @@
 import { CHART_SERIES_FILL_COLORS, CHART_SERIES_STROKE_COLORS } from '@/features/guild/lib/chart-series-colors'
 import type {
 	GuildMetricChangeKind,
+	GuildMetricChartType,
 	GuildMetricFormat,
 	GuildMetricPoint,
 	GuildMetricSeries,
@@ -71,12 +72,12 @@ function buildIntegerYAxis(
 	return { domain: [domainMin, domainMax], ticks }
 }
 
-/** 수련장 점수 Y축 — 0.5억 단위 (다음 시즌 4~5억 규모 대비) */
-const TRAINING_AXIS_STEP = 50_000_000
-const TRAINING_AXIS_UNIT = toChartAxisUnit('억')
+/** 수련장 점수 Y축 — 단위 : 200만 */
+const TRAINING_AXIS_STEP = 2_000_000
+const TRAINING_AXIS_UNIT = toChartAxisUnit('만')
 
 /**
- * 수련장 점수 Y축. 데이터 범위를 0.5억 격자에 맞춥니다.
+ * 수련장 점수 Y축. 데이터 범위를 200만 격자에 맞춥니다.
  */
 function buildTrainingYAxis(values: number[]): { domain: [number, number]; ticks: number[] } | null {
 	const finite = values.filter((value) => Number.isFinite(value))
@@ -167,14 +168,14 @@ function createMetricAxisTickFormatter(values: number[], format: GuildMetricForm
 		return (value: number) => (Number.isFinite(value) ? formatLocaleNumber(Math.round(value)) : '')
 	}
 
-	/** 수련장: 항상 억 단위 + 소수 1자리 (0.5억 격자) */
+	/** 수련장: 만 단위 처리 */
 	if (format === 'training') {
 		return (value: number) => {
 			if (!Number.isFinite(value)) {
 				return ''
 			}
 
-			return formatScaledAxisTick(value, TRAINING_AXIS_UNIT, 1)
+			return formatScaledAxisTick(value, TRAINING_AXIS_UNIT, 0)
 		}
 	}
 
@@ -322,12 +323,14 @@ type EnrichMetricSeriesInput = Omit<
 	| 'showInChart'
 	| 'chartGroup'
 	| 'yAxisId'
+	| 'chartType'
 > & {
 	format: GuildMetricFormat
 	changeKind?: GuildMetricChangeKind
 	showInChart?: boolean
 	chartGroup?: number
 	yAxisId?: GuildMetricYAxisId
+	chartType?: GuildMetricChartType
 	/** 색상 팔레트 인덱스. 미지정이면 seriesIndex 사용 */
 	colorIndex?: number
 	points: Array<Omit<GuildMetricPoint, 'changeDeltaLabel' | 'changePercentLabel'>>
@@ -348,10 +351,11 @@ function enrichMetricSeries(series: EnrichMetricSeriesInput, seriesIndex: number
 		showInChart: series.showInChart !== false,
 		chartGroup: series.chartGroup ?? 0,
 		yAxisId,
+		chartType: series.chartType ?? 'line',
 		points,
 		stroke: SERIES_STROKE_COLORS[colorIndex] ?? SERIES_STROKE_COLORS[0],
 		fill: SERIES_FILL_COLORS[colorIndex] ?? SERIES_FILL_COLORS[0],
-		latestLabel: formatMetricValue(currentPoint?.value ?? null, series.format),
+		latestLabel: currentPoint?.valueLabel ?? formatMetricValue(currentPoint?.value ?? null, series.format),
 		changeDeltaLabel: currentPoint?.changeDeltaLabel ?? null,
 		changePercentLabel: currentPoint?.changePercentLabel ?? null
 	}

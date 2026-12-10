@@ -5,7 +5,7 @@ import type { GuildMemberComparison } from '@/features/guild/types/guild-snapsho
 type GuildDetailMemberSectionCharts = {
 	/** 길드 내 순위 변동 (3주) */
 	rankSeries: GuildMetricSeries[]
-	/** 항목 지표 변동 (3주). 등급처럼 표기만인 시리즈는 showInChart=false */
+	/** 항목 지표 변동 (3주). ComposedChart 에 그릴 시리즈는 showInChart=true */
 	metricSeries: GuildMetricSeries[]
 }
 

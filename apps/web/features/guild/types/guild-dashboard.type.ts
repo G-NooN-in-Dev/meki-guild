@@ -11,7 +11,11 @@ type GuildMetricFormat = 'korean' | 'training' | 'level' | 'stage' | 'rank' | 'c
  */
 type GuildMetricChangeKind = 'percent' | 'absolute'
 
-type GuildMetricYAxisId = 'left' | 'right'
+/** left/right = 표시 축. overlay = 눈금 없는 숨은 축(스케일만) */
+type GuildMetricYAxisId = 'left' | 'right' | 'overlay'
+
+/** ComposedChart 시리즈 렌더 타입 */
+type GuildMetricChartType = 'line' | 'area'
 
 /** 차트 한 점. value 는 Recharts용 number (bigint 합은 Number로 변환). */
 type GuildMetricPoint = {
@@ -20,6 +24,8 @@ type GuildMetricPoint = {
 	label: string
 	collectedAt: string | null
 	value: number | null
+	/** 툴팁용 표기(등급명 등). 없으면 format으로 value 포맷 */
+	valueLabel?: string | null
 	/** 직전 점 대비 증감량. older(첫 점)는 null */
 	changeDeltaLabel: string | null
 	/** 직전 점 대비 증감율. absolute 지표·첫 점은 null */
@@ -41,6 +47,8 @@ type GuildMetricSeries = {
 	chartGroup: number
 	/** 해당 차트에서의 Y축 */
 	yAxisId: GuildMetricYAxisId
+	/** ComposedChart에서 Line / Area */
+	chartType: GuildMetricChartType
 	points: GuildMetricPoint[]
 	/** 라인/도트 색 */
 	stroke: string
@@ -78,13 +86,14 @@ type GuildDashboardData = {
 export type {
 	GuildDashboardChartCard,
 	GuildDashboardChartCardId,
+	GuildDashboardData,
 	GuildMetricChangeKind,
+	GuildMetricChartType,
 	GuildMetricFormat,
 	GuildMetricPoint,
 	GuildMetricSeries,
 	GuildMetricYAxisId,
 	GuildRosterChangeSummary,
 	GuildRosterSectionId,
-	GuildDashboardData,
 	GuildWeekSlot
 }
