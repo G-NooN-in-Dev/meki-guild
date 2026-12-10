@@ -9,7 +9,7 @@ import {
 	formatStageCutLabel,
 	getDifficultyChipClassName,
 	type ParsedStageCut
-} from '@/features/tips/lib/content-stage-cut.constants'
+} from '@/features/tips/lib/content-stage-cut/content-stage-cut.constants'
 import type { ContentStageCutEntry } from '@/features/tips/types/content-stage-cut.type'
 
 const COLUMN_COUNT = CONTENT_STAGE_CUT_COLUMN_MAPS.length

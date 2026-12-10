@@ -3,8 +3,8 @@
 import { Card, CardContent } from '@shared/ui/card'
 import Link from 'next/link'
 
-import GuildRegisterForm from '@/features/guild/components/guild-register-form'
-import type { MemberSelectOption } from '@/features/guild/components/member-select'
+import GuildRegisterForm from '@/features/guild/components/register/guild-register-form'
+import type { MemberSelectOption } from '@/features/guild/components/shared/member-select'
 import type { GuildMemberInput } from '@/features/guild/types/guild-snapshot.type'
 
 type GuildRegisterSectionProps = {

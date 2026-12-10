@@ -6,7 +6,7 @@ import { Badge } from '@shared/ui/badge'
 
 import BossRaidBoard from '../components/boss-raid/boss-raid-board.client'
 import TipsBackLink from '../components/hub/tips-back-link'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '../lib/tips-registry.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '../lib/shared/tips-registry.constants'
 
 function BossRaidSection() {
 	const title = getTipTitleBySlug('boss-raid')

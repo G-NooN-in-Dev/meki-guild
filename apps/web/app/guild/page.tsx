@@ -1,11 +1,14 @@
 import type { Metadata } from 'next'
 
 import PageShell from '@/components/page-shell'
-import { selectContentAwardSlots, selectContentTopScoreSlots } from '@/features/guild/lib/select-content-award-winners'
+import { loadGuildContentsTabData } from '@/features/guild/lib/dashboard/guild-contents-tab.loader'
+import { loadGuildStatusTabData } from '@/features/guild/lib/dashboard/guild-status-tab.loader'
+import {
+	selectContentAwardSlots,
+	selectContentTopScoreSlots
+} from '@/features/guild/lib/dashboard/select-content-award-winners'
+import { loadGuildSnapshotData } from '@/features/guild/lib/shared/guild-snapshot.loader'
 import GuildDashboardSection from '@/features/guild/sections/guild-dashboard.section'
-import { loadGuildContentsTabData } from '@/libs/guild-contents-tab.loader'
-import { loadGuildSnapshotData } from '@/libs/guild-snapshot.loader'
-import { loadGuildStatusTabData } from '@/libs/guild-status-tab.loader'
 
 export const metadata: Metadata = {
 	title: '길드 정보',

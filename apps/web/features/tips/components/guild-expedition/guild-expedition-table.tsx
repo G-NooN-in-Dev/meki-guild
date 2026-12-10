@@ -10,7 +10,7 @@ import {
 	HIT_CUT_PASTEL_HEAD_CLASS_NAME,
 	HitCutTableShell
 } from '@/features/tips/components/shared/hit-cut-table-shell'
-import { GUILD_EXPEDITION_ENTRIES } from '@/features/tips/lib/guild-expedition.constants'
+import { GUILD_EXPEDITION_ENTRIES } from '@/features/tips/lib/guild-expedition/guild-expedition.constants'
 import { formatLocaleNumber } from '@/utils/format-korean-number'
 
 /** 헤더 보조 문구. 본문보다 한 단계 작게 둡니다. */

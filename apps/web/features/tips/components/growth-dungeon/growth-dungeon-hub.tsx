@@ -8,7 +8,7 @@ import {
 	GROWTH_DUNGEON_TABS,
 	type GrowthDungeonTabValue,
 	isGrowthDungeonTabValue
-} from '../../lib/growth-dungeon.constants'
+} from '../../lib/growth-dungeon/growth-dungeon.constants'
 import AbilityDungeonBoard from './ability-dungeon-board'
 import EnhanceDungeonBoard from './enhance-dungeon-board'
 import EquipmentDungeonBoard from './equipment-dungeon-board'

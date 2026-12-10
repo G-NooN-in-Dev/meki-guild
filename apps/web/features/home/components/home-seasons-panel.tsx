@@ -2,9 +2,12 @@
 
 import { useState } from 'react'
 
-import GuildContentSeasonsGuide from '@/features/guild/components/guild-content-seasons-guide'
-import SeasonStatusItem from '@/features/guild/components/guild-content-seasons-status-item'
-import type { GuildContentSeasonSummary, GuildSeasonalContentKey } from '@/libs/guild-content-seasons.constants'
+import GuildContentSeasonsGuide from '@/features/guild/components/dashboard/guild-content-seasons-guide'
+import SeasonStatusItem from '@/features/guild/components/dashboard/guild-content-seasons-status-item'
+import type {
+	GuildContentSeasonSummary,
+	GuildSeasonalContentKey
+} from '@/features/guild/lib/shared/guild-content-seasons.constants'
 
 type HomeSeasonsPanelProps = {
 	summaries: GuildContentSeasonSummary[]

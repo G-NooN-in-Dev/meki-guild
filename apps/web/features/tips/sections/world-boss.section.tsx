@@ -5,8 +5,8 @@ import MonsterLabel from '@/features/tips/components/shared/monster-label'
 import WorldBossSummary from '@/features/tips/components/world-boss/world-boss-summary'
 import WorldBossTable from '@/features/tips/components/world-boss/world-boss-table'
 import WorldBossTierTable from '@/features/tips/components/world-boss/world-boss-tier-table'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
-import { WORLD_BOSS_META } from '@/features/tips/lib/world-boss.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
+import { WORLD_BOSS_META } from '@/features/tips/lib/world-boss/world-boss.constants'
 
 function WorldBossSection() {
 	const title = getTipTitleBySlug('world-boss')

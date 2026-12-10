@@ -2,7 +2,7 @@ import { Badge } from '@shared/ui/badge'
 
 import CompanionSetupTabs from '@/features/tips/components/companion/companion-setup-tabs.client'
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 
 /**
  * 동료 장착 효과 정보 페이지.

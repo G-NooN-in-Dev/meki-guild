@@ -10,7 +10,7 @@ import {
 	HIT_CUT_PASTEL_HEAD_CLASS_NAME,
 	HitCutTableShell
 } from '@/features/tips/components/shared/hit-cut-table-shell'
-import { WORLD_BOSS_ENTRIES } from '@/features/tips/lib/world-boss.constants'
+import { WORLD_BOSS_ENTRIES } from '@/features/tips/lib/world-boss/world-boss.constants'
 import { formatLocaleNumber } from '@/utils/format-korean-number'
 
 /**

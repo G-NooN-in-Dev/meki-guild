@@ -7,7 +7,7 @@ import { ChevronDownIcon } from 'lucide-react'
 import {
 	ENHANCE_DUNGEON_MYSTERIOUS_SCROLL_BAND_ENTRIES,
 	ENHANCE_DUNGEON_MYSTERIOUS_SCROLL_DROP_PERCENT
-} from '@/features/tips/lib/growth-dungeon.constants'
+} from '@/features/tips/lib/growth-dungeon/growth-dungeon.constants'
 
 const headerText = '의문의 주문서 세부 확률'
 

@@ -3,7 +3,7 @@ import { Badge } from '@shared/ui/badge'
 import GuildTrainingSummary from '@/features/tips/components/guild-training/guild-training-summary'
 import GuildTrainingTable from '@/features/tips/components/guild-training/guild-training-table'
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 
 function GuildTrainingSection() {
 	const title = getTipTitleBySlug('guild-training')

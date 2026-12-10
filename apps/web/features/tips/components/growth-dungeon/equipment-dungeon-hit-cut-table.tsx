@@ -13,7 +13,7 @@ import {
 	HitCutTableShell
 } from '@/features/tips/components/shared/hit-cut-table-shell'
 import HitPairCell from '@/features/tips/components/shared/hit-pair-cell'
-import { EQUIPMENT_DUNGEON_HIT_CUT_ENTRIES } from '@/features/tips/lib/growth-dungeon.constants'
+import { EQUIPMENT_DUNGEON_HIT_CUT_ENTRIES } from '@/features/tips/lib/growth-dungeon/growth-dungeon.constants'
 import { formatLocaleNumber } from '@/utils/format-korean-number'
 
 /** 긴 헤더가 모바일에서 칸 밖으로 나가지 않도록 줄바꿈을 허용합니다. */

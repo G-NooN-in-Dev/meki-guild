@@ -147,9 +147,9 @@ type GuildSnapshotData = {
 	currentWeek: GuildWeekSnapshot
 	previousWeek: GuildWeekSnapshot
 	comparisons: GuildMemberComparison[]
-	rankings: import('@/features/guild/lib/compute-member-rankings').MemberRankings
+	rankings: import('@/features/guild/lib/members/compute-member-rankings').MemberRankings
 	/** 직전 주 기준 순위. 순위 변동 표시에 사용 */
-	previousRankings: import('@/features/guild/lib/compute-member-rankings').MemberRankings
+	previousRankings: import('@/features/guild/lib/members/compute-member-rankings').MemberRankings
 }
 
 export type {

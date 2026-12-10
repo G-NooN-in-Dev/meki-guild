@@ -337,7 +337,7 @@ IntelliSense `suggestCanonicalClasses`("can be written as …")를 따릅니다.
 
 ## 9. 앱 레이어 (`apps/web`)
 
-이 레포의 `apps/web`은 도메인 모듈을 `libs/`에 둡니다. (다른 복제 레포의 `lib/`와 동일 역할)
+도메인별 loader·상수·변환은 `features/<domain>/lib/`에 두고, `libs/`에는 **교차 도메인**만 둡니다.
 
 ### `*.service.ts` vs `*.loader.ts`
 
@@ -346,13 +346,13 @@ IntelliSense `suggestCanonicalClasses`("can be written as …")를 따릅니다.
 - **의존:** `loader → service`만 허용. `page.tsx` / `route.ts`는 **loader**를 import합니다.
 - **네이밍:** `get*()` = service, `load*()` = loader.
 - 클라이언트 refetch는 `/api/*` Route Handler 경유.
-- service가 아직 분리되지 않은 경우에도 loader 네이밍·역할을 우선 맞춥니다. (`libs/*.loader.ts` 등)
+- service가 아직 분리되지 않은 경우에도 loader 네이밍·역할을 우선 맞춥니다. (`features/<domain>/lib/*.loader.ts` 등)
 
 ### `libs/` vs `utils/` vs `features/*/lib/`
 
-- **`libs/`**: 도메인 상수·규칙·쿠키·에러 정규화·짧은 오케스트레이션·loader/server 모듈.
+- **`libs/`**: 교차 도메인 상수·헬퍼만 (예: 직업·등급·무기·월드보스·게임 아이템·앱 버전).
 - **`utils/`**: 도메인 비의존 순수 헬퍼만.
-- **`features/{name}/lib/`**: 해당 feature UI 전용 변환·액션.
+- **`features/{name}/lib/`**: 해당 도메인 loader·상수·변환·액션·`*.server.ts`. 페이지·주제별로 하위 폴더를 두고, 공용은 `shared/`에 둡니다. (`components/`도 동일)
 
 ### `*.ts` vs `*.server.ts`
 

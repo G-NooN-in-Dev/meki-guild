@@ -11,12 +11,12 @@ import {
 	HitCutTableShell
 } from '@/features/tips/components/shared/hit-cut-table-shell'
 import MonsterLabel from '@/features/tips/components/shared/monster-label'
+import { getGuildRivalryBossByStage } from '@/features/tips/lib/guild-rivalry/guild-rivalry-bosses.data'
 import {
-	getGuildRivalryBossByStage,
 	GUILD_RIVALRY_BOSS_DEFENSE,
 	GUILD_RIVALRY_ENTRIES,
 	GUILD_RIVALRY_MOB_DEFENSE
-} from '@/features/tips/lib/guild-rivalry.constants'
+} from '@/features/tips/lib/guild-rivalry/guild-rivalry-hit.helpers'
 import { formatLocaleNumber } from '@/utils/format-korean-number'
 
 /** 긴 헤더가 모바일에서 칸 밖으로 나가지 않도록 줄바꿈을 허용합니다. */

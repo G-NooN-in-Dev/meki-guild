@@ -18,7 +18,7 @@ import {
 	GUILD_RIVALRY_ATTACK_EFFECT_META,
 	GUILD_RIVALRY_ATTACK_RANGE_LABEL,
 	GUILD_RIVALRY_BOSSES
-} from '@/features/tips/lib/guild-rivalry.constants'
+} from '@/features/tips/lib/guild-rivalry/guild-rivalry-bosses.data'
 import type {
 	GuildRivalryAttackEffectId,
 	GuildRivalryBoss,

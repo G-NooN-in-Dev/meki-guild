@@ -6,7 +6,7 @@ import {
 	GUILD_EXPEDITION_LATE_TIER_START_STAGE,
 	GUILD_EXPEDITION_TIME_LIMIT_REFILL_SEC,
 	GUILD_EXPEDITION_TIME_LIMIT_SEC
-} from '@/features/tips/lib/guild-expedition.constants'
+} from '@/features/tips/lib/guild-expedition/guild-expedition.constants'
 
 /** 애니메이션 GIF라 이미지 최적화를 끄고 원본 비율 그대로 붙입니다. */
 const ARCANUS_LABEL = {

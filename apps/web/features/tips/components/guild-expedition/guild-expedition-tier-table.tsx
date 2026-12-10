@@ -4,6 +4,10 @@ import { TableBody, TableCell, TableHead, TableHeader, TableRow } from '@shared/
 import { cn } from '@shared/ui/utils'
 
 import {
+	GUILD_EXPEDITION_TIERS,
+	type GuildExpeditionTier
+} from '@/features/guild/lib/shared/guild-expedition-tier.constants'
+import {
 	HIT_CUT_CELL_BASE_CLASS_NAME,
 	HIT_CUT_NEUTRAL_HEAD_CLASS_NAME,
 	HitCutTableShell
@@ -15,7 +19,6 @@ import {
 	getContentGradeTextClass,
 	getContentTierBand
 } from '@/libs/content-tier-band.constants'
-import { GUILD_EXPEDITION_TIERS, type GuildExpeditionTier } from '@/libs/guild-expedition-tier.constants'
 import { formatKoreanNumber, formatLocaleNumber, formatPlacementRank } from '@/utils/format-korean-number'
 
 type TierRow = { type: 'band'; band: ContentTierBand } | { type: 'tier'; tier: GuildExpeditionTier }

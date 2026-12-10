@@ -15,7 +15,7 @@ import {
 	ABILITY_DUNGEON_NORMAL_HIT_CUT_BONUS,
 	ABILITY_DUNGEON_NORMAL_MOVE_SPEED_BUFF_PERCENT,
 	ABILITY_DUNGEON_NORMAL_TIME_LIMIT_SEC
-} from '@/features/tips/lib/growth-dungeon.constants'
+} from '@/features/tips/lib/growth-dungeon/growth-dungeon.constants'
 
 /** 애니메이션 GIF라 이미지 최적화를 끄고 원본 비율 그대로 붙입니다. */
 const JUNIOR_GRUPIN_LABEL = {

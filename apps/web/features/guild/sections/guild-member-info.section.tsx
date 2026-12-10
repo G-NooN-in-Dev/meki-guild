@@ -7,12 +7,12 @@ import { PlusIcon } from 'lucide-react'
 import Link from 'next/link'
 import { useState } from 'react'
 
-import GuildMemberDetailCards from '@/features/guild/components/guild-member-detail-cards'
-import GuildMemberRankCard from '@/features/guild/components/guild-member-rank-card'
-import GuildMemberRivalCard from '@/features/guild/components/guild-member-rival-card'
-import MemberPortraitSelect from '@/features/guild/components/member-portrait-select'
-import MemberSelect, { type MemberSelectOption } from '@/features/guild/components/member-select'
-import { GUILD_REGISTER_PATH } from '@/features/guild/lib/guild-nav'
+import GuildMemberDetailCards from '@/features/guild/components/members/guild-member-detail-cards'
+import GuildMemberRankCard from '@/features/guild/components/members/guild-member-rank-card'
+import GuildMemberRivalCard from '@/features/guild/components/members/guild-member-rival-card'
+import MemberPortraitSelect from '@/features/guild/components/members/member-portrait-select'
+import MemberSelect, { type MemberSelectOption } from '@/features/guild/components/shared/member-select'
+import { GUILD_REGISTER_PATH } from '@/features/guild/lib/shared/guild-nav'
 import type { GuildDetailRosterData } from '@/features/guild/types/guild-detail-roster.type'
 
 type GuildMemberInfoSectionProps = {

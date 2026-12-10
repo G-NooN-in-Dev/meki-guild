@@ -1,7 +1,7 @@
 import EmphasizedText from '@/features/tips/components/shared/emphasized-text'
 import HitCutSummaryCard from '@/features/tips/components/shared/hit-cut-summary-card'
 import MonsterLabel, { type MonsterLabelProps } from '@/features/tips/components/shared/monster-label'
-import { WORLD_BOSS_META, WORLD_BOSS_TIME_LIMIT_SEC } from '@/features/tips/lib/world-boss.constants'
+import { WORLD_BOSS_META, WORLD_BOSS_TIME_LIMIT_SEC } from '@/features/tips/lib/world-boss/world-boss.constants'
 
 /** 애니메이션 GIF라 이미지 최적화를 끄고 원본 비율 그대로 붙입니다. */
 const KING_CASTLE_GOLEM_LABEL = {

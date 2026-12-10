@@ -9,16 +9,16 @@ import { useEffect, useState } from 'react'
 
 import CompanionLevelStepper from '@/features/tips/components/companion/companion-level-stepper'
 import GradePortrait from '@/features/tips/components/shared/grade-portrait'
+import { resolveEquipEffects } from '@/features/tips/lib/companion/companion.helpers'
+import { COMPANIONS } from '@/features/tips/lib/companion/companion-catalog.data'
 import {
 	COMPANION_GRADE_BADGE_CLASS,
 	COMPANION_GRADE_MAX_LEVEL,
 	COMPANION_GRADE_META,
 	COMPANION_GRADE_ORDER,
-	COMPANION_GRADE_TAB_CLASS,
-	COMPANIONS,
-	resolveEquipEffects
-} from '@/features/tips/lib/companion-setup.constants'
-import { ITEM_GRADE_SLOT_CLASS, ITEM_GRADE_SLOT_HOVER_CLASS } from '@/features/tips/lib/item-grade.constants'
+	COMPANION_GRADE_TAB_CLASS
+} from '@/features/tips/lib/companion/companion-setup.constants'
+import { ITEM_GRADE_SLOT_CLASS, ITEM_GRADE_SLOT_HOVER_CLASS } from '@/features/tips/lib/shared/item-grade.constants'
 import type { Companion, CompanionGrade, CompanionSetupSlot } from '@/features/tips/types/companion.type'
 import useMediaQuery from '@/hooks/use-media-query'
 

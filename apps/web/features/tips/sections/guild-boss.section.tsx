@@ -4,8 +4,8 @@ import GuildBossAttackPatterns from '@/features/tips/components/guild-boss/guild
 import GuildBossSummary from '@/features/tips/components/guild-boss/guild-boss-summary'
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
 import MonsterLabel from '@/features/tips/components/shared/monster-label'
-import { GUILD_BOSS } from '@/features/tips/lib/guild-boss.constants'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { GUILD_BOSS } from '@/features/tips/lib/guild-boss/guild-boss.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 
 function GuildBossSection() {
 	const title = getTipTitleBySlug('guild-boss')

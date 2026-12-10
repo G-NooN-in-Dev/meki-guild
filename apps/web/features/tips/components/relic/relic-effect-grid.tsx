@@ -9,13 +9,13 @@ import RelicAwakeningCellControl from '@/features/tips/components/relic/relic-aw
 import RelicEffectLineList from '@/features/tips/components/relic/relic-effect-line-list'
 import RelicIdentity from '@/features/tips/components/relic/relic-identity'
 import GradePortrait from '@/features/tips/components/shared/grade-portrait'
+import { getRelicMaxAwakeningStage, RELIC_GRADE_META } from '@/features/tips/lib/relic/relic.constants'
 import {
 	ITEM_GRADE_CORNER_CHIP_CLASS,
 	ITEM_GRADE_SELECTED_CLASS,
 	ITEM_GRADE_SLOT_CLASS,
 	ITEM_GRADE_SLOT_HOVER_CLASS
-} from '@/features/tips/lib/item-grade.constants'
-import { getRelicMaxAwakeningStage, RELIC_GRADE_META } from '@/features/tips/lib/relic.constants'
+} from '@/features/tips/lib/shared/item-grade.constants'
 import type { RelicEffectRow } from '@/features/tips/types/relic.type'
 
 type RelicEffectGridProps = {

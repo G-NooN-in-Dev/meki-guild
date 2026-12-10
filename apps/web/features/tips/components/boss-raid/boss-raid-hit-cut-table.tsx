@@ -10,15 +10,15 @@ import {
 	HIT_CUT_PASTEL_HEAD_CLASS_NAME,
 	HitCutTableShell
 } from '@/features/tips/components/shared/hit-cut-table-shell'
-import { scrollToRewardDetailIfNarrow } from '@/features/tips/utils/scroll-to-reward-detail'
+import { scrollToRewardDetailIfNarrow } from '@/features/tips/lib/shared/scroll-to-reward-detail'
 import { formatLocaleNumber } from '@/utils/format-korean-number'
 
 import {
 	BOSS_RAID_BOSS_META,
 	BOSS_RAID_BOSS_ORDER,
-	BOSS_RAID_DIFFICULTIES,
-	getBossRaidRequiredHit
-} from '../../lib/boss-raid.constants'
+	BOSS_RAID_DIFFICULTIES
+} from '../../lib/boss-raid/boss-raid.constants'
+import { getBossRaidRequiredHit } from '../../lib/boss-raid/boss-raid.helpers'
 import { BossRaidSelection } from '../../types/boss-raid.type'
 
 type BossRaidHitCutTableProps = {

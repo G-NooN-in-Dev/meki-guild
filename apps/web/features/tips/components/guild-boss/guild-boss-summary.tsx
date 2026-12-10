@@ -7,7 +7,7 @@ import {
 	GUILD_BOSS_INCOMING_DAMAGE_REDUCTION_PERCENT,
 	GUILD_BOSS_STUN_FINAL_DAMAGE_REDUCTION_PERCENT,
 	GUILD_BOSS_TIME_LIMIT_SEC
-} from '@/features/tips/lib/guild-boss.constants'
+} from '@/features/tips/lib/guild-boss/guild-boss.constants'
 
 /** 애니메이션 GIF라 이미지 최적화를 끄고 원본 비율 그대로 붙입니다. */
 const BOSS_LABEL = {

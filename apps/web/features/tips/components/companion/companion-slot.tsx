@@ -5,8 +5,11 @@ import { cn } from '@shared/ui/utils'
 import { PlusIcon } from 'lucide-react'
 
 import GradePortrait from '@/features/tips/components/shared/grade-portrait'
-import { COMPANION_GRADE_BADGE_CLASS, COMPANION_GRADE_META } from '@/features/tips/lib/companion-setup.constants'
-import { ITEM_GRADE_SLOT_CLASS, ITEM_GRADE_SLOT_HOVER_CLASS } from '@/features/tips/lib/item-grade.constants'
+import {
+	COMPANION_GRADE_BADGE_CLASS,
+	COMPANION_GRADE_META
+} from '@/features/tips/lib/companion/companion-setup.constants'
+import { ITEM_GRADE_SLOT_CLASS, ITEM_GRADE_SLOT_HOVER_CLASS } from '@/features/tips/lib/shared/item-grade.constants'
 import type { Companion, CompanionEquipEffect, CompanionSetupSlot } from '@/features/tips/types/companion.type'
 
 type CompanionSlotProps = {

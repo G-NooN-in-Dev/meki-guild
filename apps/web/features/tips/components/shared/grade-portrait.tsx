@@ -1,7 +1,7 @@
 import { cn } from '@shared/ui/utils'
 import Image from 'next/image'
 
-import { ITEM_GRADE_RING_CLASS } from '@/features/tips/lib/item-grade.constants'
+import { ITEM_GRADE_RING_CLASS } from '@/features/tips/lib/shared/item-grade.constants'
 import type { ItemGrade } from '@/features/tips/types/item-grade.type'
 
 type GradePortraitSize = 'sm' | 'md' | 'lg'

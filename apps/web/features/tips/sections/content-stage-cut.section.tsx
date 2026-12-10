@@ -2,7 +2,7 @@ import { Badge } from '@shared/ui/badge'
 
 import ContentStageCutChart from '@/features/tips/components/content-stage-cut/content-stage-cut-chart'
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 
 function ContentStageCutSection() {
 	const title = getTipTitleBySlug('content-stage-cut')

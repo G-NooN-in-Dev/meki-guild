@@ -1,5 +1,5 @@
 import TipsCategoryCollapsible from '@/features/tips/components/hub/tips-category-collapsible'
-import { getTipsGroupedByCategory } from '@/features/tips/lib/tips-registry.constants'
+import { getTipsGroupedByCategory } from '@/features/tips/lib/shared/tips-registry.constants'
 
 function TipsHubSection() {
 	const groups = getTipsGroupedByCategory()

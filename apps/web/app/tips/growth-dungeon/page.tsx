@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 
 import PageShell from '@/components/page-shell'
-import { getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 import GrowthDungeonSection from '@/features/tips/sections/growth-dungeon.section'
 
 export const metadata: Metadata = {

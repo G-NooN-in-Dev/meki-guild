@@ -10,7 +10,10 @@ import {
 	HIT_CUT_PASTEL_HEAD_CLASS_NAME,
 	HitCutTableShell
 } from '@/features/tips/components/shared/hit-cut-table-shell'
-import { GUILD_TRAINING_DEFENSE, GUILD_TRAINING_STAGE_ENTRIES } from '@/features/tips/lib/guild-training.constants'
+import {
+	GUILD_TRAINING_DEFENSE,
+	GUILD_TRAINING_STAGE_ENTRIES
+} from '@/features/tips/lib/guild-training/guild-training.constants'
 import { formatLocaleNumber } from '@/utils/format-korean-number'
 
 const HEAD_BASE_CLASS_NAME =

@@ -5,7 +5,7 @@ import GuildRivalryRankPointsTable from '@/features/tips/components/guild-rivalr
 import GuildRivalrySummary from '@/features/tips/components/guild-rivalry/guild-rivalry-summary'
 import GuildRivalryTable from '@/features/tips/components/guild-rivalry/guild-rivalry-table'
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 
 function GuildRivalrySection() {
 	const title = getTipTitleBySlug('guild-rivalry')

@@ -6,7 +6,7 @@ import {
 	EXPERIENCE_DUNGEON_JUNIOR_BOOGIE_SPEED_BUFF_SEC,
 	EXPERIENCE_DUNGEON_JUNIOR_BOOGIE_TIME_BONUS_SEC,
 	EXPERIENCE_DUNGEON_TIME_LIMIT_SEC
-} from '@/features/tips/lib/growth-dungeon.constants'
+} from '@/features/tips/lib/growth-dungeon/growth-dungeon.constants'
 
 /** 가로로 긴 GIF라 이미지 최적화를 끄고 원본 비율 그대로 붙입니다. */
 const JUNIOR_BOOGIE_LABEL = {

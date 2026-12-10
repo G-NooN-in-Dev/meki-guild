@@ -6,7 +6,7 @@ import {
 	EQUIPMENT_DUNGEON_POISON_PUFFER_EXPLOSION_DELAY_SEC,
 	EQUIPMENT_DUNGEON_POISON_PUFFER_EXPLOSION_RANGE,
 	EQUIPMENT_DUNGEON_POISON_PUFFER_HIT_CUT_BONUS
-} from '@/features/tips/lib/growth-dungeon.constants'
+} from '@/features/tips/lib/growth-dungeon/growth-dungeon.constants'
 import { formatLocaleNumber } from '@/utils/format-korean-number'
 
 /** 애니메이션 GIF라 이미지 최적화를 끄고 원본 비율 그대로 붙입니다. */

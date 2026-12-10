@@ -12,7 +12,7 @@ import {
 	RELIC_POTENTIAL_GRADE_META,
 	RELIC_POTENTIAL_GRADE_ORDER,
 	RELIC_POTENTIAL_STAT_LINES
-} from '@/features/tips/lib/relic-potential.constants'
+} from '@/features/tips/lib/relic/relic-potential.constants'
 
 const labelHeaderClassName =
 	'bg-grayscale-100 text-grayscale-600 sticky left-0 z-30 w-[30%] min-w-0 px-2 text-left text-xs sm:w-[28%] sm:px-3 sm:text-sm'

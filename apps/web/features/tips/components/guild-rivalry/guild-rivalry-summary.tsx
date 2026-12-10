@@ -10,7 +10,7 @@ import {
 	GUILD_RIVALRY_SPAWN_HIT_DECAY_INTERVAL_SEC,
 	GUILD_RIVALRY_TIME_LIMIT_REFILL_SEC,
 	GUILD_RIVALRY_TIME_LIMIT_SEC
-} from '@/features/tips/lib/guild-rivalry.constants'
+} from '@/features/tips/lib/guild-rivalry/guild-rivalry-hit.helpers'
 
 function SummaryRulesList() {
 	return (

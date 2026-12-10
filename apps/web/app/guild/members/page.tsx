@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 import PageShell from '@/components/page-shell'
+import { loadGuildMembersRosterData } from '@/features/guild/lib/members/guild-members.loader'
 import GuildMemberInfoSection from '@/features/guild/sections/guild-member-info.section'
-import { loadGuildMembersRosterData } from '@/libs/guild-members.loader'
 
 export const metadata: Metadata = {
 	title: '길드원 정보',

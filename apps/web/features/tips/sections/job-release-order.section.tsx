@@ -3,7 +3,7 @@ import { Badge } from '@shared/ui/badge'
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
 import JobReleaseOrderClassLineSummary from '@/features/tips/components/job-release-order/job-release-order-class-line-summary'
 import JobReleaseOrderTable from '@/features/tips/components/job-release-order/job-release-order-table'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 
 /**
  * 직업 출시 순서표 페이지.

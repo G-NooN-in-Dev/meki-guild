@@ -6,7 +6,7 @@ import { Badge } from '@shared/ui/badge'
 
 import TipsBackLink from '../components/hub/tips-back-link'
 import PartyQuestBoard from '../components/party-quest/party-quest-board.client'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '../lib/tips-registry.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '../lib/shared/tips-registry.constants'
 
 function PartyQuestSection() {
 	const title = getTipTitleBySlug('party-quest')

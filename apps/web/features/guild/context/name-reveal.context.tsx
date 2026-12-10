@@ -2,7 +2,7 @@
 
 import { createContext, type PropsWithChildren, useContext, useSyncExternalStore } from 'react'
 
-import { NAME_REVEAL_PASSWORD, NAME_REVEAL_STORAGE_KEY } from '@/features/guild/lib/name-reveal.constants'
+import { NAME_REVEAL_PASSWORD, NAME_REVEAL_STORAGE_KEY } from '@/features/guild/lib/shared/name-reveal.constants'
 
 type NameRevealContextValue = {
 	/** 비밀번호로 실명 공개가 풀렸는지 */

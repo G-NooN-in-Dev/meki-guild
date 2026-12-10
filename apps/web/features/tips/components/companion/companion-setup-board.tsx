@@ -8,10 +8,9 @@ import CompanionSlotEditor from '@/features/tips/components/companion/companion-
 import {
 	aggregateEquipEffects,
 	clampCompanionLevel,
-	COMPANION_SETUP_SLOTS,
-	getCompanionById,
 	resolveEquipEffects
-} from '@/features/tips/lib/companion-setup.constants'
+} from '@/features/tips/lib/companion/companion.helpers'
+import { COMPANION_SETUP_SLOTS, getCompanionById } from '@/features/tips/lib/companion/companion-setup.constants'
 import type { Companion, CompanionLoadout } from '@/features/tips/types/companion.type'
 
 type CompanionSetupBoardProps = {

@@ -2,7 +2,7 @@ import { Badge } from '@shared/ui/badge'
 
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
 import RelicSetupTabs from '@/features/tips/components/relic/relic-setup-tabs.client'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 
 /**
  * 유물 효과 정보 페이지.

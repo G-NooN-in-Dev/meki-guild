@@ -5,8 +5,8 @@ import GuildExpeditionTable from '@/features/tips/components/guild-expedition/gu
 import GuildExpeditionTierTable from '@/features/tips/components/guild-expedition/guild-expedition-tier-table'
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
 import MonsterLabel from '@/features/tips/components/shared/monster-label'
-import { GUILD_EXPEDITION_BOSS } from '@/features/tips/lib/guild-expedition.constants'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { GUILD_EXPEDITION_BOSS } from '@/features/tips/lib/guild-expedition/guild-expedition.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 
 function GuildExpeditionSection() {
 	const title = getTipTitleBySlug('guild-expedition')

@@ -10,7 +10,6 @@ import { useEffect, useState } from 'react'
 import RelicAwakeningStepper from '@/features/tips/components/relic/relic-awakening-stepper'
 import RelicPotentialEditor from '@/features/tips/components/relic/relic-potential-editor'
 import GradePortrait from '@/features/tips/components/shared/grade-portrait'
-import { ITEM_GRADE_SLOT_CLASS, ITEM_GRADE_SLOT_HOVER_CLASS } from '@/features/tips/lib/item-grade.constants'
 import {
 	getRelicActivationCondition,
 	getRelicMaxAwakeningStage,
@@ -20,7 +19,8 @@ import {
 	RELIC_GRADE_ORDER,
 	RELIC_GRADE_TAB_CLASS,
 	resolveRelicEffects
-} from '@/features/tips/lib/relic.constants'
+} from '@/features/tips/lib/relic/relic.constants'
+import { ITEM_GRADE_SLOT_CLASS, ITEM_GRADE_SLOT_HOVER_CLASS } from '@/features/tips/lib/shared/item-grade.constants'
 import type { Relic, RelicGrade } from '@/features/tips/types/relic.type'
 import useMediaQuery from '@/hooks/use-media-query'
 

@@ -9,7 +9,7 @@ import {
 	HIT_CUT_PASTEL_CELL_BG_CLASS_NAME,
 	HitCutTableShell
 } from '@/features/tips/components/shared/hit-cut-table-shell'
-import { scrollToRewardDetailIfNarrow } from '@/features/tips/utils/scroll-to-reward-detail'
+import { scrollToRewardDetailIfNarrow } from '@/features/tips/lib/shared/scroll-to-reward-detail'
 import { formatLocaleNumber } from '@/utils/format-korean-number'
 
 import {
@@ -18,7 +18,7 @@ import {
 	PARTY_QUEST_DIFFICULTIES,
 	PARTY_QUEST_META,
 	PARTY_QUEST_ORDER
-} from '../../lib/party-quest.constants'
+} from '../../lib/party-quest/party-quest.constants'
 import type { PartyQuestSelection } from '../../types/party-quest.type'
 
 type PartyQuestHitCutTableProps = {

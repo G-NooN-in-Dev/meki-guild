@@ -1,7 +1,7 @@
 import EmphasizedText from '@/features/tips/components/shared/emphasized-text'
 import HitCutSummaryCard from '@/features/tips/components/shared/hit-cut-summary-card'
 import MonsterLabel from '@/features/tips/components/shared/monster-label'
-import { WEAPON_DUNGEON_TIME_LIMIT_SEC } from '@/features/tips/lib/growth-dungeon.constants'
+import { WEAPON_DUNGEON_TIME_LIMIT_SEC } from '@/features/tips/lib/growth-dungeon/growth-dungeon.constants'
 
 function SummaryRulesList() {
 	return (

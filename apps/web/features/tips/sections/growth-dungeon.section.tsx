@@ -4,7 +4,7 @@
 
 import GrowthDungeonHub from '../components/growth-dungeon/growth-dungeon-hub'
 import TipsBackLink from '../components/hub/tips-back-link'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '../lib/tips-registry.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '../lib/shared/tips-registry.constants'
 
 function GrowthDungeonSection() {
 	const title = getTipTitleBySlug('growth-dungeon')

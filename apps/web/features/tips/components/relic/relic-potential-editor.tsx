@@ -15,7 +15,7 @@ import {
 	RELIC_POTENTIAL_GRADE_META,
 	RELIC_POTENTIAL_GRADE_ORDER,
 	RELIC_POTENTIAL_GRADE_TAB_CLASS
-} from '@/features/tips/lib/relic-potential.constants'
+} from '@/features/tips/lib/relic/relic-potential.constants'
 import type { RelicGrade, RelicPotentialGrade } from '@/features/tips/types/relic.type'
 
 type RelicPotentialEditorProps = {

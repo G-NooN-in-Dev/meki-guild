@@ -8,7 +8,7 @@ import {
 	HIT_CUT_PASTEL_HEAD_CLASS_NAME,
 	HitCutTableShell
 } from '@/features/tips/components/shared/hit-cut-table-shell'
-import { GUILD_BOSS_DEFENSE, GUILD_BOSS_REQUIRED_HIT } from '@/features/tips/lib/guild-boss.constants'
+import { GUILD_BOSS_DEFENSE, GUILD_BOSS_REQUIRED_HIT } from '@/features/tips/lib/guild-boss/guild-boss.constants'
 import { formatLocaleNumber } from '@/utils/format-korean-number'
 
 /** 긴 헤더가 모바일에서 칸 밖으로 나가지 않도록 줄바꿈을 허용합니다. */

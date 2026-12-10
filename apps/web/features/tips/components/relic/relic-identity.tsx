@@ -2,8 +2,8 @@ import { Badge } from '@shared/ui/badge'
 import { cn } from '@shared/ui/utils'
 
 import GradePortrait from '@/features/tips/components/shared/grade-portrait'
-import { ITEM_GRADE_BADGE_CLASS } from '@/features/tips/lib/item-grade.constants'
-import { RELIC_GRADE_META } from '@/features/tips/lib/relic.constants'
+import { RELIC_GRADE_META } from '@/features/tips/lib/relic/relic.constants'
+import { ITEM_GRADE_BADGE_CLASS } from '@/features/tips/lib/shared/item-grade.constants'
 import type { Relic } from '@/features/tips/types/relic.type'
 
 type RelicIdentityProps = {

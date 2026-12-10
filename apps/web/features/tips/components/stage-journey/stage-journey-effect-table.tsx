@@ -8,7 +8,7 @@ import {
 	getStageJourneyChapter,
 	STAGE_JOURNEY_GRADE_META,
 	STAGE_JOURNEY_GRADE_ORDER
-} from '@/features/tips/lib/stage-journey.constants'
+} from '@/features/tips/lib/stage-journey/stage-journey.constants'
 import type { StageJourneyEffectSlot, StageJourneyGrade } from '@/features/tips/types/stage-journey.type'
 
 type StageJourneyEffectTableProps = {

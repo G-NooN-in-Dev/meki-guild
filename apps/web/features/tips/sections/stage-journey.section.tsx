@@ -2,7 +2,7 @@ import { Badge } from '@shared/ui/badge'
 
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
 import StageJourneyBoard from '@/features/tips/components/stage-journey/stage-journey-board.client'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 
 /**
  * 용사의 발자취 정보 페이지.

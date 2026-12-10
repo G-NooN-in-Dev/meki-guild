@@ -59,6 +59,6 @@ features/
 | `data/older-week.json`          | 2주 전 스냅샷 (3주 차트) |
 | `data/guild-content-dates.json` | 콘텐츠별 3주 수집일 메타 |
 
-`libs/guild-dashboard.loader.ts`가 `/guild` 대시보드 진입점입니다.  
-`libs/guild-members.loader.ts`가 `/guild/members` 로스터·멤버별 차트,  
-`libs/guild-snapshot.loader.ts`가 대시보드 어워드·`/guild/register` 프리필에 쓰입니다.
+`features/guild/lib/guild-dashboard.loader.ts`가 `/guild` 대시보드 진입점입니다.  
+`features/guild/lib/guild-members.loader.ts`가 `/guild/members` 로스터·멤버별 차트,  
+`features/guild/lib/guild-snapshot.loader.ts`가 대시보드 어워드·`/guild/register` 프리필에 쓰입니다.

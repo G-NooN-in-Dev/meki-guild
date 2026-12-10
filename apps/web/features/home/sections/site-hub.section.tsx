@@ -3,7 +3,7 @@ import { cn } from '@shared/ui/utils'
 import { BookOpenIcon, ChevronRightIcon, UsersIcon } from 'lucide-react'
 import Link from 'next/link'
 
-import HomeSeasonsSection from '@/features/home/components/home-seasons-section'
+import HomeSeasonsSection from '@/features/home/sections/home-seasons.section'
 
 const HUB_ENTRIES = [
 	{

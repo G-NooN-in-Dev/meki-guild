@@ -7,14 +7,14 @@ import { Label } from '@shared/ui/label'
 import { Popover, PopoverContent, PopoverHeader, PopoverTitle, PopoverTrigger } from '@shared/ui/popover'
 import { ListFilterIcon } from 'lucide-react'
 
-import { RELIC_GRADE_META, RELIC_GRADE_ORDER } from '@/features/tips/lib/relic.constants'
+import { RELIC_GRADE_META, RELIC_GRADE_ORDER } from '@/features/tips/lib/relic/relic.constants'
 import {
 	INITIAL_RELIC_FILTER,
 	RELIC_CONTENT_OPTIONS,
 	RELIC_EFFECT_CATEGORY_OPTIONS,
 	RELIC_TAG_OPTIONS
-} from '@/features/tips/lib/relic-filter.constants'
-import { countActiveRelicFilters, toggleFilterValue } from '@/features/tips/lib/relic-filter.helpers'
+} from '@/features/tips/lib/relic/relic-filter.constants'
+import { countActiveRelicFilters, toggleFilterValue } from '@/features/tips/lib/relic/relic-filter.helpers'
 import type { RelicFilterState } from '@/features/tips/types/relic.type'
 
 type FilterOption<T extends string> = {

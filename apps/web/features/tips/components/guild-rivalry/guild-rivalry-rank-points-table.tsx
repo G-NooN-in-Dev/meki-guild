@@ -17,7 +17,7 @@ import {
 	GUILD_RIVALRY_RANK_POINT_TONE_META,
 	type GuildRivalryRankPointDisplayBand,
 	type GuildRivalryRankPointEntry
-} from '@/features/tips/lib/guild-rivalry-rank-points.constants'
+} from '@/features/tips/lib/guild-rivalry/guild-rivalry-rank-points.constants'
 import { formatLocaleNumber, formatPlacementRank } from '@/utils/format-korean-number'
 
 type RankPointRow =

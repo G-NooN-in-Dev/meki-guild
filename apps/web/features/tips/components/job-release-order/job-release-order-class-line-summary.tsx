@@ -2,7 +2,7 @@ import { Badge } from '@shared/ui/badge'
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@shared/ui/table'
 import { cn } from '@shared/ui/utils'
 
-import { JOB_RELEASE_CLASS_LINE_COUNTS } from '@/features/tips/lib/job-release-order.constants'
+import { JOB_RELEASE_CLASS_LINE_COUNTS } from '@/features/tips/lib/job-release-order/job-release-order.constants'
 import { getJobClassLineBadgeClass, JOB_CLASS_LINE_ORDER } from '@/libs/job-class.constants'
 
 const gridBorderClassName = 'border-grayscale-300 border-r border-b last:border-r-0'

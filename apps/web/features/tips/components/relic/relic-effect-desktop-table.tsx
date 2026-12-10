@@ -4,8 +4,8 @@ import { cn } from '@shared/ui/utils'
 import RelicAwakeningCellControl from '@/features/tips/components/relic/relic-awakening-cell-control'
 import RelicEffectLineList from '@/features/tips/components/relic/relic-effect-line-list'
 import RelicIdentity from '@/features/tips/components/relic/relic-identity'
-import { ITEM_GRADE_SLOT_CLASS } from '@/features/tips/lib/item-grade.constants'
-import { getRelicMaxAwakeningStage } from '@/features/tips/lib/relic.constants'
+import { getRelicMaxAwakeningStage } from '@/features/tips/lib/relic/relic.constants'
+import { ITEM_GRADE_SLOT_CLASS } from '@/features/tips/lib/shared/item-grade.constants'
 import type { RelicEffectRow } from '@/features/tips/types/relic.type'
 
 /** 열 구분선 — 좌우 1px만 약하게. 표는 border-collapse라 인접 열 경계선이 하나로 합쳐집니다. */

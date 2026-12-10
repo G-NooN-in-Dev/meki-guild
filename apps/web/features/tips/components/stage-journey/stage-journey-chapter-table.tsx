@@ -9,7 +9,7 @@ import {
 	formatStageJourneyStatValue,
 	getStageJourneyPortraitSrc,
 	STAGE_JOURNEY_CHAPTERS
-} from '@/features/tips/lib/stage-journey.constants'
+} from '@/features/tips/lib/stage-journey/stage-journey.constants'
 import { getGameItemMeta } from '@/libs/game-item.constants'
 import { formatLocaleNumber } from '@/utils/format-korean-number'
 

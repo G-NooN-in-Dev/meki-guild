@@ -9,10 +9,10 @@ import RelicEffectDesktopTable from '@/features/tips/components/relic/relic-effe
 import RelicEffectGrid from '@/features/tips/components/relic/relic-effect-grid'
 import RelicFilterPopover from '@/features/tips/components/relic/relic-filter-popover'
 import RelicPotentialTable from '@/features/tips/components/relic/relic-potential-table'
-import { RELICS, resolveRelicEffects } from '@/features/tips/lib/relic.constants'
-import { INITIAL_RELIC_FILTER } from '@/features/tips/lib/relic-filter.constants'
-import { matchesRelicFilter } from '@/features/tips/lib/relic-filter.helpers'
-import { resolveRelicPossessionLines } from '@/features/tips/lib/relic-possession.constants'
+import { RELICS, resolveRelicEffects } from '@/features/tips/lib/relic/relic.constants'
+import { INITIAL_RELIC_FILTER } from '@/features/tips/lib/relic/relic-filter.constants'
+import { matchesRelicFilter } from '@/features/tips/lib/relic/relic-filter.helpers'
+import { resolveRelicPossessionLines } from '@/features/tips/lib/relic/relic-possession.constants'
 import type { RelicEffectRow, RelicFilterState } from '@/features/tips/types/relic.type'
 
 function createInitialStageByRelicId() {

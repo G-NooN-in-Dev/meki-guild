@@ -20,20 +20,20 @@ meki-guild `apps/web`의 라우트·레이어·데이터 흐름을 정리합니�
 app/                    # 라우트·metadata. loader만 호출
 features/<domain>/
   sections/             # 페이지 본문 조합
-  components/           # 도메인 UI
-  lib/                  # feature 전용 로직·action·*.server.ts
+  components/<page>/    # 도메인 UI (페이지·주제별 하위 폴더, 공용은 shared/)
+  lib/<page>/           # 도메인 loader·상수·변환·action·*.server.ts
   types/                # *.type.ts
   context/              # 클라이언트 컨텍스트 (예: 실명 공개)
 components/             # 앱 공통 UI (header, PageShell, …)
-libs/                   # 도메인 상수·loader·서버 헬퍼
+libs/                   # 교차 도메인 상수·헬퍼 (직업·등급·아이템 등)
 utils/                  # 순수 헬퍼 (날짜·한국어 숫자 포맷)
 data/                   # current / previous / older week + content-dates JSON
 ```
 
 규칙 요약 (상세: [`CODING_GUIDELINES.md`](./CODING_GUIDELINES.md) § 앱 레이어):
 
-- `page` → `load*` loader만 호출
-- `loader` → feature `lib` / 상수 조합
+- `page` → `load*` loader만 호출 (`features/<domain>/lib/*.loader.ts`)
+- `loader` → 같은 feature `lib` / 상수 조합
 - 서버 전용은 `*.server.ts` 또는 `'use server'` action
 - UI는 `@shared/ui` 우선, `cn`은 `@shared/ui/utils`
 
@@ -44,9 +44,9 @@ flowchart LR
   Sheets[Google Sheets]
   Sync["scripts/sync-guild-sheet.mjs"]
   JSON["data/*.json"]
-  SnapLoader["libs/guild-snapshot.loader.ts"]
-  DashLoader["libs/guild-dashboard.loader.ts"]
-  MembersLoader["libs/guild-members.loader.ts"]
+  SnapLoader["features/guild/lib/guild-snapshot.loader.ts"]
+  DashLoader["features/guild/lib/guild-dashboard.loader.ts"]
+  MembersLoader["features/guild/lib/guild-members.loader.ts"]
   Diff["주간 증감 · 순위 (compare-snapshots)"]
   DashUI["/guild"]
   MembersUI["/guild/members"]

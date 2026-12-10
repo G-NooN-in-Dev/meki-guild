@@ -6,16 +6,18 @@ import { useState } from 'react'
 
 import CompanionLevelStepper from '@/features/tips/components/companion/companion-level-stepper'
 import GradePortrait from '@/features/tips/components/shared/grade-portrait'
+import { resolveEquipEffects } from '@/features/tips/lib/companion/companion.helpers'
 import {
 	COMPANION_EQUIP_EFFECT_BASE_BY_JOB,
+	COMPANION_JOBS,
+	getCompanionImageSrc
+} from '@/features/tips/lib/companion/companion-catalog.data'
+import {
 	COMPANION_GRADE_MAX_LEVEL,
 	COMPANION_GRADE_META,
-	COMPANION_GRADE_ORDER,
-	COMPANION_JOBS,
-	getCompanionImageSrc,
-	resolveEquipEffects
-} from '@/features/tips/lib/companion-setup.constants'
-import { ITEM_GRADE_BADGE_CLASS, ITEM_GRADE_SLOT_CLASS } from '@/features/tips/lib/item-grade.constants'
+	COMPANION_GRADE_ORDER
+} from '@/features/tips/lib/companion/companion-setup.constants'
+import { ITEM_GRADE_BADGE_CLASS, ITEM_GRADE_SLOT_CLASS } from '@/features/tips/lib/shared/item-grade.constants'
 import type { CompanionGrade } from '@/features/tips/types/companion.type'
 
 /** 모바일에서도 한 화면에 들어가도록 비율 고정 */

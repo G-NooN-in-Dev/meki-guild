@@ -19,7 +19,7 @@ import {
 	GUILD_BOSS_ATTACK_EFFECT_META,
 	GUILD_BOSS_PROGRESSION,
 	GUILD_BOSS_PROGRESSION_REPEAT_COUNT
-} from '@/features/tips/lib/guild-boss.constants'
+} from '@/features/tips/lib/guild-boss/guild-boss.constants'
 import type { GuildBossAttack, GuildBossAttackEffectId } from '@/features/tips/types/guild-boss.type'
 
 /** 긴 헤더가 모바일에서 칸 밖으로 나가지 않도록 줄바꿈을 허용합니다. */

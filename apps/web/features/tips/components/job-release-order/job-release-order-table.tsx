@@ -7,7 +7,7 @@ import {
 	JOB_RELEASE_STATS,
 	JOB_RELEASED_TABLE_ROWS,
 	JOB_UPCOMING_TABLE_ROWS
-} from '@/features/tips/lib/job-release-order.constants'
+} from '@/features/tips/lib/job-release-order/job-release-order.constants'
 import type { JobReleaseTableRow } from '@/features/tips/types/job-release-order.type'
 import { getJobClassLineBadgeClass, type JobClassLine } from '@/libs/job-class.constants'
 import { formatDate } from '@/utils/dayjs'

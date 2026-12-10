@@ -4,8 +4,8 @@ import GuildBountyStageTable from '@/features/tips/components/guild-bounty/guild
 import GuildBountySummary from '@/features/tips/components/guild-bounty/guild-bounty-summary'
 import TipsBackLink from '@/features/tips/components/hub/tips-back-link'
 import MonsterLabel from '@/features/tips/components/shared/monster-label'
-import { GUILD_BOUNTY_NORMAL_MONSTER } from '@/features/tips/lib/guild-bounty.constants'
-import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/tips-registry.constants'
+import { GUILD_BOUNTY_NORMAL_MONSTER } from '@/features/tips/lib/guild-bounty/guild-bounty.constants'
+import { getTipBadgeLabelsBySlug, getTipTitleBySlug } from '@/features/tips/lib/shared/tips-registry.constants'
 
 function GuildBountySection() {
 	const title = getTipTitleBySlug('guild-bounty')

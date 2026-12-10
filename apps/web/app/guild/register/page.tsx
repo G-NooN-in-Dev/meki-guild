@@ -1,8 +1,8 @@
 import type { Metadata } from 'next'
 
 import PageShell from '@/components/page-shell'
+import { loadGuildSnapshotData } from '@/features/guild/lib/shared/guild-snapshot.loader'
 import GuildRegisterSection from '@/features/guild/sections/guild-register.section'
-import { loadGuildSnapshotData } from '@/libs/guild-snapshot.loader'
 
 export const metadata: Metadata = {
 	title: '데이터 등록',

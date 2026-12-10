@@ -1,7 +1,7 @@
 import { cn } from '@shared/ui/utils'
 import { StarIcon } from 'lucide-react'
 
-import { RELIC_MAX_AWAKENING_STAGE } from '@/features/tips/lib/relic.constants'
+import { RELIC_MAX_AWAKENING_STAGE } from '@/features/tips/lib/relic/relic.constants'
 
 type RelicAwakeningStarsProps = {
 	/** 표시할 각성 단계(0~7) */
