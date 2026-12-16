@@ -4,6 +4,10 @@ type GuildMemberInput = {
 	job: string
 	combatPower: string | number
 	expedition: {
+		/**
+		 * 토벌전 등급.
+		 * Sheet·Form·sync에서는 수집/산출하지 않고, parse 시 placement+score로 산출합니다.
+		 */
 		grade: string
 		score: string | number
 		/** 개인 토벌전 등수(1이 최상위). 미입력이면 null */

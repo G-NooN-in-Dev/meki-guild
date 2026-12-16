@@ -47,7 +47,7 @@ const GUILD_META_LOG_LABELS = {
 const MODE_LABELS = {
 	all: '전체',
 	character: '전투력·레벨·직업',
-	expedition: '토벌전(등급·등수·점수)',
+	expedition: '토벌전(등수·점수)',
 	rivalry: '대항전',
 	training: '수련장',
 	'guild-boss': '길드보스',
@@ -57,7 +57,7 @@ const MODE_LABELS = {
 /** previous 로 이월되는 항목 표시명 */
 const CARRY_LABELS = {
 	combatPower: '전투력·레벨·직업',
-	expedition: '토벌전(등급·등수·점수)',
+	expedition: '토벌전(등수·점수)',
 	rivalry: '대항전',
 	training: '수련장',
 	guildBoss: '길드보스',
@@ -67,7 +67,7 @@ const CARRY_LABELS = {
 /** current 에서 초기화되는 항목 표시명 */
 const CLEAR_LABELS = {
 	combatPower: '전투력',
-	expedition: '토벌전(등급·등수·점수)',
+	expedition: '토벌전(등수·점수)',
 	rivalry: '대항전',
 	training: '수련장',
 	guildBoss: '길드보스',

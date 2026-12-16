@@ -2,6 +2,7 @@ import {
 	getGuildBountyHuntingScore,
 	isValidGuildBountyStage
 } from '@/features/guild/lib/shared/guild-bounty-score.constants'
+import { getGuildExpeditionGradeFromStats } from '@/features/guild/lib/shared/guild-expedition-tier.constants'
 import type { GuildMemberInput, ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
 import { GUILD_EMPTY_VALUE_LABEL } from '@/features/guild/types/guild-snapshot.type'
 import { formatLocaleNumber, formatPlacementRank, formatTrainingScore } from '@/utils/format-korean-number'
@@ -66,7 +67,6 @@ function formatBountyStageLabel(stage: number): string {
 function parseGuildMember(member: GuildMemberInput): ParsedGuildMember {
 	const hasCombatPower = !isEmptyInput(member.combatPower)
 	const hasLevel = member.level > 0
-	const hasExpeditionGrade = !isEmptyInput(member.expedition.grade)
 	const hasExpeditionScore = !isEmptyInput(member.expedition.score)
 	const { hasPlacement, placement } = parsePlacementInput(member.expedition.placement)
 	const hasRivalry = !isEmptyInput(member.rivalry)
@@ -78,6 +78,11 @@ function parseGuildMember(member: GuildMemberInput): ParsedGuildMember {
 
 	const combatPower = hasCombatPower ? parseKoreanNumber(member.combatPower) : 0n
 	const expeditionScore = hasExpeditionScore ? parseKoreanNumber(member.expedition.score) : 0n
+	// Sheet·Form은 등급을 받지 않음. 등수·점수로 기준표에서 산출 (레거시 grade는 fallback)
+	const computedExpeditionGrade = getGuildExpeditionGradeFromStats(hasPlacement ? placement : null, expeditionScore)
+	const expeditionGrade =
+		computedExpeditionGrade ?? (isEmptyInput(member.expedition.grade) ? '' : member.expedition.grade)
+	const hasExpeditionGrade = !isEmptyInput(expeditionGrade)
 	const rivalry = hasRivalry ? parseKoreanNumber(member.rivalry) : 0n
 	const training = hasTraining ? parseKoreanNumber(member.training) : 0n
 	const guildBossValue = member.guildBoss
@@ -92,7 +97,7 @@ function parseGuildMember(member: GuildMemberInput): ParsedGuildMember {
 		hasCombatPower,
 		hasLevel,
 		expedition: {
-			grade: member.expedition.grade,
+			grade: expeditionGrade,
 			score: expeditionScore,
 			scoreLabel: hasExpeditionScore ? toKoreanLabel(member.expedition.score) : GUILD_EMPTY_VALUE_LABEL,
 			hasGrade: hasExpeditionGrade,

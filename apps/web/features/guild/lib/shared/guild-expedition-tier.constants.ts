@@ -48,7 +48,10 @@ const GUILD_EXPEDITION_TIERS = [
 
 const GUILD_EXPEDITION_GRADE_RANKS = GUILD_EXPEDITION_TIERS.map((tier) => tier.rank)
 
-/** 등수·점수 → 토벌전 등급명 */
+/**
+ * 등수·점수 → 토벌전 등급명.
+ * Form/Sheet/sync는 등급을 두지 않고, parse에서 이 함수로 산출합니다.
+ */
 function getGuildExpeditionGradeFromStats(placement: number | null, score: bigint): string | null {
 	return getGradeFromPlacementScore(GUILD_EXPEDITION_TIERS, placement, score)
 }

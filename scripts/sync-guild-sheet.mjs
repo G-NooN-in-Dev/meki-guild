@@ -36,7 +36,7 @@ const SYNC_MODES = {
 const MODE_LABELS = {
 	all: '전체',
 	character: '전투력·레벨·직업',
-	expedition: '토벌전(등급·등수·점수)',
+	expedition: '토벌전(등수·점수)',
 	rivalry: '대항전',
 	training: '수련장',
 	'guild-boss': '길드보스',
@@ -63,7 +63,7 @@ const GUILD_META_BY_FIELD = {
 const MEMBER_SHEETS = ['combatPower', 'expedition', 'rivalry', 'training', 'guildBoss', 'bounty']
 const REQUIRED_HEADERS = {
 	combatPower: ['collectedAt', 'name', 'level', 'job', 'combatPower'],
-	expedition: ['collectedAt', 'name', 'grade', 'placement', 'score'],
+	expedition: ['collectedAt', 'name', 'placement', 'score'],
 	rivalry: ['collectedAt', 'name', 'rivalry'],
 	training: ['collectedAt', 'name', 'training'],
 	guildBoss: ['collectedAt', 'name', 'guildBoss'],
@@ -315,6 +315,18 @@ function buildGuildMeta(guildRows, expeditionDate, rivalryDate, trainingDate, bo
 	}
 }
 
+/**
+ * Sheet 행 → expedition.
+ * 등급 기준표는 웹 TS 상수만 유지하고, 실제 산출은 parse 단계에서 합니다.
+ */
+function buildExpeditionFromRow(row) {
+	return {
+		grade: '',
+		placement: toNumberOrNull(row?.placement),
+		score: row?.score ?? ''
+	}
+}
+
 /** 멤버 생성 */
 function buildMember(name, lookups) {
 	const combat = lookups.combat.get(name)
@@ -328,11 +340,7 @@ function buildMember(name, lookups) {
 		level: toLevel(combat?.level),
 		job: combat?.job ?? '',
 		combatPower: combat?.combatPower ?? '',
-		expedition: {
-			grade: expedition?.grade ?? '',
-			placement: toNumberOrNull(expedition?.placement),
-			score: expedition?.score ?? ''
-		},
+		expedition: buildExpeditionFromRow(expedition),
 		rivalry: rivalry?.rivalry ?? '',
 		training: training?.training ?? ''
 	}
@@ -391,11 +399,7 @@ function applyFieldFromRow(member, field, row) {
 			member.combatPower = row?.combatPower ?? ''
 			break
 		case 'expedition':
-			member.expedition = {
-				grade: row?.grade ?? '',
-				placement: toNumberOrNull(row?.placement),
-				score: row?.score ?? ''
-			}
+			member.expedition = buildExpeditionFromRow(row)
 			break
 		case 'rivalry':
 			member.rivalry = row?.rivalry ?? ''

@@ -8,7 +8,7 @@ type GuildSheetMemberTab = (typeof GUILD_SHEET_MEMBER_TABS)[number]
 
 /** Sheet 헤더 순서. sync 스크립트 REQUIRED_HEADERS 와 동일해야 합니다. */
 const GUILD_SHEET_TAB_HEADERS = {
-	expedition: ['collectedAt', 'name', 'grade', 'placement', 'score'],
+	expedition: ['collectedAt', 'name', 'placement', 'score'],
 	rivalry: ['collectedAt', 'name', 'rivalry'],
 	training: ['collectedAt', 'name', 'training'],
 	guildBoss: ['collectedAt', 'name', 'guildBoss'],
@@ -17,7 +17,7 @@ const GUILD_SHEET_TAB_HEADERS = {
 
 /** Form에서 사용자가 직접 입력하는 필드 (collectedAt·name 제외) */
 const GUILD_SHEET_TAB_INPUT_FIELDS = {
-	expedition: ['grade', 'placement', 'score'],
+	expedition: ['placement', 'score'],
 	rivalry: ['rivalry'],
 	training: ['training'],
 	guildBoss: ['guildBoss'],
@@ -33,7 +33,6 @@ const GUILD_SHEET_TAB_LABELS = {
 } as const satisfies Record<GuildSheetMemberTab, string>
 
 const GUILD_SHEET_FIELD_LABELS = {
-	grade: '등급',
 	placement: '순위',
 	score: '점수',
 	rivalry: '점수',

@@ -2,8 +2,6 @@
 
 import { Input } from '@shared/ui/input'
 import { Label } from '@shared/ui/label'
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@shared/ui/select'
-import { cn } from '@shared/ui/utils'
 
 import {
 	GUILD_SHEET_FIELD_LABELS,
@@ -12,10 +10,6 @@ import {
 	type GuildSheetMemberTab,
 	isGuildSheetKoreanNumberField
 } from '@/features/guild/lib/register/sheet-form.schema'
-import { GUILD_EXPEDITION_TIERS } from '@/features/guild/lib/shared/guild-expedition-tier.constants'
-import { getContentGradeTextClass } from '@/libs/content-tier-band.constants'
-
-const EXPEDITION_GRADE_OPTIONS = GUILD_EXPEDITION_TIERS.map((tier) => tier.rank)
 
 type GuildSheetTabFieldInputsProps = {
 	tab: GuildSheetMemberTab
@@ -24,7 +18,7 @@ type GuildSheetTabFieldInputsProps = {
 	isLoadingDefaults: boolean
 }
 
-/** 선택된 탭에 맞는 Sheet 입력 필드(grade Select, 숫자·한국어 숫자 Input) */
+/** 선택된 탭에 맞는 Sheet 입력 필드(숫자·한국어 숫자 Input) */
 function GuildSheetTabFieldInputs({ tab, fields, patchField, isLoadingDefaults }: GuildSheetTabFieldInputsProps) {
 	return (
 		<>
@@ -32,39 +26,6 @@ function GuildSheetTabFieldInputs({ tab, fields, patchField, isLoadingDefaults }
 				const fieldId = `guild-sheet-field-${field}`
 				const label = GUILD_SHEET_FIELD_LABELS[field as keyof typeof GUILD_SHEET_FIELD_LABELS]
 				const value = fields[field] ?? ''
-
-				if (field === 'grade') {
-					return (
-						<div key={field} className="flex flex-col gap-2">
-							<Label htmlFor={fieldId}>{label}</Label>
-							<input type="hidden" name={field} value={value} />
-							<Select
-								value={value || null}
-								onValueChange={(next) => {
-									if (next) {
-										patchField(field, next)
-									}
-								}}
-								disabled={isLoadingDefaults}
-							>
-								<SelectTrigger
-									id={fieldId}
-									className={cn('w-full', value ? getContentGradeTextClass(value) : undefined)}
-								>
-									<SelectValue placeholder="등급을 선택하세요" />
-								</SelectTrigger>
-								<SelectContent className="max-h-72">
-									{EXPEDITION_GRADE_OPTIONS.map((grade) => (
-										<SelectItem key={grade} value={grade} className={getContentGradeTextClass(grade)}>
-											{grade}
-										</SelectItem>
-									))}
-								</SelectContent>
-							</Select>
-						</div>
-					)
-				}
-
 				const inputType = field === 'placement' || field === 'bounty' ? 'number' : 'text'
 				const isKoreanNumberField = isGuildSheetKoreanNumberField(field)
 				const placeholder =
