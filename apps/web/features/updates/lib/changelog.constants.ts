@@ -6,6 +6,23 @@ import type { ChangelogEntry } from '@/features/updates/types/changelog.type'
  */
 export const CHANGELOG_ENTRIES: readonly ChangelogEntry[] = [
 	{
+		version: '1.9.0',
+		date: '2026-12-23',
+		sections: [
+			{
+				title: '길드 정보',
+				items: [{ text: '길드 데이터 주차 확장 (3주 -> 5주)' }]
+			},
+			{
+				title: '정보/팁',
+				items: [
+					{ text: '핑크빈 - 카오스 난이도 정보 추가' },
+					{ text: '아카이럼 (신규) - 정보 (스테이지컷, 보스레이드, 유물) 추가' }
+				]
+			}
+		]
+	},
+	{
 		version: '1.8.3',
 		date: '2026-12-10',
 		sections: [
