@@ -22,7 +22,12 @@ export const BOSS_RAID_DIFFICULTIES = [
 ] as const satisfies readonly { key: BossRaidDifficulty; label: string; chipClassName: string }[]
 
 /** 보스 표시 메타 */
-export const BOSS_RAID_BOSS_ORDER = ['zakum', 'horntail', 'pinkBean'] as const satisfies readonly BossRaidBoss[]
+export const BOSS_RAID_BOSS_ORDER = [
+	'zakum',
+	'horntail',
+	'pinkBean',
+	'arkairum'
+] as const satisfies readonly BossRaidBoss[]
 
 /**
  * 보스 표시 메타.
@@ -44,6 +49,13 @@ export const BOSS_RAID_BOSS_META = {
 		imageSrc: '/monsters/pink-bean.gif',
 		imageWidth: 400,
 		imageHeight: 319
+	},
+	arkairum: {
+		label: '아카이럼',
+		defense: 30000,
+		imageSrc: '/monsters/arkairum.gif',
+		imageWidth: 202,
+		imageHeight: 268
 	}
 } as const satisfies Record<
 	BossRaidBoss,

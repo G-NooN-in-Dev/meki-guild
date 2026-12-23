@@ -119,6 +119,7 @@ type RelicContent =
 	| 'zakum'
 	| 'horntail'
 	| 'pink-bean'
+	| 'arkairum'
 
 /** 효과 종류 필터용 카테고리. 장착 효과 라벨을 묶은 단위이며, 나열 순서는 필터 칩과 같습니다. */
 type RelicEffectCategory =

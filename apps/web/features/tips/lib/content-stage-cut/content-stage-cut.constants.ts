@@ -88,6 +88,12 @@ const CONTENT_STAGE_CUTS = [
 		rewards: ['포켓', '눈장식'],
 		kind: 'boss-raid',
 		stageCuts: { easy: '32-15', normal: '37-15', hard: '42-20', chaos: '47-20' }
+	},
+	{
+		name: '아카이럼',
+		rewards: ['목걸이2'],
+		kind: 'boss-raid',
+		stageCuts: { easy: '34-15', normal: '39-20', hard: '44-20', chaos: null }
 	}
 ] as const satisfies readonly ContentStageCutEntry[]
 

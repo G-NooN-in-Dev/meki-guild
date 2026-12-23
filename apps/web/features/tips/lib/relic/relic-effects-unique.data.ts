@@ -114,6 +114,26 @@ const RELIC_EFFECT_DEFINITION_BY_ID_UNIQUE: Record<string, RelicEffectDefinition
 			createRelicStat('HP 물약 재사용 대기시간 감소', [20, 28, 36, 44, 52, 60], stage, 'percent', '핑크빈'),
 			createRelicStat('석상 특수 효과 지속시간', [25, 35, 45, 55, 65, 75], stage, 'percent', '핑크빈')
 		]
+	},
+	'unique-arkairum-statue': {
+		activationCondition: '아카이럼',
+		contents: ['arkairum'],
+		resolveLines: (stage) => [
+			`전투 시 최종 데미지 ${stagePercent([20, 28, 36, 44, 52, 60], stage)} 증가`,
+			`HP 물약 재사용 대기시간 ${stagePercent([20, 28, 36, 44, 52, 60], stage)} 감소`,
+			`비약 사용 시 액티브 스킬 재사용 대기시간 ${stagePercent([20, 28, 36, 44, 52, 60], stage)} 감소`
+		],
+		resolveStats: (stage) => [
+			createRelicStat('최종 데미지', [20, 28, 36, 44, 52, 60], stage, 'percent', '아카이럼'),
+			createRelicStat('HP 물약 재사용 대기시간 감소', [20, 28, 36, 44, 52, 60], stage, 'percent', '아카이럼'),
+			createRelicStat(
+				'스킬 재사용 대기시간 감소',
+				[20, 28, 36, 44, 52, 60],
+				stage,
+				'percent',
+				'아카이럼 · 비약 사용 시'
+			)
+		]
 	}
 }
 

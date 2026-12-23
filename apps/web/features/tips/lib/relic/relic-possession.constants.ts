@@ -68,7 +68,8 @@ const RELIC_POSSESSION_STATS_BY_ID: Record<string, readonly RelicPossessionStatL
 	'legendary-mummy-dog-bandage': [percentLine('방어력', [10, 12, 14, 16, 18, 20, 22, 24])],
 	'unique-zakum-stone-fragment': RAID_UNIQUE_POSSESSION,
 	'unique-horntail-scale': RAID_UNIQUE_POSSESSION,
-	'unique-pink-bean-rib': RAID_UNIQUE_POSSESSION
+	'unique-pink-bean-rib': RAID_UNIQUE_POSSESSION,
+	'unique-arkairum-statue': RAID_UNIQUE_POSSESSION
 }
 
 function getRelicPossessionStats(relicId: string): readonly RelicPossessionStatLine[] | undefined {

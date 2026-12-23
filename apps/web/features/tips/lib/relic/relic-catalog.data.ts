@@ -21,6 +21,7 @@ const RELIC_CATALOG_SOURCE: readonly RelicCatalogEntry[] = [
 	{ name: '자쿰의 돌조각', grade: 'unique', iconKey: 'zakum-stone-fragment' },
 	{ name: '혼테일의 비늘', grade: 'unique', iconKey: 'horntail-scale' },
 	{ name: '핑크빈의 왕갈비', grade: 'unique', iconKey: 'pink-bean-rib' },
+	{ name: '아카이럼 석상', grade: 'unique', iconKey: 'arkairum-statue' },
 	{ name: '성배', grade: 'legendary', iconKey: 'holy-grail' },
 	{ name: '낡은 오르골', grade: 'legendary', iconKey: 'old-music-box' },
 	{ name: '은 펜던트', grade: 'legendary', iconKey: 'silver-pendant' },

@@ -19,6 +19,7 @@ const RELIC_CONTENT_OPTIONS = [
 	{ value: 'zakum', label: '자쿰' },
 	{ value: 'horntail', label: '혼테일' },
 	{ value: 'pink-bean', label: '핑크빈' },
+	{ value: 'arkairum', label: '아카이럼' },
 	{ value: 'arena', label: '아레나 / 월드 아레나' }
 ] as const satisfies readonly { value: RelicContent; label: string }[]
 

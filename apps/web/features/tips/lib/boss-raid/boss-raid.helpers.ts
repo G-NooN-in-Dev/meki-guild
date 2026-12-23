@@ -86,6 +86,20 @@ const BOSS_RAID_BONUS_OPTION_COUNT_RATES: Record<
 		legendaryPlus: {
 			top: BONUS_OPTION_COUNT_RATES_30_35_25_10
 		}
+	},
+	'매커네이터 펜던트': {
+		legendary: {
+			top: BONUS_OPTION_COUNT_RATES_0_30_40_30
+		},
+		legendaryPlus: {
+			low: BONUS_OPTION_COUNT_RATES_0_30_35_25_10,
+			mid: BONUS_OPTION_COUNT_RATES_0_30_35_25_10
+		}
+	},
+	'도미네이터 펜던트': {
+		legendaryPlus: {
+			high: BONUS_OPTION_COUNT_RATES_30_35_25_10
+		}
 	}
 }
 

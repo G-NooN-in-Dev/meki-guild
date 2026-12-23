@@ -19,7 +19,9 @@ const BOSS_RAID_EQUIPMENT_IMAGE_SRC = {
 	'카오스 혼테일의 목걸이': '/equipments/chaos-horntail-necklace.png',
 	'핑크빛 성배': '/equipments/pink-bean-holy-grail.png',
 	'블랙빈 마크': '/equipments/pink-bean-black-bean-mark.png',
-	'카오스 핑크빈 마크': '/equipments/chaos-pink-bean-mark.png'
+	'카오스 핑크빈 마크': '/equipments/chaos-pink-bean-mark.png',
+	'매커네이터 펜던트': '/equipments/mechanator-pendant.png',
+	'도미네이터 펜던트': '/equipments/dominator-pendant.png'
 } as const satisfies Record<string, `/equipments/${string}.png`>
 
 /** 주문서 티어별 이미지 — `public/items/` */
