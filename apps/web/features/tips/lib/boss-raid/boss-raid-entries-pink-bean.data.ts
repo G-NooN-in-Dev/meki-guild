@@ -7,7 +7,7 @@ import {
 	COMMON_BOSS_RAID_MATERIALS
 } from './boss-raid-entries-common.data'
 
-/** 핑크빈 보스레이드 명중컷·보상 데이터 (easy/normal/hard/guild). */
+/** 핑크빈 보스레이드 명중컷·보상 데이터 (easy/normal/hard/chaos/guild). */
 const BOSS_RAID_ENTRIES_PINK_BEAN = [
 	{
 		boss: 'pinkBean',
@@ -116,6 +116,47 @@ const BOSS_RAID_ENTRIES_PINK_BEAN = [
 				name: '핑크빛 성배',
 				imageSrc: BOSS_RAID_EQUIPMENT_IMAGE_SRC['핑크빛 성배'],
 				ratePercent: 15
+			},
+			{
+				kind: 'scroll',
+				scrollName: '핑크빈의 주문서',
+				tier: 'mid',
+				imageSrc: BOSS_RAID_SCROLL_TIER_IMAGE_SRC.mid,
+				ratePercent: 1
+			},
+			{
+				kind: 'scroll',
+				scrollName: '핑크빈의 주문서',
+				tier: 'low',
+				imageSrc: BOSS_RAID_SCROLL_TIER_IMAGE_SRC.low,
+				ratePercent: 3
+			},
+			...COMMON_BOSS_RAID_MATERIALS
+		]
+	},
+	{
+		boss: 'pinkBean',
+		difficulty: 'chaos',
+		requiredHit: 630,
+		rewardMode: 'probability',
+		rewards: [
+			{
+				kind: 'equipment',
+				grade: 'legendaryPlus',
+				tier: 'top',
+				maxLevel: 130,
+				name: '카오스 핑크빈 마크',
+				imageSrc: BOSS_RAID_EQUIPMENT_IMAGE_SRC['카오스 핑크빈 마크'],
+				ratePercent: 5
+			},
+			{
+				kind: 'equipment',
+				grade: 'legendaryPlus',
+				tier: 'high',
+				maxLevel: 130,
+				name: '핑크빛 성배',
+				imageSrc: BOSS_RAID_EQUIPMENT_IMAGE_SRC['핑크빛 성배'],
+				ratePercent: 20
 			},
 			{
 				kind: 'scroll',
