@@ -25,9 +25,9 @@ type MemberCompareSection = {
 
 const EMPTY_LABEL = '-'
 
-/** 최신(current) 주 점 값. 미입력이면 null */
+/** 최신(week1) 주 점 값. 미입력이면 null */
 function getLatestValue(series: GuildMetricSeries | undefined): number | null {
-	return series?.points.find((point) => point.slot === 'current')?.value ?? null
+	return series?.points.find((point) => point.slot === 'week1')?.value ?? null
 }
 
 /** 두 값 비교. 하나라도 비어 있거나 같으면 null (순위·등급처럼 lowerIsBetter는 작은 쪽이 우세) */

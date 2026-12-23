@@ -186,8 +186,8 @@ function buildJobStackedData(
 	return {
 		bars,
 		rows,
-		previousLabel: toLegendLabel(SLOT_LABELS.previous, dateRange.previous),
-		currentLabel: toLegendLabel(SLOT_LABELS.current, dateRange.current)
+		previousLabel: toLegendLabel(SLOT_LABELS.week2, dateRange.week2),
+		currentLabel: toLegendLabel(SLOT_LABELS.week1, dateRange.week1)
 	}
 }
 

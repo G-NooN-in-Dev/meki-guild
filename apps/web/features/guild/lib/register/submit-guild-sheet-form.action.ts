@@ -1,6 +1,6 @@
 'use server'
 
-import currentWeekJson from '@/data/current-week.json'
+import week1Json from '@/data/week-1.json'
 import { upsertGuildSheetRow } from '@/features/guild/lib/register/append-guild-sheet-row.server'
 import {
 	GUILD_SHEET_FIELD_LABELS,
@@ -16,7 +16,7 @@ import type { SubmitGuildSheetFormState } from '@/features/guild/lib/register/su
 import type { GuildWeekSnapshot } from '@/features/guild/types/guild-snapshot.type'
 import { normalizeKoreanUnitNumber, normalizeTrainingScoreNumber } from '@/utils/parse-korean-number'
 
-const currentWeek = currentWeekJson as GuildWeekSnapshot
+const currentWeek = week1Json as GuildWeekSnapshot
 const currentMemberNames = new Set(currentWeek.members.map((member) => member.name))
 
 function readRequiredString(formData: FormData, key: string): string {

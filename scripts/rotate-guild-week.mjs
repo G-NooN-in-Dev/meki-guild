@@ -4,9 +4,15 @@ import { fileURLToPath } from 'node:url'
 
 const scriptDirectory = dirname(fileURLToPath(import.meta.url))
 const dataDirectory = join(scriptDirectory, '../apps/web/data')
-const currentWeekPath = join(dataDirectory, 'current-week.json')
-const previousWeekPath = join(dataDirectory, 'previous-week.json')
-const olderWeekPath = join(dataDirectory, 'older-week.json')
+const WEEK_SLOTS = ['week5', 'week4', 'week3', 'week2', 'week1']
+const WEEK_FILE_NAMES = {
+	week1: 'week-1.json',
+	week2: 'week-2.json',
+	week3: 'week-3.json',
+	week4: 'week-4.json',
+	week5: 'week-5.json'
+}
+const WEEK_PATHS = Object.fromEntries(WEEK_SLOTS.map((slot) => [slot, join(dataDirectory, WEEK_FILE_NAMES[slot])]))
 const contentDatesPath = join(dataDirectory, 'guild-content-dates.json')
 
 /** CLI 인자로 받는 이월 대상 */
@@ -183,35 +189,35 @@ function clearFieldsInCurrent(member, fields) {
 }
 
 /**
- * 길드 메타를 current → previous → older 로 밀고, current 는 재입력 대기로 비웁니다.
+ * 길드 메타를 week1 → week2 → week3 → week4 → week5 로 밀고, week1 은 재입력 대기로 비웁니다.
  */
-function rotateGuildMetaFields(currentWeek, previousWeek, olderWeek, fieldNames) {
+function rotateGuildMetaFields(weeks, fieldNames) {
 	for (const fieldName of fieldNames) {
-		const previousValue = previousWeek.guild?.[fieldName] ?? null
-		const currentValue = currentWeek.guild?.[fieldName] ?? null
+		for (let index = 0; index < WEEK_SLOTS.length - 1; index += 1) {
+			const targetSlot = WEEK_SLOTS[index]
+			const sourceSlot = WEEK_SLOTS[index + 1]
+			const sourceValue = weeks[sourceSlot].guild?.[fieldName] ?? null
 
-		olderWeek.guild = {
-			...(olderWeek.guild ?? {}),
-			[fieldName]: previousValue
+			weeks[targetSlot].guild = {
+				...(weeks[targetSlot].guild ?? {}),
+				[fieldName]: sourceValue
+			}
 		}
-		previousWeek.guild = {
-			...(previousWeek.guild ?? {}),
-			[fieldName]: currentValue
-		}
-		currentWeek.guild = {
-			...(currentWeek.guild ?? {}),
+
+		weeks.week1.guild = {
+			...(weeks.week1.guild ?? {}),
 			[fieldName]: null
 		}
 	}
 }
 
-/** older-week 가 없으면 previous 로스터를 복제해 생성합니다 (최초 1회). */
-function ensureOlderWeek(previousWeek) {
-	if (existsSync(olderWeekPath)) {
-		return readJson(olderWeekPath)
+/** 주차 파일이 없으면 직전 로스터를 복제해 생성합니다 (최초 1회). */
+function ensureWeekSnapshot(slot, fallbackWeek) {
+	if (existsSync(WEEK_PATHS[slot])) {
+		return readJson(WEEK_PATHS[slot])
 	}
 
-	return structuredClone(previousWeek)
+	return structuredClone(fallbackWeek)
 }
 
 /** 길드 주차 이월 */
@@ -228,73 +234,78 @@ function rotateGuildWeek(mode) {
 		process.exit(1)
 	}
 
-	const currentWeek = readJson(currentWeekPath)
-	const previousWeek = readJson(previousWeekPath)
-	const olderWeek = ensureOlderWeek(previousWeek)
+	const week1 = readJson(WEEK_PATHS.week1)
+	const week2 = readJson(WEEK_PATHS.week2)
+	const week3 = ensureWeekSnapshot('week3', week2)
+	const week4 = ensureWeekSnapshot('week4', week3)
+	const week5 = ensureWeekSnapshot('week5', week4)
+	const weeks = { week5, week4, week3, week2, week1 }
 	const contentDates = readJson(contentDatesPath)
 	const today = getToday()
 
-	for (const previousMember of previousWeek.members) {
-		const olderMember = findMemberByName(olderWeek.members, previousMember.name)
+	for (let index = 0; index < WEEK_SLOTS.length - 1; index += 1) {
+		const targetSlot = WEEK_SLOTS[index]
+		const sourceSlot = WEEK_SLOTS[index + 1]
 
-		if (!olderMember) {
-			throw new Error(`older-week.json 에 "${previousMember.name}" 멤버가 없습니다.`)
+		for (const sourceMember of weeks[sourceSlot].members) {
+			const targetMember = findMemberByName(weeks[targetSlot].members, sourceMember.name)
+
+			if (!targetMember) {
+				throw new Error(`${WEEK_FILE_NAMES[targetSlot]} 에 "${sourceMember.name}" 멤버가 없습니다.`)
+			}
+
+			copyFieldsBetweenMembers(sourceMember, targetMember, fields)
 		}
-
-		copyFieldsBetweenMembers(previousMember, olderMember, fields)
 	}
 
-	for (const currentMember of currentWeek.members) {
-		const previousMember = findMemberByName(previousWeek.members, currentMember.name)
-
-		if (!previousMember) {
-			throw new Error(`previous-week.json 에 "${currentMember.name}" 멤버가 없습니다.`)
-		}
-
-		copyFieldsBetweenMembers(currentMember, previousMember, fields)
-	}
-
-	currentWeek.members = currentWeek.members.map((member) => clearFieldsInCurrent(member, fields))
+	weeks.week1.members = weeks.week1.members.map((member) => clearFieldsInCurrent(member, fields))
 
 	const rotatedGuildMetaFields = []
 	for (const field of fields) {
 		const metaFields = GUILD_META_BY_FIELD[field]
 		if (!metaFields) continue
-		rotateGuildMetaFields(currentWeek, previousWeek, olderWeek, metaFields)
+		rotateGuildMetaFields(weeks, metaFields)
 		rotatedGuildMetaFields.push(field)
 	}
 
-	// 분야별 수집일: older ← previous ← current, current 는 오늘(새 수집 시작일)
+	// 분야별 수집일: week5 ← week4 ← week3 ← week2 ← week1, week1 은 오늘(새 수집 시작일)
 	for (const field of fields) {
 		const dateKey = CONTENT_DATE_KEYS[field]
-		const existing = contentDates[dateKey] ?? { older: null, previous: null, current: null }
+		const existing = contentDates[dateKey] ?? {
+			week5: null,
+			week4: null,
+			week3: null,
+			week2: null,
+			week1: null
+		}
 
 		contentDates[dateKey] = {
-			older: existing.previous ?? null,
-			previous: existing.current ?? null,
-			current: today
+			week5: existing.week4 ?? null,
+			week4: existing.week3 ?? null,
+			week3: existing.week2 ?? null,
+			week2: existing.week1 ?? null,
+			week1: today
 		}
 	}
 
-	writeJson(olderWeekPath, olderWeek)
-	writeJson(previousWeekPath, previousWeek)
-	writeJson(currentWeekPath, currentWeek)
+	for (const slot of WEEK_SLOTS) {
+		writeJson(WEEK_PATHS[slot], weeks[slot])
+	}
 	writeJson(contentDatesPath, contentDates)
 
 	const carried = formatFieldLabels(fields, CARRY_LABELS)
 	const cleared = formatFieldLabels(fields, CLEAR_LABELS)
 
 	console.log(`✅ ${MODE_LABELS[mode]} 이월 완료`)
-	console.log(`   older-week.json ← previous 의 ${carried}`)
-	console.log(`   previous-week.json ← current 의 ${carried}`)
-	console.log(`   current-week.json ${cleared} 초기화`)
+	console.log(`   week-5.json ← week-4.json ← week-3.json ← week-2.json ← week-1.json 의 ${carried}`)
+	console.log(`   week-1.json ${cleared} 초기화`)
 	for (const field of rotatedGuildMetaFields) {
 		console.log(`   (${GUILD_META_LOG_LABELS[field]}도 함께 이월)`)
 	}
 	if (fields.includes('combatPower')) {
-		console.log(`   (레벨·직업은 current 에 유지)`)
+		console.log(`   (레벨·직업은 week-1.json 에 유지)`)
 	}
-	console.log(`   guild-content-dates.json older←previous←current, 최근=${today}`)
+	console.log(`   guild-content-dates.json week5←week4←week3←week2←week1, 최근=${today}`)
 }
 
 const mode = process.argv[2]

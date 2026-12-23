@@ -341,7 +341,7 @@ function enrichMetricSeries(series: EnrichMetricSeriesInput, seriesIndex: number
 	const changeKind = series.changeKind ?? defaultChangeKind(series.format)
 	const lowerIsBetter = series.lowerIsBetter === true
 	const points = attachWeekOverWeekChanges(series.points, series.format, changeKind, lowerIsBetter)
-	const currentPoint = points.find((point) => point.slot === 'current')
+	const currentPoint = points.find((point) => point.slot === 'week1')
 	const colorIndex = (series.colorIndex ?? seriesIndex) % SERIES_STROKE_COLORS.length
 	const yAxisId = resolveSeriesYAxisId(series)
 

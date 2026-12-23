@@ -1,5 +1,5 @@
-/** 주차 슬롯. older → previous → current 순으로 시계열에 넣습니다. */
-type GuildWeekSlot = 'older' | 'previous' | 'current'
+/** 주차 슬롯. week5(4주 전) → week1(최근) 순으로 시계열에 넣습니다. */
+type GuildWeekSlot = 'week5' | 'week4' | 'week3' | 'week2' | 'week1'
 
 /** 지표 표시 포맷 */
 type GuildMetricFormat = 'korean' | 'training' | 'level' | 'stage' | 'rank' | 'count'

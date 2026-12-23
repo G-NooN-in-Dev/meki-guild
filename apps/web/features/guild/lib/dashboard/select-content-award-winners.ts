@@ -310,7 +310,7 @@ function buildContentAwardSlots(
 		const label = CONTENT_AWARD_METRIC_LABELS[key]
 		const dateKey = METRIC_TO_DATE_KEY[key]
 		const dates = contentDates[dateKey]
-		const criteriaDate = dates.current
+		const criteriaDate = dates.week1
 
 		if (!isGuildContentUpdatedThisWeek(dates)) {
 			return {

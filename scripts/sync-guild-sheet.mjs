@@ -6,9 +6,15 @@ import { fileURLToPath } from 'node:url'
 const scriptDirectory = dirname(fileURLToPath(import.meta.url))
 const webAppDirectory = join(scriptDirectory, '../apps/web')
 const dataDirectory = join(webAppDirectory, 'data')
-const currentWeekPath = join(dataDirectory, 'current-week.json')
-const previousWeekPath = join(dataDirectory, 'previous-week.json')
-const olderWeekPath = join(dataDirectory, 'older-week.json')
+const WEEK_SLOTS = ['week5', 'week4', 'week3', 'week2', 'week1']
+const WEEK_FILE_NAMES = {
+	week1: 'week-1.json',
+	week2: 'week-2.json',
+	week3: 'week-3.json',
+	week4: 'week-4.json',
+	week5: 'week-5.json'
+}
+const WEEK_PATHS = Object.fromEntries(WEEK_SLOTS.map((slot) => [slot, join(dataDirectory, WEEK_FILE_NAMES[slot])]))
 const contentDatesPath = join(dataDirectory, 'guild-content-dates.json')
 
 /** Next 앱과 동일하게 .env.local 이 .env 보다 우선 (이미 있는 키는 덮어쓰지 않음) */
@@ -196,18 +202,20 @@ function uniqueSortedDates(rows) {
 	return [...new Set(rows.map((row) => row.collectedAt).filter(Boolean))].sort()
 }
 
-/** 컨텐츠 탭에서 최근 3주 수집일(older → previous → current). 값이 없으면 null */
-function latestThreeDates(rows) {
+/** 컨텐츠 탭에서 최근 5주 수집일(week5 → week4 → week3 → week2 → week1). 값이 없으면 null */
+function latestFiveDates(rows) {
 	const dates = uniqueSortedDates(rows)
 
 	return {
-		older: dates.at(-3) ?? null,
-		previous: dates.at(-2) ?? null,
-		current: dates.at(-1) ?? null
+		week5: dates.at(-5) ?? null,
+		week4: dates.at(-4) ?? null,
+		week3: dates.at(-3) ?? null,
+		week2: dates.at(-2) ?? null,
+		week1: dates.at(-1) ?? null
 	}
 }
 
-/** 주차(current/previous/older)별 멤버·길드 메타 lookup */
+/** 주차(week5~week1)별 멤버·길드 메타 lookup */
 function buildLookupsForDate(rowsByContent, datesByField, slot) {
 	return {
 		combat: mapByName(rowsByContent.combatPower, datesByField.combatPower[slot]),
@@ -448,7 +456,7 @@ function patchGuildMetaFields(week, guildRows, content, date, fieldNames) {
 function logFieldDates(field, dates) {
 	const label = FIELD_LABELS[field].padEnd(8)
 	console.log(
-		`   ${label} 2주전=${formatDateLabel(dates.older)}  직전=${formatDateLabel(dates.previous)}  최신=${formatDateLabel(dates.current)}`
+		`   ${label} 4주전=${formatDateLabel(dates.week5)}  3주전=${formatDateLabel(dates.week4)}  2주전=${formatDateLabel(dates.week3)}  직전=${formatDateLabel(dates.week2)}  최신=${formatDateLabel(dates.week1)}`
 	)
 }
 
@@ -480,39 +488,39 @@ async function syncAllSheets(sheetId) {
 	}
 
 	const dates = {
-		combatPower: latestThreeDates(combatPowerRows),
-		expedition: latestThreeDates(expeditionRows),
-		rivalry: latestThreeDates(rivalryRows),
-		training: latestThreeDates(trainingRows),
-		guildBoss: latestThreeDates(guildBossRows),
-		bounty: latestThreeDates(bountyRows)
+		combatPower: latestFiveDates(combatPowerRows),
+		expedition: latestFiveDates(expeditionRows),
+		rivalry: latestFiveDates(rivalryRows),
+		training: latestFiveDates(trainingRows),
+		guildBoss: latestFiveDates(guildBossRows),
+		bounty: latestFiveDates(bountyRows)
 	}
 
-	if (!dates.combatPower.current) {
+	if (!dates.combatPower.week1) {
 		throw new Error('combatPower 탭에 collectedAt이 없습니다. 현재 로스터를 만들 수 없습니다.')
 	}
 
-	const currentWeek = buildWeekSnapshot(combatPowerRows, rowsByContent, dates, guildRows, 'current')
-	const previousWeek = buildWeekSnapshot(combatPowerRows, rowsByContent, dates, guildRows, 'previous')
-	const olderWeek = buildWeekSnapshot(combatPowerRows, rowsByContent, dates, guildRows, 'older')
+	const snapshots = Object.fromEntries(
+		WEEK_SLOTS.map((slot) => [slot, buildWeekSnapshot(combatPowerRows, rowsByContent, dates, guildRows, slot)])
+	)
 
-	writeJson(currentWeekPath, currentWeek)
-	writeJson(previousWeekPath, previousWeek)
-	writeJson(olderWeekPath, olderWeek)
+	for (const slot of WEEK_SLOTS) {
+		writeJson(WEEK_PATHS[slot], snapshots[slot])
+	}
 	writeJson(contentDatesPath, dates)
 
 	console.log('✅ 시트 → JSON 전체 동기화 완료')
 	for (const field of MEMBER_SHEETS) {
 		logFieldDates(field, dates[field])
 	}
-	console.log(`   current-week.json 멤버 ${currentWeek.members.length}명`)
-	console.log(`   previous-week.json 멤버 ${previousWeek.members.length}명`)
-	console.log(`   older-week.json 멤버 ${olderWeek.members.length}명`)
+	for (const slot of [...WEEK_SLOTS].reverse()) {
+		console.log(`   ${WEEK_FILE_NAMES[slot]} 멤버 ${snapshots[slot].members.length}명`)
+	}
 }
 
 /** 부분 시트 동기화 */
 async function syncPartialSheets(sheetId, mode, fields) {
-	for (const path of [currentWeekPath, previousWeekPath, olderWeekPath, contentDatesPath]) {
+	for (const path of [...Object.values(WEEK_PATHS), contentDatesPath]) {
 		if (!existsSync(path)) {
 			throw new Error(
 				'부분 동기화는 기존 JSON이 필요합니다. 먼저 `pnpm guild:sync` 또는 `pnpm guild:sync all`을 실행하세요.'
@@ -535,42 +543,40 @@ async function syncPartialSheets(sheetId, mode, fields) {
 		)
 	}
 
-	const currentWeek = readJson(currentWeekPath)
-	const previousWeek = readJson(previousWeekPath)
-	const olderWeek = readJson(olderWeekPath)
+	const snapshots = Object.fromEntries(WEEK_SLOTS.map((slot) => [slot, readJson(WEEK_PATHS[slot])]))
 	const contentDates = readJson(contentDatesPath)
 	const syncedDates = {}
 
 	for (const field of fields) {
 		const rows = rowsBySheet[field]
-		const dates = latestThreeDates(rows)
+		const dates = latestFiveDates(rows)
 		syncedDates[field] = dates
 		contentDates[field] = dates
 
-		patchMembersField(currentWeek.members, mapByName(rows, dates.current), field)
-		patchMembersField(previousWeek.members, mapByName(rows, dates.previous), field)
-		patchMembersField(olderWeek.members, mapByName(rows, dates.older), field)
+		for (const slot of WEEK_SLOTS) {
+			patchMembersField(snapshots[slot].members, mapByName(rows, dates[slot]), field)
+		}
 
 		const metaFields = GUILD_META_BY_FIELD[field]
 		if (metaFields) {
-			patchGuildMetaFields(currentWeek, rowsBySheet.guild, field, dates.current, metaFields)
-			patchGuildMetaFields(previousWeek, rowsBySheet.guild, field, dates.previous, metaFields)
-			patchGuildMetaFields(olderWeek, rowsBySheet.guild, field, dates.older, metaFields)
+			for (const slot of WEEK_SLOTS) {
+				patchGuildMetaFields(snapshots[slot], rowsBySheet.guild, field, dates[slot], metaFields)
+			}
 		}
 	}
 
-	writeJson(currentWeekPath, currentWeek)
-	writeJson(previousWeekPath, previousWeek)
-	writeJson(olderWeekPath, olderWeek)
+	for (const slot of WEEK_SLOTS) {
+		writeJson(WEEK_PATHS[slot], snapshots[slot])
+	}
 	writeJson(contentDatesPath, contentDates)
 
 	console.log(`✅ 시트 → JSON 부분 동기화 완료 (${MODE_LABELS[mode]})`)
 	for (const field of fields) {
 		logFieldDates(field, syncedDates[field])
 	}
-	console.log(`   current-week.json 멤버 ${currentWeek.members.length}명 유지`)
-	console.log(`   previous-week.json 멤버 ${previousWeek.members.length}명 유지`)
-	console.log(`   older-week.json 멤버 ${olderWeek.members.length}명 유지`)
+	for (const slot of [...WEEK_SLOTS].reverse()) {
+		console.log(`   ${WEEK_FILE_NAMES[slot]} 멤버 ${snapshots[slot].members.length}명 유지`)
+	}
 }
 
 /** 길드 시트 동기화 */

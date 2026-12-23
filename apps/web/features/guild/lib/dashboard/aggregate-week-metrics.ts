@@ -5,7 +5,7 @@ import { parseGuildMember } from '@/features/guild/lib/shared/parse-guild-member
 import type { GuildMetricPoint, GuildWeekSlot } from '@/features/guild/types/guild-dashboard.type'
 import type { GuildWeekSnapshot, ParsedGuildMember } from '@/features/guild/types/guild-snapshot.type'
 
-const WEEK_SLOTS: GuildWeekSlot[] = ['older', 'previous', 'current']
+const WEEK_SLOTS: GuildWeekSlot[] = ['week5', 'week4', 'week3', 'week2', 'week1']
 
 function bigintToChartNumber(value: bigint): number {
 	return Number(value)

@@ -174,18 +174,20 @@ function buildSectionCharts(
 	}
 }
 
-/** 현재 주 로스터 전원에 대해 항목별 3주 순위·지표 차트를 만듭니다. */
+/** 현재 주 로스터 전원에 대해 항목별 5주 순위·지표 차트를 만듭니다. */
 function buildMemberDetailChartsByMember(weeks: Record<GuildWeekSlot, GuildWeekSnapshot>): GuildDetailChartsByMember {
 	const slotRankings: Record<GuildWeekSlot, MemberRankings> = {
-		older: computeMemberRankings(weeks.older.members.map(parseGuildMember)),
-		previous: computeMemberRankings(weeks.previous.members.map(parseGuildMember)),
-		current: computeMemberRankings(weeks.current.members.map(parseGuildMember))
+		week5: computeMemberRankings(weeks.week5.members.map(parseGuildMember)),
+		week4: computeMemberRankings(weeks.week4.members.map(parseGuildMember)),
+		week3: computeMemberRankings(weeks.week3.members.map(parseGuildMember)),
+		week2: computeMemberRankings(weeks.week2.members.map(parseGuildMember)),
+		week1: computeMemberRankings(weeks.week1.members.map(parseGuildMember))
 	}
 
 	const sectionIds = Object.keys(SECTION_RANKING_METRIC) as GuildRosterSectionId[]
 	const chartsByMember: GuildDetailChartsByMember = {}
 
-	for (const member of weeks.current.members) {
+	for (const member of weeks.week1.members) {
 		const bySection = {} as Record<GuildRosterSectionId, GuildDetailMemberSectionCharts>
 
 		for (const sectionId of sectionIds) {

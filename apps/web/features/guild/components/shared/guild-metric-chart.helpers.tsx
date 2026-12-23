@@ -137,10 +137,27 @@ function resolveAxisConfig(seriesOnAxis: GuildMetricSeries[], values: number[]) 
 	if (rankDomain && allRanks) {
 		const max = Math.max(...seriesOnAxis.map((series) => series.rankDomain?.max ?? rankDomain.max))
 		const min = Math.min(...seriesOnAxis.map((series) => series.rankDomain?.min ?? rankDomain.min))
+		const span = max - min + 1
+
+		/** 범위가 넓을 때(예: 1~30)는 1단위 눈금이 겹치므로 5단위 대표 눈금만 표시 */
+		let ticks: number[]
+		if (span <= 10) {
+			ticks = Array.from({ length: span }, (_, index) => min + index)
+		} else {
+			ticks = [min]
+			for (let tick = Math.ceil(min / 5) * 5; tick <= max; tick += 5) {
+				if (tick > min) {
+					ticks.push(tick)
+				}
+			}
+			if (ticks[ticks.length - 1] !== max) {
+				ticks.push(max)
+			}
+		}
 
 		return {
 			domain: [min, max] as [number, number],
-			ticks: Array.from({ length: max - min + 1 }, (_, index) => min + index),
+			ticks,
 			reversed: true,
 			allowDecimals: false,
 			tickFormatter
