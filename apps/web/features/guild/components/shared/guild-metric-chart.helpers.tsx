@@ -146,7 +146,8 @@ function resolveAxisConfig(seriesOnAxis: GuildMetricSeries[], values: number[]) 
 		} else {
 			ticks = [min]
 			for (let tick = Math.ceil(min / 5) * 5; tick <= max; tick += 5) {
-				if (tick > min) {
+				/** 양 끝값(min/max)과 1 차이 나는 5배수 눈금은 라벨이 겹칠 수 있어 생략 */
+				if (tick - min >= 2 && max - tick >= 2) {
 					ticks.push(tick)
 				}
 			}
