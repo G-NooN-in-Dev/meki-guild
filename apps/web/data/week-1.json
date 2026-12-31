@@ -1,23 +1,23 @@
 {
 	"guild": {
-		"expeditionRank": 16,
+		"expeditionRank": 15,
 		"rivalryRank": 1,
 		"trainingRank": 2,
 		"bountyRank": 15,
-		"allBountyRank": 184
+		"allBountyRank": 186
 	},
 	"members": [
 		{
 			"name": "크르릉캉캉",
 			"level": 123,
 			"job": "팔라딘",
-			"combatPower": "35경 3875조",
+			"combatPower": "36경 8488조",
 			"expedition": {
 				"grade": "",
-				"placement": 122,
-				"score": "5조 8078억"
+				"placement": 126,
+				"score": "5조 9273억"
 			},
-			"rivalry": "1조 7701억",
+			"rivalry": "",
 			"training": "3210만 5796",
 			"guildBoss": "8257억 7238만",
 			"bounty": 38
@@ -26,193 +26,208 @@
 			"name": "왈왈멍멍",
 			"level": 123,
 			"job": "캡틴",
-			"combatPower": "21경 764조",
+			"combatPower": "27경 3694조",
 			"expedition": {
 				"grade": "",
-				"placement": 118,
-				"score": "6조 1418억"
+				"placement": 110,
+				"score": "6조 7611억"
 			},
-			"rivalry": "2조 1436억",
+			"rivalry": "2조 2429억",
 			"training": "4311만 9345",
 			"guildBoss": "8581억 7564만",
-			"bounty": 37
+			"bounty": 38
 		},
 		{
 			"name": "쫀쿤",
-			"level": 120,
+			"level": 121,
 			"job": "팔라딘",
-			"combatPower": "9경 2655조",
+			"combatPower": "12경 4210조",
 			"expedition": {
 				"grade": "",
-				"placement": 178,
-				"score": "3조 4976억"
+				"placement": 156,
+				"score": "4조 4978억"
 			},
-			"rivalry": "1조 3022억",
+			"rivalry": "1조 3710억",
 			"training": "3180만 3399",
 			"guildBoss": "3646억 3847만",
-			"bounty": 35
+			"bounty": 36
 		},
 		{
 			"name": "교토",
 			"level": 120,
 			"job": "히어로",
-			"combatPower": "8경 3237조",
+			"combatPower": "9경 8130조",
 			"expedition": {
 				"grade": "",
-				"placement": 385,
-				"score": "1조 6621억"
+				"placement": 336,
+				"score": "2조 1056억"
 			},
-			"rivalry": "1조 153억",
+			"rivalry": "1조 397억",
 			"training": "3312만 5310",
 			"guildBoss": "3124억 7081만",
 			"bounty": 34
 		},
 		{
 			"name": "살짝",
-			"level": 120,
+			"level": 121,
 			"job": "캡틴",
-			"combatPower": "7경 3260조",
+			"combatPower": "8경 1685조",
 			"expedition": {
 				"grade": "",
-				"placement": 217,
-				"score": "2조 9530억"
+				"placement": 183,
+				"score": "3조 8070억"
 			},
-			"rivalry": "1조 2619억",
+			"rivalry": "1조 3420억",
 			"training": "3665만 7162",
 			"guildBoss": "3763억 7496만",
-			"bounty": 34
+			"bounty": 35
 		},
 		{
 			"name": "아이뿌",
-			"level": 118,
+			"level": 119,
 			"job": "비숍",
-			"combatPower": "4경 3600조",
+			"combatPower": "5경 6265조",
 			"expedition": {
 				"grade": "",
-				"placement": 536,
-				"score": "1조 2299억"
+				"placement": 479,
+				"score": "1조 4404억"
 			},
-			"rivalry": "6239억 6768만",
+			"rivalry": "7782억 1942만",
 			"training": "1984만 6851",
 			"guildBoss": "1780억 3636만",
-			"bounty": 29
-		},
-		{
-			"name": "누들면",
-			"level": 118,
-			"job": "섀도어",
-			"combatPower": "3경 5723조",
-			"expedition": {
-				"grade": "",
-				"placement": 578,
-				"score": "1조 1657억"
-			},
-			"rivalry": "5869억 178만",
-			"training": "1716만 6735",
-			"guildBoss": "1846억 4920만",
 			"bounty": 30
 		},
 		{
-			"name": "콩얄",
-			"level": 118,
-			"job": "비숍",
-			"combatPower": "3경 1698조",
+			"name": "진서아",
+			"level": 119,
+			"job": "섀도어",
+			"combatPower": "4경 4086조",
 			"expedition": {
 				"grade": "",
-				"placement": 502,
-				"score": "1조 2970억"
+				"placement": 509,
+				"score": "1조 3727억"
 			},
-			"rivalry": "5772억 8882만",
-			"training": "3465만 5214",
-			"guildBoss": "2003억 2452만",
-			"bounty": 32
+			"rivalry": "6366억 9796만",
+			"training": "1222만 2006",
+			"guildBoss": "1752억 6002만",
+			"bounty": 31
+		},
+		{
+			"name": "누들면",
+			"level": 119,
+			"job": "섀도어",
+			"combatPower": "3경 9641조",
+			"expedition": {
+				"grade": "",
+				"placement": 460,
+				"score": "1조 5082억"
+			},
+			"rivalry": "6097억 3333만",
+			"training": "1716만 6735",
+			"guildBoss": "1846억 4920만",
+			"bounty": 31
 		},
 		{
 			"name": "현뚜니",
-			"level": 118,
+			"level": 119,
 			"job": "히어로",
-			"combatPower": "3경 1375조",
+			"combatPower": "3경 7816조",
 			"expedition": {
 				"grade": "",
-				"placement": 455,
-				"score": "1조 4055억"
+				"placement": 522,
+				"score": "1조 3403억"
 			},
-			"rivalry": "5628억 9509만",
+			"rivalry": "5583억 1513만",
 			"training": "2775만 1185",
 			"guildBoss": "2017억 7363만",
 			"bounty": 31
 		},
 		{
-			"name": "진서아",
-			"level": 118,
-			"job": "섀도어",
-			"combatPower": "2경 7247조",
+			"name": "콩얄",
+			"level": 119,
+			"job": "비숍",
+			"combatPower": "3경 6243조",
 			"expedition": {
 				"grade": "",
-				"placement": 548,
-				"score": "1조 2152억"
+				"placement": 512,
+				"score": "1조 3662억"
 			},
-			"rivalry": "4910억 5634만",
-			"training": "1222만 2006",
-			"guildBoss": "1752억 6002만",
-			"bounty": 30
+			"rivalry": "5881억 1714만",
+			"training": "3465만 5214",
+			"guildBoss": "2003억 2452만",
+			"bounty": 33
 		},
 		{
 			"name": "아로미0",
-			"level": 117,
+			"level": 118,
 			"job": "불독",
-			"combatPower": "2경 6706조",
+			"combatPower": "3경 2449조",
 			"expedition": {
 				"grade": "",
-				"placement": 608,
-				"score": "1조 1294억"
+				"placement": 619,
+				"score": "1조 1784억"
 			},
-			"rivalry": "4834억 6941만",
+			"rivalry": "5888억 6936만",
 			"training": "1907만 4963",
 			"guildBoss": "1814억 2572만",
 			"bounty": 30
 		},
 		{
+			"name": "랴이토",
+			"level": 118,
+			"job": "섀도어",
+			"combatPower": "3경 40조",
+			"expedition": {
+				"grade": "",
+				"placement": 465,
+				"score": "1조 4848억"
+			},
+			"rivalry": "7358억 1327만",
+			"training": "2459만 9085",
+			"guildBoss": "1891억 516만",
+			"bounty": 31
+		},
+		{
 			"name": "누텔라토스트",
 			"level": 118,
 			"job": "히어로",
-			"combatPower": "2경 3454조",
+			"combatPower": "2경 6994조",
 			"expedition": {
 				"grade": "",
-				"placement": 461,
-				"score": "1조 3885억"
+				"placement": 469,
+				"score": "1조 4717억"
 			},
-			"rivalry": "5615억 2520만",
+			"rivalry": "5938억 3744만",
 			"training": "3025만 6215",
 			"guildBoss": "2211억 1797만",
 			"bounty": 32
 		},
 		{
 			"name": "원더08",
-			"level": 117,
+			"level": 118,
 			"job": "비숍",
-			"combatPower": "2경 2433조",
+			"combatPower": "2경 5546조",
 			"expedition": {
 				"grade": "",
-				"placement": 625,
-				"score": "1조 1076억"
+				"placement": 641,
+				"score": "1조 1535억"
 			},
-			"rivalry": "4128억 9787만",
+			"rivalry": "4585억 984만",
 			"training": "2400만 2208",
 			"guildBoss": "1597억 7946만",
-			"bounty": 29
+			"bounty": 30
 		},
 		{
 			"name": "민무늬오징어",
 			"level": 118,
 			"job": "히어로",
-			"combatPower": "2경 1049조",
+			"combatPower": "2경 4841조",
 			"expedition": {
 				"grade": "",
-				"placement": 439,
-				"score": "1조 4674억"
+				"placement": 438,
+				"score": "1조 5765억"
 			},
-			"rivalry": "5048억 3265만",
+			"rivalry": "5137억 6761만",
 			"training": "2461만 8591",
 			"guildBoss": "2075억 8964만",
 			"bounty": 33
@@ -221,28 +236,28 @@
 			"name": "위험장소경고",
 			"level": 118,
 			"job": "나이트로드",
-			"combatPower": "2경 477조",
+			"combatPower": "2경 4431조",
 			"expedition": {
 				"grade": "",
-				"placement": 687,
-				"score": "1조 382억"
+				"placement": 656,
+				"score": "1조 1324억"
 			},
-			"rivalry": "4137억 5825만",
+			"rivalry": "4708억 8066만",
 			"training": "2438만 7483",
 			"guildBoss": "1781억 901만",
-			"bounty": 30
+			"bounty": 31
 		},
 		{
 			"name": "푸히",
 			"level": 117,
 			"job": "바이퍼",
-			"combatPower": "2경 160조",
+			"combatPower": "2경 4032조",
 			"expedition": {
 				"grade": "",
-				"placement": 761,
-				"score": "9332억 1665만"
+				"placement": 746,
+				"score": "1조 449억"
 			},
-			"rivalry": "4550억 639만",
+			"rivalry": "4737억 9750만",
 			"training": "1938만 7749",
 			"guildBoss": "1266억 9278만",
 			"bounty": 29
@@ -251,42 +266,28 @@
 			"name": "코넛",
 			"level": 118,
 			"job": "비숍",
-			"combatPower": "1경 9472조",
+			"combatPower": "2경 3191조",
 			"expedition": {
 				"grade": "",
-				"placement": 854,
-				"score": "7994억 7942만"
+				"placement": 668,
+				"score": "1조 1143억"
 			},
-			"rivalry": "3901억 3677만",
+			"rivalry": "4786억 6740만",
 			"training": "2428만 9869",
 			"guildBoss": "1474억 7662만",
 			"bounty": 30
 		},
 		{
-			"name": "랴이토",
-			"level": 118,
-			"job": "섀도어",
-			"combatPower": "1경 9339조",
-			"expedition": {
-				"grade": "",
-				"placement": 509,
-				"score": "1조 2840억"
-			},
-			"rivalry": "5161억 5384만",
-			"training": "2459만 9085",
-			"guildBoss": "1891억 516만"
-		},
-		{
 			"name": "telescope",
-			"level": 117,
+			"level": 118,
 			"job": "비숍",
-			"combatPower": "1경 8682조",
+			"combatPower": "2경 1308조",
 			"expedition": {
 				"grade": "",
-				"placement": 534,
-				"score": "1조 2352억"
+				"placement": 536,
+				"score": "1조 3103억"
 			},
-			"rivalry": "5080억 8585만",
+			"rivalry": "5187억 2904만",
 			"training": "2145만 7536",
 			"guildBoss": "1842억 7718만",
 			"bounty": 31
@@ -295,103 +296,103 @@
 			"name": "행복하루",
 			"level": 118,
 			"job": "비숍",
-			"combatPower": "1경 7288조",
+			"combatPower": "2경 1053조",
 			"expedition": {
 				"grade": "",
-				"placement": 642,
-				"score": "1조 862억"
+				"placement": 676,
+				"score": "1조 1043억"
 			},
-			"rivalry": "4347억 7933만",
+			"rivalry": "4617억 6236만",
 			"training": "3325만 8435",
 			"guildBoss": "1577억 441만",
 			"bounty": 31
 		},
 		{
 			"name": "몸빨칼라파워",
-			"level": 116,
+			"level": 117,
 			"job": "비숍",
-			"combatPower": "1경 4610조",
+			"combatPower": "1경 8353조",
 			"expedition": {
 				"grade": "",
-				"placement": 844,
-				"score": "8121억 3170만"
+				"placement": 734,
+				"score": "1조 543억"
 			},
-			"rivalry": "3171억 6858만",
+			"rivalry": "3883억 2320만",
 			"training": "2162만 5356",
 			"guildBoss": "1422억 3327만",
-			"bounty": 30
+			"bounty": 31
 		},
 		{
 			"name": "믐슷믐",
 			"level": 116,
 			"job": "섀도어",
-			"combatPower": "1경 3625조",
+			"combatPower": "1경 7970조",
 			"expedition": {
 				"grade": "",
-				"placement": 989,
-				"score": "6587억 7541만"
+				"placement": 914,
+				"score": "8147억 9683만"
 			},
-			"rivalry": "3005억 7217만",
+			"rivalry": "3264억 4238만",
 			"training": "1334만 6829",
 			"guildBoss": "1341억 6603만",
 			"bounty": 29
 		},
 		{
 			"name": "살점",
-			"level": 117,
+			"level": 118,
 			"job": "섀도어",
-			"combatPower": "1경 2698조",
+			"combatPower": "1경 3109조",
 			"expedition": {
 				"grade": "",
-				"placement": 1112,
-				"score": "5444억 3486만"
+				"placement": 1125,
+				"score": "6059억 3524만"
 			},
-			"rivalry": "2620억 4371만",
+			"rivalry": "3070억 9547만",
 			"training": "1729만 5207",
 			"guildBoss": "1247억 4494만",
-			"bounty": 28
+			"bounty": 29
 		},
 		{
 			"name": "조막",
 			"level": 115,
 			"job": "히어로",
-			"combatPower": "1경 1044조",
+			"combatPower": "1경 2058조",
 			"expedition": {
 				"grade": "",
-				"placement": 692,
-				"score": "1조 310억"
+				"placement": 707,
+				"score": "1조 816억"
 			},
-			"rivalry": "3641억 8048만",
+			"rivalry": "4538억 2519만",
 			"training": "1938만 8814",
 			"guildBoss": "1150억 3471만",
 			"bounty": 30
 		},
 		{
 			"name": "창귀창귀",
-			"level": 115,
+			"level": 116,
 			"job": "비숍",
-			"combatPower": "9776조 2552억",
+			"combatPower": "1경 1882조",
 			"expedition": {
 				"grade": "",
-				"placement": 1329,
-				"score": "4218억 2404만"
+				"placement": 1360,
+				"score": "4465억 168만"
 			},
-			"rivalry": "2417억 1431만",
+			"rivalry": "2547억 9891만",
 			"training": "2342만 3325",
 			"guildBoss": "968억 84만",
-			"bounty": 27
+			"bounty": 28
 		},
 		{
 			"name": "lGNooNl",
 			"level": 114,
 			"job": "썬콜",
-			"combatPower": "9072조 1698억",
+			"combatPower": "9871조 626억",
 			"expedition": {
 				"grade": "",
-				"placement": 1337,
-				"score": "4180억 392만"
+				"placement": 1258,
+				"score": "5040억 5258만"
 			},
-			"rivalry": "1993억 3753만",
+			"rivalry": "1991억 7384만",
 			"training": "1361만 9628",
 			"guildBoss": "1011억 5105만",
 			"bounty": 28
@@ -400,58 +401,58 @@
 			"name": "양촌삭",
 			"level": 116,
 			"job": "소울마스터",
-			"combatPower": "7743조 9828억",
+			"combatPower": "9570조 6222억",
 			"expedition": {
 				"grade": "",
-				"placement": 1228,
-				"score": "4702억 8308만"
+				"placement": 1293,
+				"score": "4802억 9022만"
 			},
-			"rivalry": "2086억 8784만",
+			"rivalry": "2440억 1084만",
 			"training": "943만 3887",
 			"guildBoss": "889억 682만",
-			"bounty": 28
-		},
-		{
-			"name": "김촌삭",
-			"level": 116,
-			"job": "플레임위자드",
-			"combatPower": "7534조 268억",
-			"expedition": {
-				"grade": "",
-				"placement": 1467,
-				"score": "3619억 4896만"
-			},
-			"rivalry": "2121억 6994만",
-			"training": "729만 1446",
-			"guildBoss": "1032억 8122만",
-			"bounty": 28
+			"bounty": 29
 		},
 		{
 			"name": "신궁V",
 			"level": 117,
 			"job": "캡틴",
-			"combatPower": "7088조 2446억",
+			"combatPower": "7882조 3239억",
 			"expedition": {
 				"grade": "",
-				"placement": 567,
-				"score": "1조 1773억"
+				"placement": 595,
+				"score": "1조 2085억"
 			},
-			"rivalry": "4573억 7112만",
+			"rivalry": "4803억 4783만",
 			"training": "1740만 2463",
 			"guildBoss": "2288억 517만",
 			"bounty": 29
 		},
 		{
+			"name": "김촌삭",
+			"level": 116,
+			"job": "플레임위자드",
+			"combatPower": "7657조 9346억",
+			"expedition": {
+				"grade": "",
+				"placement": 1490,
+				"score": "3810억 9568만"
+			},
+			"rivalry": "2104억 1163만",
+			"training": "729만 1446",
+			"guildBoss": "1032억 8122만",
+			"bounty": 28
+		},
+		{
 			"name": "딸기몽구",
 			"level": 114,
 			"job": "비숍",
-			"combatPower": "6243조 7666억",
+			"combatPower": "6411조 7345억",
 			"expedition": {
 				"grade": "",
-				"placement": 1210,
-				"score": "4792억 9777만"
+				"placement": 1292,
+				"score": "4803억 7625만"
 			},
-			"rivalry": "1960억 9000만",
+			"rivalry": "1981억 9455만",
 			"training": "1418만 8257",
 			"guildBoss": "666억 3618만",
 			"bounty": 28
