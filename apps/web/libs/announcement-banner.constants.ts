@@ -23,8 +23,8 @@ const ANNOUNCEMENT_BANNER_ITEMS = [
 	},
 	{
 		kind: 'link',
-		label: '11월 26일 (목) 패치노트',
-		href: 'https://forum.nexon.com/maplestoryidle-kr/board_view?board=6698&thread=3588219'
+		label: '12월 17일 (목) 패치노트',
+		href: 'https://forum.nexon.com/maplestoryidle-kr/board_view?board=6698&thread=3604302'
 	}
 ] satisfies AnnouncementBannerItem[]
 

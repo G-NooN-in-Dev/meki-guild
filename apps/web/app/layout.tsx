@@ -12,8 +12,11 @@ import ThemeProvider from '@/components/theme-provider'
 import ThemedToaster from '@/components/themed-toaster'
 import { ANNOUNCEMENT_BANNER_BODY_PADDING_CLASS, hasAnnouncementBanner } from '@/libs/announcement-banner.constants'
 
-// 파비콘·Apple 터치 아이콘·카카오톡 미리보기 모두 public/games.png 사용
 const SITE_URL = 'https://meki-games.vercel.app'
+
+// 배경·파비콘·Apple 터치 아이콘·카카오톡 미리보기에 공통으로 쓰는 이미지
+// 크리스마스 시즌 한정. 시즌이 끝나면 '/games.png'로 되돌립니다.
+const SITE_IMAGE = '/games-christmas.png'
 
 export const metadata: Metadata = {
 	metadataBase: new URL(SITE_URL),
@@ -23,8 +26,8 @@ export const metadata: Metadata = {
 	},
 	description: '메이플키우기 1서버 게임즈 길드입니다',
 	icons: {
-		icon: '/games.png',
-		apple: '/games.png'
+		icon: SITE_IMAGE,
+		apple: SITE_IMAGE
 	},
 	// title/description은 각 page의 metadata를 쓰고, 여기선 공통 OG만 둡니다.
 	openGraph: {
@@ -32,7 +35,7 @@ export const metadata: Metadata = {
 		siteName: '메이플키우기 게임즈 길드',
 		images: [
 			{
-				url: '/games.png',
+				url: SITE_IMAGE,
 				alt: '메이플키우기 게임즈 길드'
 			}
 		],
@@ -56,7 +59,7 @@ function RootLayout({ children }: PropsWithChildren) {
 					<div
 						aria-hidden
 						className="pointer-events-none fixed inset-0 -z-20 bg-cover bg-center bg-no-repeat"
-						style={{ backgroundImage: "url('/games.png')" }}
+						style={{ backgroundImage: `url('${SITE_IMAGE}')` }}
 					/>
 					<div aria-hidden className="bg-grayscale-50/80 pointer-events-none fixed inset-0 -z-10 backdrop-blur-[2px]" />
 					<Header />
